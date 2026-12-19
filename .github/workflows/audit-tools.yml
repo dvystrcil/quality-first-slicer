@@ -14,6 +14,10 @@ on:
       - "tests/test_dependency_use_map.py"
       - "audit/dependency-use-map-linux-x86_64.json"
       - "audit/dependency-use-map-linux-x86_64-v2.4.2.json"
+      - "tools/gcode-feature-feedrates.py"
+      - "tests/test_gcode_feature_feedrates.py"
+      - "tools/base-comparison-slice/**"
+      - "audit/base-comparison-prusaslicer-3.0/**"
       - ".github/workflows/audit-tools.yml"
   push:
     branches: ["main"]
@@ -29,6 +33,10 @@ on:
       - "tests/test_dependency_use_map.py"
       - "audit/dependency-use-map-linux-x86_64.json"
       - "audit/dependency-use-map-linux-x86_64-v2.4.2.json"
+      - "tools/gcode-feature-feedrates.py"
+      - "tests/test_gcode_feature_feedrates.py"
+      - "tools/base-comparison-slice/**"
+      - "audit/base-comparison-prusaslicer-3.0/**"
       - ".github/workflows/audit-tools.yml"
   workflow_dispatch:
     inputs:
@@ -56,8 +64,12 @@ jobs:
           python3 -m json.tool audit/orcaslicer-v2.5.0-binary-artifacts.json >/dev/null
           python3 -m json.tool audit/dependency-use-map-linux-x86_64.json >/dev/null
           python3 -m json.tool audit/dependency-use-map-linux-x86_64-v2.4.2.json >/dev/null
-      - name: Check dependency-use-map shell syntax
-        run: bash -n tools/dependency-use-map/run.sh
+          for f in audit/base-comparison-prusaslicer-3.0/*.json; do python3 -m json.tool "$f" >/dev/null; done
+      - name: Check shell script syntax
+        run: |
+          bash -n tools/dependency-use-map/run.sh
+          sh -n tools/base-comparison-slice/orca_run.sh
+          sh -n tools/base-comparison-slice/prusa_run.sh
       - name: Run audit-tool unit tests
         run: python3 -m unittest discover -s tests -v
 
