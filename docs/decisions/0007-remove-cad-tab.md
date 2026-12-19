@@ -1,6 +1,6 @@
 # 0007: Remove the parametric Design/CAD tab
 
-**Status:** Accepted
+**Status:** Accepted; one clause ("The CAD sources stay in the fork, unbuilt") superseded by [0009](0009-delete-cad-source.md)
 **Date:** 2026-11-19
 **Decided by:** maintainer
 **Answers:** [goals Q17](../goals.md#7-open-questions-summary), for SLVS only. The other five 2.5.0 projects are still open.
