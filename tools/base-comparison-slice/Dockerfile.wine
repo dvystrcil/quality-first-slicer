@@ -1,0 +1,11 @@
+# Wine runtime for the PrusaSlicer 3.0.0-beta1 Windows CLI (no Linux build of the beta exists).
+# Build:  docker build -t qfs-wine:local -f Dockerfile.wine .
+# Used by prusa_run.sh; see docs/base-comparison-prusaslicer-3.0.md §6.
+# Run with -e HOME=/tmp/h -e WINEPREFIX=/tmp/h/.wine (uid 1000 is the image's "ubuntu" user).
+FROM ubuntu:26.04
+RUN dpkg --add-architecture i386 \
+ && apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends wine wine64 ca-certificates xvfb xauth \
+ && rm -rf /var/lib/apt/lists/*
+USER 1000
+ENV WINEDEBUG=-all

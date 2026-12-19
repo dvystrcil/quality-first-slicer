@@ -1,0 +1,57 @@
+--gcode-flavor klipper
+--bed-shape 0,0 235,0 235,235 0,235
+--filament-diameter 1.75
+--layer-height 0.2
+--first-layer-height 0.2
+--perimeters 3
+--top-solid-layers 5
+--bottom-solid-layers 4
+--fill-density 15%
+--fill-pattern gyroid
+--top-fill-pattern monotonic
+--seam-position aligned
+--external-perimeter-speed 200
+--perimeter-speed 500
+--infill-speed 700
+--solid-infill-speed 500
+--top-solid-infill-speed 150
+--gap-fill-speed 500
+--bridge-speed 50
+--first-layer-speed 150
+--travel-speed 700
+--default-acceleration 15150
+--external-perimeter-acceleration 15150
+--perimeter-acceleration 15150
+--infill-acceleration 15150
+--solid-infill-acceleration 15150
+--top-solid-infill-acceleration 15150
+--travel-acceleration 15150
+--first-layer-acceleration 15150
+--machine-limits-usage time_estimate_only
+--machine-max-acceleration-x 15150
+--machine-max-acceleration-y 15150
+--machine-max-acceleration-extruding 20000
+--machine-max-acceleration-travel 20000
+--no-automatic-extrusion-widths
+--extrusion-width 0.42
+--external-perimeter-extrusion-width 0.42
+--perimeter-extrusion-width 0.45
+--infill-extrusion-width 0.45
+--solid-infill-extrusion-width 0.42
+--top-infill-extrusion-width 0.42
+--first-layer-extrusion-width 0.5
+--filament-max-volumetric-speed 32
+--temperature 255
+--first-layer-temperature 255
+--bed-temperature 75
+--first-layer-bed-temperature 75
+--retract-length 0.8
+--retract-speed 40
+--use-relative-e-distances
+--cooling
+--slowdown-below-layer-time 8
+--min-print-speed 10
+--fan-below-layer-time 20
+--max-fan-speed 30
+--min-fan-speed 0
+--disable-fan-first-layers 3
