@@ -93,6 +93,21 @@ Replacement files copied over upstream sources (not named `.patch`):
 
 `deps/OpenEXR/patch_openexr_arm64.cmake` (a CMake script run as `PATCH_COMMAND` on Windows ARM64, `OpenEXR.cmake:39`) is unchanged. The new `deps/` projects' own build steps, such as CPython's `msbuild.rsp` copy (`deps/python3/python3.cmake:167`), are in slices B and C.
 
+### 0.5a Fork changes after the 2.5.0 baseline (decisions 0008 and 0009)
+
+Merged to fork `baseline-2.5.0` in [dvystrcil/OrcaSlicer#8](https://github.com/dvystrcil/OrcaSlicer/pull/8), squash commit `ee097d9282f764acec079cb3be6562244b4b4a14` (2026-12-19). Before this commit the baseline matched upstream v2.5.0 under `deps/` and `deps_src/`; from it on, it does not.
+
+| Change | Evidence | Note |
+|---|---|---|
+| **OCCT `V8_0_1` → `V7_6_1`** ([0008](decisions/0008-occt-7.6.1-until-8x-source-cleared.md)) | `deps/OCCT/OCCT.cmake`: `URL …/V7_6_1.zip`, `URL_HASH SHA256=b7cf65430d6f099adc9df1749473235de7941120b5b5dd356067d12d0909b1d3` (the pin PrusaSlicer 3.0 uses). The CI deps log shows `Using src='https://github.com/Open-Cascade-SAS/OCCT/archive/refs/tags/V7_6_1.zip'` | The archive has none of the eight `TKGeomBase` files of [#62](https://github.com/dvystrcil/quality-first-slicer/issues/62); `nm` on the built app finds none of their classes |
+| **`deps/OCCT/0001-BRepMesh-seam-pcurve-at-edge-parameter.patch` no longer applied** | The `PATCH_COMMAND` line was removed from `OCCT.cmake`; no other file references the patch (`git grep 'BRepMesh-seam' -- . ':!*.patch'` is empty) | The code it changes does not exist in 7.6.1. The test it guards (`A cone with a slightly tilted seam imports as a closed mesh`, `tests/libslic3r/test_step.cpp`) passes on 7.6.1. The file is kept, unapplied, for a return to 8.x under 0008 |
+| **OCCT STEP toolkit names** | `src/libslic3r/CMakeLists.txt` `OCCT_LIBS`: `TKXDESTEP TKSTEP TKSTEP209 TKSTEPAttr TKSTEPBase` in place of `TKDESTEP TKDE` | The 7.6 names, as in v2.4.2. A build-file change, not a patch |
+| **OCCT ModelingAlgorithms module always off** | `OCCT.cmake`: `-DBUILD_MODULE_ModelingAlgorithms=OFF` (was `${SLIC3R_CAD}`) | Its only consumer was the CAD tab |
+| **Removed `deps/SLVS/`**, including `deps/SLVS/CMakeLists.txt.in` (§0.5 replacement files) | [0009](decisions/0009-delete-cad-source.md); `deps/CMakeLists.txt` no longer includes it | The [SLVS review](slvs-provenance-license-review.md) is historical |
+| **Removed the CAD source** (`src/libslic3r/CAD/`, `src/slic3r/GUI/CAD/`, `scripts/CAD/`, `tools/orca_cad_mcp_bridge.py`, CAD tests and data) and the `SLIC3R_CAD` option | [0009](decisions/0009-delete-cad-source.md) | Project code, not vendored, listed here because it took SLVS and an OCCT module with it |
+
+Validation of that commit's tree (CI run [50559754190](https://github.com/dvystrcil/OrcaSlicer/actions/runs/50559754190)): the build passed; orca-test-repo gave 83 passed, 4 skipped, 6 xfailed; 2,577 of 2,584 unit tests passed under `ctest`, with the 7 app-binary CLI tests not run. Details are in [the PR comment](https://github.com/dvystrcil/OrcaSlicer/pull/8).
+
 ### 0.6 Open questions for the maintainer
 
 1. **Clipper2 local changes:** the offset step-count and concave-join changes change geometry output and are not upstream. The allocator change adds a tbbmalloc dependency. Should they be kept, reported upstream, or recorded as a permanent fork delta? (Not a license question; Boost-1.0 allows modification.)
