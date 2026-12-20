@@ -18,6 +18,9 @@ on:
       - "tests/test_gcode_feature_feedrates.py"
       - "tools/base-comparison-slice/**"
       - "audit/base-comparison-prusaslicer-3.0/**"
+      - "tools/slice-timing/**"
+      - "tests/test_slice_timing.py"
+      - "audit/slicing-speed/**"
       - ".github/workflows/audit-tools.yml"
   push:
     branches: ["main"]
@@ -37,6 +40,9 @@ on:
       - "tests/test_gcode_feature_feedrates.py"
       - "tools/base-comparison-slice/**"
       - "audit/base-comparison-prusaslicer-3.0/**"
+      - "tools/slice-timing/**"
+      - "tests/test_slice_timing.py"
+      - "audit/slicing-speed/**"
       - ".github/workflows/audit-tools.yml"
   workflow_dispatch:
     inputs:
@@ -65,11 +71,15 @@ jobs:
           python3 -m json.tool audit/dependency-use-map-linux-x86_64.json >/dev/null
           python3 -m json.tool audit/dependency-use-map-linux-x86_64-v2.4.2.json >/dev/null
           for f in audit/base-comparison-prusaslicer-3.0/*.json; do python3 -m json.tool "$f" >/dev/null; done
+          for f in audit/slicing-speed/*.json; do python3 -m json.tool "$f" >/dev/null; done
       - name: Check shell script syntax
         run: |
           bash -n tools/dependency-use-map/run.sh
           sh -n tools/base-comparison-slice/orca_run.sh
           sh -n tools/base-comparison-slice/prusa_run.sh
+          bash -n tools/slice-timing/run.sh
+          sh -n tools/slice-timing/orca_one.sh
+          sh -n tools/slice-timing/prusa_one.sh
       - name: Run audit-tool unit tests
         run: python3 -m unittest discover -s tests -v
 
