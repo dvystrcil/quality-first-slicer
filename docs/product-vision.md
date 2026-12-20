@@ -65,7 +65,7 @@ The initial project hardware target is a Klipper/Kalico Cartesian bed-slinger. O
 
 - Rewriting the slicing engine from scratch.
 - Removing advanced capabilities solely to make the interface appear simpler.
-- Making slicing faster at the cost of G-code accuracy or reliability. This is about slicing speed, the time the slicer takes to produce G-code, not print speed (principle 1 covers that). Slicing time matters and is measured, but a faster slice that produces worse G-code is not a gain.
+- Making slicing faster at the cost of G-code accuracy or reliability. This is about slicing speed, the time the slicer takes to produce G-code, not print speed (principle 1 covers that). Slicing time matters and is measured ([slicing-speed study](slicing-speed-study.md)), but a faster slice that produces worse G-code is not a gain.
 - Requiring vendor accounts, cloud services, or telemetry for core slicing.
 - Claiming G-code simulation is a certified safety system.
 - Redistributing proprietary vendor libraries or credentials as part of the core project.
