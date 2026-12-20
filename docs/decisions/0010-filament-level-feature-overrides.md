@@ -1,8 +1,8 @@
 # 0010: Filament-level feature overrides (outer wall first)
 
-**Status:** Proposed. The maintainer picks the option.
+**Status:** Accepted
 **Date:** 2026-12-19
-**Decided by:** not yet decided. Claude drafted the comparison and the recommendation.
+**Decided by:** maintainer, 2026-12-19 ("option A"). Claude drafted the comparison and the recommendation.
 **Issue:** [#65](https://github.com/dvystrcil/quality-first-slicer/issues/65)
 **Baseline cited:** fork `dvystrcil/OrcaSlicer` branch `baseline-2.5.0` at `ee097d9282`. Every `file:line` below is at that commit.
 
@@ -177,4 +177,9 @@ Not in this record: implementation, and any default value for the caps. Each pro
 
 ## Decision
 
-Pending: the maintainer chooses an option, or "deferred" with a reason.
+**Option A.** Add `filament_outer_wall_max_speed` and `filament_outer_wall_max_acceleration` as nullable per-filament caps, built like `filament_ironing_speed`:
+- Each cap only lowers the outer-wall value.
+- The caps are nil by default.
+- The speed cap is applied as the last step for every outer-wall move.
+
+The implementation is a separate change in `dvystrcil/OrcaSlicer`, with the tests from the test plan. Options B and C stay open for later, if more material-dependent process keys turn up.
