@@ -2,6 +2,35 @@
 
 Thank you for helping build a quality-first FDM slicer. Contributions should improve correctness, print quality, usability, compatibility, or maintainability without weakening the project's evidence and safety standards.
 
+## Where things are
+
+| What | Where |
+|---|---|
+| Code, code issues, code pull requests | [dvystrcil/OrcaSlicer](https://github.com/dvystrcil/OrcaSlicer), branch **`baseline-2.5.0`** (OrcaSlicer v2.5.0) |
+| Goals, decisions, dependency and licence reviews, audit tools | this repository |
+| A first issue to pick up | issues labelled [`good first issue`](https://github.com/dvystrcil/OrcaSlicer/labels/good%20first%20issue) in the fork |
+| Anything that got in your way | [#74](https://github.com/dvystrcil/quality-first-slicer/issues/74), pinned; one comment per snag |
+
+## Working on the code
+
+These are the commands the fork's CI runs ([`linux-arc-baseline.yml`](https://github.com/dvystrcil/OrcaSlicer/blob/baseline-2.5.0/.github/workflows/linux-arc-baseline.yml)). Linux x86_64 is the reference platform.
+
+1. Fork `dvystrcil/OrcaSlicer`, or ask to be added as a collaborator (see "CI on your pull request" below).
+2. Branch from `baseline-2.5.0`.
+3. Install the build prerequisites once: `./build_linux.sh -u` (asks for sudo). To skip this, add `-g` to the next steps: they then run in a Docker/Podman Ubuntu 24.04 container like the CI runner.
+4. Build the dependencies, the slicer and the tests: `./build_linux.sh -dst`. The dependency build compiles every library from source, so the first run is long; later runs reuse `deps/build`.
+5. Run the tests: `ctest --test-dir build/tests -C Release`. The CLI tests need the built app: add `-L RequiresApp`.
+6. Open the pull request against `baseline-2.5.0`, and link the issue or decision it serves.
+
+The fork's [`tests/AGENTS.md`](https://github.com/dvystrcil/OrcaSlicer/blob/baseline-2.5.0/tests/AGENTS.md) says where a new test goes.
+
+### CI on your pull request
+
+The fork builds on a self-hosted runner. To keep outside code off that machine, a pull request **from another fork** skips the build and the unit tests; only the secret scan runs. The skipped jobs can look green. Two ways to get a real build:
+
+- **Collaborators** push branches to `dvystrcil/OrcaSlicer` itself, and their pull requests build on the runner.
+- **Everyone else:** paste your local `ctest` output in the pull request. After reading the change, a maintainer can copy your branch into `dvystrcil/OrcaSlicer` so the build runs there.
+
 ## Before starting
 
 1. Read [AGENTS.md](AGENTS.md) and the relevant documentation under [docs/](docs/).
