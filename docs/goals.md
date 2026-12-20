@@ -27,6 +27,7 @@ These are candidates, written to be measurable. Each needs a yes, an edit, or a 
 | G1 | Every changed default has a decision record with rationale and before/after evidence | Review gate: a PR that changes a default without a linked record fails review | Q1: is a review gate enough, or should CI check it? |
 | G1 | On the reference printer, a fixed test-print set does at least as well with project defaults as with stock OrcaSlicer defaults for the same printer, and no test gets worse | Physical prints scored with a written rubric (dimensional accuracy, first layer, surface defects) | Q2: which test prints and which rubric? |
 | G2 | For a fixed model corpus, extrusion and path deviation from the intended geometry is no worse than PrusaSlicer's | G-code analysis harness: per-model geometric deviation and extrusion totals, run in CI | Q3: which deviation metrics count as "accuracy" to you? |
+| G2 | Slicing speed is measured, never bought with accuracy: the corpus run records cold-slice and re-slice time, and a PR that makes slicing faster shows no G2 accuracy regression | Harness timing on reference hardware, PrusaSlicer and stock OrcaSlicer as baselines | Q19: is slicing time a target (e.g. match PrusaSlicer's cold slice) or only a guard? |
 | G2 | No unexplained G-code change: every PR that changes G-code output shows the diff on the regression corpus | CI regression corpus with recorded baselines | — |
 | G3 | A user can store and sync all user profiles to a target they choose (a local folder at minimum) with no account | End-to-end test: export, sync and restore on a clean machine | Q4: which backends? (folder, git, WebDAV, S3, self-hosted server) |
 | G3 | Profiles stay in an open, documented format that is readable without the app | Format spec plus a round-trip test | — |
@@ -98,6 +99,7 @@ These come straight from the use map's ranked list. Each one blocks a removal or
 | Q4 | Profile sync backends | G3 |
 | Q5 | Which UI problems matter most | G5 |
 | Q6 | v0.1 contents, G3 in or out | Milestone |
+| Q19 | Slicing time: a target or only a guard | G2 slicing-speed criterion |
 | ~~Q7~~ | Base: **DECIDED, 2.5.0**; see [0002](decisions/0002-base-on-orcaslicer-2.5.0.md) | — |
 | ~~Q8~~ | Platform matrix: **DECIDED**, [0001](decisions/0001-supported-platforms.md) | — |
 | ~~Q8a~~ | Windows CI: **DECIDED**, GitHub-hosted, right after the 2.5.0 rebase; see [0006](decisions/0006-windows-ci-after-rebase.md) | — |

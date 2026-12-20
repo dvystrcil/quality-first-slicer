@@ -7,7 +7,7 @@ OrcaSlicer and PrusaSlicer are two of the best FDM slicers available. Both give 
 | | Strength worth keeping | Problem this project exists to fix |
 |---|---|---|
 | **OrcaSlicer** | Modern, practical workflow; broad printer ecosystem; calibration tools | **Growing bloat** in the form of features, vendor integrations and dependencies that do not serve print quality. **Walls around user data:** synced profile storage is offered only through Orca's own hosted service (`OrcaCloudServiceAgent`, defaulting to `api.orcaslicer.com`/`cloud.orcaslicer.com` in v2.5.0), with no open or self-hosted alternative |
-| **PrusaSlicer** | Fast, accurate G-code | A dated, awkward user interface |
+| **PrusaSlicer** | Fast slicing and accurate G-code | A dated, awkward user interface |
 | **Both** | Fine-grained control | **Questionable defaults** that users must discover and undo |
 
 **Worked example of a questionable default: arc fitting.** Arc fitting converts line segments into `G2`/`G3` arcs. It mainly helps older firmware and controllers that are short on G-code bandwidth or storage. On Klipper, `G2`/`G3` needs the optional `[gcode_arcs]` module, and that module [splits every arc back into line segments](https://github.com/Klipper3d/klipper/blob/master/docs/Config_Reference.md#gcode_arcs) of a fixed resolution (default 1 mm). The printer therefore gains nothing from the arc, while the path has passed through an extra approximation step. Even so, OrcaSlicer's bundled vendor process profiles turn it on: 207 profile entries in v2.4.2 and 218 in v2.5.0, mostly Creality, Flashforge, Anycubic and Qidi. In v2.5.0 the option became a three-way choice, and the [release notes](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.0) record that a fix ([OrcaSlicer#17047](https://github.com/OrcaSlicer/OrcaSlicer/pull/17047)) re-enabled it from profiles for Creality, Prusa and 11 other vendors after the alpha had briefly turned it off. A user upgrading through 2.5 could see arc fitting switch itself back on without having changed anything. A default like this should follow the target firmware and be backed by evidence, not inherited from older hardware.
@@ -22,7 +22,7 @@ The goal is not to remove capability for its own sake. The goal is to make the c
 
 ## Product principles
 
-1. **Quality before headline speed.** Optimize for repeatable, successful prints rather than marketing maximums.
+1. **Quality before headline print speed.** Optimize for repeatable, successful prints rather than marketing maximums.
 2. **Sensible defaults.** Common printer and material combinations should produce good results without requiring users to tune dozens of parameters.
 3. **Progressive disclosure.** Present approachable Standard, Advanced, and Expert experiences without removing expert capability.
 4. **Evidence over intuition.** Changes to slicing behavior and defaults require reproducible benchmarks, regression tests, and physical validation where practical.
@@ -65,7 +65,7 @@ The initial project hardware target is a Klipper/Kalico Cartesian bed-slinger. O
 
 - Rewriting the slicing engine from scratch.
 - Removing advanced capabilities solely to make the interface appear simpler.
-- Optimizing for speed at the expense of reliability or quality.
+- Making slicing faster at the cost of G-code accuracy or reliability. This is about slicing speed, the time the slicer takes to produce G-code, not print speed (principle 1 covers that). Slicing time matters and is measured, but a faster slice that produces worse G-code is not a gain.
 - Requiring vendor accounts, cloud services, or telemetry for core slicing.
 - Claiming G-code simulation is a certified safety system.
 - Redistributing proprietary vendor libraries or credentials as part of the core project.

@@ -48,7 +48,7 @@ For substantial work, define acceptance criteria before implementation. At compl
 
 ## 7. Slicer-specific quality and safety principles
 
-- Quality, reliability, and predictable behavior take precedence over headline speed.
+- Quality, reliability, and predictable behavior take precedence over headline print speed and over faster slicing.
 - Do not change default speeds, accelerations, flow limits, extrusion behavior, or machine limits without evidence and explicit review.
 - Distinguish firmware-reported/mechanical limits, material limits, hotend volumetric-flow limits, and quality-oriented operating ranges.
 - G-code analysis and simulation are validation aids, not certified physical safety systems.

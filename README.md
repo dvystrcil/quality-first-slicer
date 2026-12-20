@@ -1,8 +1,6 @@
 # Quality-First Slicer
 
-> **Retired (archived 2026-11-27).** Work is paused until the OCCT licence question is resolved. OCCT 8.0.1's `TKGeomBase` toolkit still contains eight files whose header forbids giving them to third parties, even in a `SLIC3R_CAD=OFF` build. No public release can ship until that changes. The blocker and the routes considered are recorded in [#62](https://github.com/dvystrcil/quality-first-slicer/issues/62), which stays open as the restart condition.
->
-> To resume: un-archive the repo (`gh repo unarchive dvystrcil/quality-first-slicer`), confirm #62 is resolved upstream, and remove this notice.
+> **Active again (2026-12-19).** The project paused on 2026-11-27 over the OCCT licence question: eight OCCT 8.x `TKGeomBase` files have a header that forbids giving them to third parties. [Decision 0008](docs/decisions/0008-occt-7.6.1-until-8x-source-cleared.md) builds against OCCT 7.6.1, which does not contain those files, so work resumed. [#62](https://github.com/dvystrcil/quality-first-slicer/issues/62) stays open until OCCT 8.x source can be redistributed.
 
 A quality-first, general-purpose FDM slicer built on the OrcaSlicer foundation.
 
@@ -10,7 +8,7 @@ The project aims to combine OrcaSlicer's practical workflow and broad printer su
 
 ## Why
 
-OrcaSlicer is becoming bloated and is putting up walls around user data: synced profile storage works only through its own hosted service. PrusaSlicer produces fast, accurate G-code, but its interface feels decades old. Both offer fine-grained control, yet ship questionable defaults; one example is arc fitting enabled in vendor profiles for modern Klipper printers, which gain nothing from it. This project aims for OrcaSlicer's workflow with PrusaSlicer-grade G-code and defaults you can trust. See [the product vision](docs/product-vision.md#why-this-project-exists).
+OrcaSlicer is becoming bloated and is putting up walls around user data: synced profile storage works only through its own hosted service. PrusaSlicer slices fast and produces accurate G-code, but its interface feels decades old. Both offer fine-grained control, yet ship questionable defaults; one example is arc fitting enabled in vendor profiles for modern Klipper printers, which gain nothing from it. This project aims for OrcaSlicer's workflow with PrusaSlicer-grade G-code and defaults you can trust. See [the product vision](docs/product-vision.md#why-this-project-exists).
 
 ## Project goals
 
@@ -18,7 +16,7 @@ OrcaSlicer is becoming bloated and is putting up walls around user data: synced 
 - Stay lean: remove or make optional the features and dependencies that do not serve FDM print quality.
 - Match PrusaSlicer-grade G-code accuracy, using it as an external benchmark.
 - Choose defaults for the target firmware (Klipper/Kalico first), not for decade-old controllers. Every default must have documented rationale and evidence.
-- Prioritize reliable, repeatable print quality over headline speed.
+- Prioritize reliable, repeatable print quality over headline print speed, and accurate G-code over faster slicing.
 - Make strong defaults work well without requiring extensive manual tuning.
 - Keep advanced controls available through progressive disclosure.
 - Support a broad range of FDM printers and firmware, including Klipper-based machines and Bambu printer profiles.
@@ -32,7 +30,12 @@ Linux x86_64 (AppImage) and Windows x64. macOS is not supported, because the pro
 
 ## Development status
 
-**Project foundation.** The repository is being established. No slicer source has been imported yet. The upstream architecture, licensing, dependency inventory, and reproducible baseline build must be reviewed before source changes begin.
+**Early development.** The work is split across two repositories:
+
+- **[dvystrcil/OrcaSlicer](https://github.com/dvystrcil/OrcaSlicer)** holds the code. Work on branch `baseline-2.5.0` (OrcaSlicer v2.5.0). Code issues and pull requests go there.
+- **This repository** holds the vision, goals, decision records and audit tools. Questions about direction, defaults and dependencies go here.
+
+Landed so far: a reproducible Linux baseline build in CI with unit tests, the Design/CAD source deleted ([0009](docs/decisions/0009-delete-cad-source.md)), and per-filament caps for outer-wall speed and acceleration ([0010](docs/decisions/0010-filament-level-feature-overrides.md)).
 
 ## Engineering approach
 
