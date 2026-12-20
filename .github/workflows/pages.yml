@@ -32,11 +32,12 @@ jobs:
       - name: Test the index check
         run: python3 tools/pages/test_check_index.py 2>&1 | tee test-check-index.log
       - name: Confirm every index-check test ran
-        run: grep -qE '^Ran [1-9][0-9]* tests' test-check-index.log && tail -1 test-check-index.log | grep -qx 'OK'
+        run: grep -qE '^Ran [1-9][0-9]* tests' test-check-index.log && [ "$(tail -1 test-check-index.log)" = OK ]
       - name: Check the index links every page, and every page stands alone
         run: python3 tools/pages/check_index.py pages 2>&1 | tee check-index.log
       - name: Assert the completion marker
-        run: grep -qx 'check-index: OK' check-index.log
+        run: |
+          grep -qx 'check-index: OK' check-index.log
       - if: github.event_name != 'pull_request'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - if: github.event_name != 'pull_request'
