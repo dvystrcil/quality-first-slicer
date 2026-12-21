@@ -1,0 +1,20 @@
+{
+  "orca_flatpak": {
+    "version": "2.5.4",
+    "commit": "8028bffe8ad923113f06b99ecf15572f7214942eb0097b553d7608a9deaf0e73"
+  },
+  "prusa_flatpak": {
+    "version": "2.9.8",
+    "commit": "1e56c9157b538e72cbe2ba68ef8207deb7a37faef3c27a1d7bb760d4ff592bfa"
+  },
+  "cpu": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
+  "cpuset": "0-7",
+  "display": {
+    "orca": "gamescope",
+    "prusa": "xvfb"
+  },
+  "nproc": 12,
+  "kernel": "7.0.0-48-generic",
+  "reps": 5,
+  "note": "Flatpak version/commit filled in after the run from the same unchanged install (the run's own lookup had a bug, fixed in the same commit)."
+}
