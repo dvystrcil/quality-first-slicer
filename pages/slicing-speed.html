@@ -67,7 +67,7 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
   <header>
     <div class="eyebrow"><a href="index.html">Quality-First Slicer</a> · study · 2026-12-20 · automated evidence</div>
     <h1>Slicing speed: OrcaSlicer vs PrusaSlicer, cold slices and reslices</h1>
-    <p class="muted">The working belief was: Prusa is faster on a cold slice, and Orca is faster on a reslice because it caches. Measured from the command line on three models of rising complexity, neither half holds as stated.</p>
+    <p class="muted">The working belief was: Prusa is faster on a cold slice, and Orca is faster on a reslice because it caches. Measured from the command line and in both GUIs, on three models of rising complexity, neither half holds as stated. In the GUI, Prusa reslices faster after a G-code-only change.</p>
   </header>
 
   <section class="stats" aria-label="Results">
@@ -132,9 +132,47 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
     </div>
   </section>
 
+  <section>
+    <h2>GUI reslice: both GUIs keep the sliced object in memory</h2>
+    <p>A script drove both GUIs on a private display: open the STL, slice, change one setting through the GUI's own search, slice again (Ctrl+R until the slicer logs that the G-code is written). After a speed change (G-code only), <strong>both re-ran only G-code export</strong>, and Prusa's was 1.5–1.9× faster. After a wall-count change, both re-ran from the walls on, skipped slicing the mesh, and the cold-slice pattern returned. Every one of the 90 slices logged the expected steps, and its G-code carried the new values.</p>
+    <div class="panel">
+      <div class="legend"><span style="--c:var(--orca)">OrcaSlicer 2.5.4</span><span style="--c:var(--prusa)">PrusaSlicer 2.9.8</span></div>
+      <div class="chart" role="img" aria-label="GUI reslice after a G-code-only change, median seconds: small Orca 0.55, Prusa 0.31; medium Orca 1.12, Prusa 0.59; large Orca 2.83, Prusa 1.83">
+        <div class="group"><div class="name">Small<small>cube · Orca 1.8×</small></div>
+          <div class="bar" tabindex="0"><i style="--w:18.3%;--c:var(--orca)"></i><em>0.55 s</em><span class="tip">Orca · small · G-code-only reslice, median 0.55 s (0.54–0.57, 5 runs)</span></div>
+          <div class="bar" tabindex="0"><i style="--w:10.3%;--c:var(--prusa)"></i><em>0.31 s</em><span class="tip">Prusa · small · G-code-only reslice, median 0.31 s (0.28–0.32, 5 runs)</span></div></div>
+        <div class="group"><div class="name">Medium<small>Benchy · Orca 1.9×</small></div>
+          <div class="bar" tabindex="0"><i style="--w:37.3%;--c:var(--orca)"></i><em>1.12 s</em><span class="tip">Orca · medium · G-code-only reslice, median 1.12 s (1.10–1.17, 5 runs)</span></div>
+          <div class="bar" tabindex="0"><i style="--w:19.7%;--c:var(--prusa)"></i><em>0.59 s</em><span class="tip">Prusa · medium · G-code-only reslice, median 0.59 s (0.59–0.62, 5 runs)</span></div></div>
+        <div class="group"><div class="name">Large<small>Bunny · Orca 1.5×</small></div>
+          <div class="bar" tabindex="0"><i style="--w:94.3%;--c:var(--orca)"></i><em>2.83 s</em><span class="tip">Orca · large · G-code-only reslice, median 2.83 s (2.78–2.88, 5 runs)</span></div>
+          <div class="bar" tabindex="0"><i style="--w:61.0%;--c:var(--prusa)"></i><em>1.83 s</em><span class="tip">Prusa · large · G-code-only reslice, median 1.83 s (1.75–1.91, 5 runs)</span></div></div>
+        <div class="axis"><span></span><div><span>0 s</span><span>1</span><span>2</span><span>3 s</span></div></div>
+      </div>
+      <details><summary>Table view: first slice and both reslices</summary>
+        <div class="tablewrap"><table>
+          <tr><th>Model</th><th>Orca first</th><th>Prusa first</th><th>Orca speed reslice</th><th>Prusa speed reslice</th><th>Orca wall-count reslice</th><th>Prusa wall-count reslice</th><th>Orca preview after first</th></tr>
+          <tr><td>Small</td><td class="n">0.81 s</td><td class="n">0.75 s</td><td class="n">0.55 s</td><td class="n">0.31 s</td><td class="n">0.77 s</td><td class="n">0.70 s</td><td class="n">0.89 s</td></tr>
+          <tr><td>Medium</td><td class="n">1.84 s</td><td class="n">5.08 s</td><td class="n">1.12 s</td><td class="n">0.59 s</td><td class="n">1.53 s</td><td class="n">3.04 s</td><td class="n">1.93 s</td></tr>
+          <tr><td>Large</td><td class="n">5.89 s</td><td class="n">6.00 s</td><td class="n">2.83 s</td><td class="n">1.83 s</td><td class="n">5.69 s</td><td class="n">5.84 s</td><td class="n">7.00 s</td></tr>
+        </table></div>
+        <p class="muted">Medians of 5 runs, from Ctrl+R to "Exporting G-code finished" in each slicer's own log. Speed reslice: outer-wall speed 200 → 150 mm/s. Wall-count reslice: 3 → 4 walls. Prusa does not log when its preview is ready.</p>
+      </details>
+    </div>
+    <ul>
+      <li><strong>"Orca caches" is real, and Prusa does it too.</strong> Prusa's speed reslice costs 12 % of its first slice on the Benchy and 31 % on the Bunny. Orca's costs 61 % and 48 %. Both run the same steps, so Orca's G-code export itself is slower.</li>
+      <li><strong>GPU rendering mattered for Orca.</strong> Under Xvfb (software OpenGL) Orca keeps redrawing its G-code preview: about 270 % CPU while idle on the Bunny, and slices up to 56 % slower. Orca ran on a headless GPU display (gamescope), where it idles under 1 % CPU. Prusa does not redraw while idle and ran on Xvfb.</li>
+      <li>The owner's real profiles were not touched: each launch used a new data directory, and the <code>config/</code> trees hashed the same before and after.</li>
+    </ul>
+  </section>
   <section class="panel note">
     <h2>What this does not answer</h2>
-    <p>The reslice users feel is in the GUI. Both GUIs keep the sliced object in memory, and a setting change re-runs only the steps it invalidates. No CLI keeps that state, so this study cannot see it. "Orca caches" is most likely this in-memory reuse. The next measurement should time a GUI reslice after one setting change (for example, outer-wall speed) in both slicers.</p>
+    <ul>
+      <li><strong>Why Orca's G-code export is slower.</strong> Both GUIs re-run only that step after a speed change, and Orca's takes 1.5–1.9× as long. A profile would show whether the fork should fix it.</li>
+      <li><strong>Other kinds of change.</strong> Only a speed and the wall count were measured. An infill or support change invalidates different steps.</li>
+      <li><strong>Preview time in Prusa.</strong> Prusa does not log when its preview is ready, so the time to <em>see</em> a reslice is measured for Orca only.</li>
+      <li><strong>The fork's own build.</strong> All numbers are for upstream Orca 2.5.4.</li>
+    </ul>
     <p class="muted">Orca's own <code>result.json</code> reports <code>sliced_time_with_cache</code> as half of <code>sliced_time</code> (3 s against 6 s on the Bunny). That is the engine's count of the time left after the cacheable steps, not what a CLI reslice achieves.</p>
   </section>
 
@@ -155,6 +193,7 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
       <li>The owner's Neptune 4 Pro presets: 0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % gyroid, Klipper, no supports. Orca uses the preset files, and Prusa uses their CLI mirror.</li>
       <li>Models: those Orca bundles in <code>resources/handy_models</code>, at native size.</li>
       <li>Wall time includes process start, preset loading and G-code writing, as a user sees it.</li>
+      <li>GUI: the Flathub apps (same versions), each launch with a new data directory. Synthetic X input (XTEST), timing from each slicer's log, steps and G-code values checked on every slice. Orca on a headless GPU display (gamescope), Prusa on Xvfb; GUIs on CPUs 0–7.</li>
       <li>A first full run was discarded: other load kept the load average at 7–16, and large-model times swung 6.7–13.0 s. Its data is kept next to the clean run.</li>
     </ul>
   </section>
@@ -162,7 +201,7 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
   <section>
     <h2>Limits</h2>
     <ul>
-      <li>One machine, one profile, command line only.</li>
+      <li>One machine, one profile. Two kinds of GUI setting change.</li>
       <li>No G-code accuracy comparison between the slicers, and nothing was printed. Speed only.</li>
       <li>Orca 2.5.4 is upstream, not the fork's own build (fork base: 2.5.0).</li>
     </ul>
@@ -171,6 +210,7 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
   <footer>
     <span>Write-up: <a href="https://github.com/dvystrcil/quality-first-slicer/blob/main/docs/slicing-speed-study.md">docs/slicing-speed-study.md</a> · data: <a href="https://github.com/dvystrcil/quality-first-slicer/tree/main/audit/slicing-speed">audit/slicing-speed/</a> · harness: <a href="https://github.com/dvystrcil/quality-first-slicer/tree/main/tools/slice-timing">tools/slice-timing/</a></span>
     <span>Rerun: <code>FIXTURES=&lt;gpu-batch-docker&gt;/tests/compose/fixtures/orca tools/slice-timing/run.sh &lt;workdir&gt; 5</code></span>
+    <span>GUI rerun: <code>FIXTURES=&lt;gpu-batch-docker&gt;/tests/compose/fixtures/orca tools/slice-timing/gui/run_gui.py &lt;workdir&gt; --reps 5</code></span>
   </footer>
 </div>
 </body>
