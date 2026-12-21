@@ -1,0 +1,269 @@
+[2026-12-20 21:25:34.244023] [0x00007ca76a0856c0] [info]    Exporting G-code... Resident memory: 614MB; Shared memory: 149MB; Private memory: 465MB; Peak memory usage: 613MB
+[2026-12-20 21:25:34.247043] [0x00007ca76a0856c0] [debug]   SeamPlacer: init: start
+[2026-12-20 21:25:34.308222] [0x00007ca76a0856c0] [debug]   SeamPlacer: gather occlusion meshes: start
+[2026-12-20 21:25:34.309364] [0x00007ca76a0856c0] [debug]   SeamPlacer: gather occlusion meshes: end
+[2026-12-20 21:25:34.309368] [0x00007ca76a0856c0] [debug]   SeamPlacer: decimate: start
+[2026-12-20 21:25:34.345884] [0x00007ca76a0856c0] [debug]   SeamPlacer: decimate: end
+[2026-12-20 21:25:34.345897] [0x00007ca76a0856c0] [debug]   SeamPlacer: Compute visibility sample points: start
+[2026-12-20 21:25:34.352502] [0x00007ca76a0856c0] [debug]   SeamPlacer: Compute visiblity sample points: end
+[2026-12-20 21:25:34.352515] [0x00007ca76a0856c0] [debug]   SeamPlacer: Mesh sample raidus: 1.94798
+[2026-12-20 21:25:34.352518] [0x00007ca76a0856c0] [debug]   SeamPlacer: build AABB tree: start
+[2026-12-20 21:25:34.355233] [0x00007ca76a0856c0] [debug]   SeamPlacer: build AABB tree: end
+[2026-12-20 21:25:34.355238] [0x00007ca76a0856c0] [debug]   SeamPlacer: raycast visibility of 30000 samples over 15986 triangles: end
+[2026-12-20 21:25:34.639469] [0x00007ca76a0856c0] [debug]   SeamPlacer: raycast visibility of 30000 samples over 15986 triangles: end
+[2026-12-20 21:25:34.700764] [0x00007ca76a0856c0] [debug]   SeamPlacer: init: end
+[2026-12-20 21:25:34.701861] [0x00007ca76a0856c0] [trace]   Exported layer 0 print_z 0.2 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.702462] [0x00007ca78ffff6c0] [trace]   Exported layer 1 print_z 0.4 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.702860] [0x00007ca77a0fc6c0] [trace]   Exported layer 2 print_z 0.6 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.703205] [0x00007ca77a0fc6c0] [trace]   Exported layer 3 print_z 0.8 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.703979] [0x00007ca76a4866c0] [trace]   Exported layer 4 print_z 1 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.704404] [0x00007ca77a0fc6c0] [trace]   Exported layer 5 print_z 1.2 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.704721] [0x00007ca76a0856c0] [trace]   Exported layer 6 print_z 1.4 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.705031] [0x00007ca76a0856c0] [trace]   Exported layer 7 print_z 1.6 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.705336] [0x00007ca76a0856c0] [trace]   Exported layer 8 print_z 1.8 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.705729] [0x00007ca76a8876c0] [trace]   Exported layer 9 print_z 2 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.706087] [0x00007ca76a4866c0] [trace]   Exported layer 10 print_z 2.2 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.706436] [0x00007ca76a8876c0] [trace]   Exported layer 11 print_z 2.4 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.706845] [0x00007ca78ffff6c0] [trace]   Exported layer 12 print_z 2.6 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.707187] [0x00007ca76a0856c0] [trace]   Exported layer 13 print_z 2.8 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.707565] [0x00007ca76a8876c0] [trace]   Exported layer 14 print_z 3 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.707889] [0x00007ca76a0856c0] [trace]   Exported layer 15 print_z 3.2 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.708272] [0x00007ca77a0fc6c0] [trace]   Exported layer 16 print_z 3.4 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.708582] [0x00007ca76a0856c0] [trace]   Exported layer 17 print_z 3.6 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.709156] [0x00007ca78ffff6c0] [trace]   Exported layer 18 print_z 3.8 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.709518] [0x00007ca76a0856c0] [trace]   Exported layer 19 print_z 4 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.709926] [0x00007ca78ffff6c0] [trace]   Exported layer 20 print_z 4.2 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.710324] [0x00007ca76a0856c0] [trace]   Exported layer 21 print_z 4.4 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.710744] [0x00007ca76ac886c0] [trace]   Exported layer 22 print_z 4.6 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.711124] [0x00007ca76a0856c0] [trace]   Exported layer 23 print_z 4.8 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.711492] [0x00007ca76b0896c0] [trace]   Exported layer 24 print_z 5 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.711888] [0x00007ca76a0856c0] [trace]   Exported layer 25 print_z 5.2 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.712301] [0x00007ca76b0896c0] [trace]   Exported layer 26 print_z 5.4 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.712729] [0x00007ca76a0856c0] [trace]   Exported layer 27 print_z 5.6 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.713166] [0x00007ca76b0896c0] [trace]   Exported layer 28 print_z 5.8 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.713652] [0x00007ca76a0856c0] [trace]   Exported layer 29 print_z 6 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.714364] [0x00007ca77a0fc6c0] [trace]   Exported layer 30 print_z 6.2 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.715168] [0x00007ca76a4866c0] [trace]   Exported layer 31 print_z 6.4 Resident memory: 620MB; Shared memory: 149MB; Private memory: 471MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.715636] [0x00007ca76a8876c0] [trace]   Exported layer 32 print_z 6.6 Resident memory: 620MB; Shared memory: 149MB; Private memory: 472MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.716130] [0x00007ca76a0856c0] [trace]   Exported layer 33 print_z 6.8 Resident memory: 620MB; Shared memory: 149MB; Private memory: 472MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.716642] [0x00007ca76ac886c0] [trace]   Exported layer 34 print_z 7 Resident memory: 620MB; Shared memory: 149MB; Private memory: 472MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.717131] [0x00007ca76a0856c0] [trace]   Exported layer 35 print_z 7.2 Resident memory: 620MB; Shared memory: 149MB; Private memory: 472MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.717635] [0x00007ca7787ff6c0] [trace]   Exported layer 36 print_z 7.4 Resident memory: 621MB; Shared memory: 149MB; Private memory: 472MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.718197] [0x00007ca76a0856c0] [trace]   Exported layer 37 print_z 7.6 Resident memory: 621MB; Shared memory: 149MB; Private memory: 472MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.718717] [0x00007ca7787ff6c0] [trace]   Exported layer 38 print_z 7.8 Resident memory: 621MB; Shared memory: 149MB; Private memory: 472MB; Peak memory usage: 619MB
+[2026-12-20 21:25:34.719243] [0x00007ca76a8876c0] [trace]   Exported layer 39 print_z 8 Resident memory: 621MB; Shared memory: 149MB; Private memory: 472MB; Peak memory usage: 620MB
+[2026-12-20 21:25:34.719704] [0x00007ca76ac886c0] [trace]   Exported layer 40 print_z 8.2 Resident memory: 621MB; Shared memory: 149MB; Private memory: 472MB; Peak memory usage: 620MB
+[2026-12-20 21:25:34.720104] [0x00007ca76a8876c0] [trace]   Exported layer 41 print_z 8.4 Resident memory: 621MB; Shared memory: 149MB; Private memory: 472MB; Peak memory usage: 620MB
+[2026-12-20 21:25:34.720689] [0x00007ca77a0fc6c0] [trace]   Exported layer 42 print_z 8.6 Resident memory: 621MB; Shared memory: 149MB; Private memory: 472MB; Peak memory usage: 620MB
+[2026-12-20 21:25:34.721432] [0x00007ca76ac886c0] [trace]   Exported layer 43 print_z 8.8 Resident memory: 621MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 620MB
+[2026-12-20 21:25:34.722403] [0x00007ca7787ff6c0] [trace]   Exported layer 44 print_z 9 Resident memory: 621MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 620MB
+[2026-12-20 21:25:34.723480] [0x00007ca76ac886c0] [trace]   Exported layer 45 print_z 9.2 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.724431] [0x00007ca77a0fc6c0] [trace]   Exported layer 46 print_z 9.4 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.725352] [0x00007ca7787ff6c0] [trace]   Exported layer 47 print_z 9.6 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.726186] [0x00007ca76a8876c0] [trace]   Exported layer 48 print_z 9.8 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.727071] [0x00007ca76a4866c0] [trace]   Exported layer 49 print_z 10 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.728318] [0x00007ca76ac886c0] [trace]   Exported layer 50 print_z 10.2 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.729344] [0x00007ca78ffff6c0] [trace]   Exported layer 51 print_z 10.4 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.730161] [0x00007ca76a0856c0] [trace]   Exported layer 52 print_z 10.6 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.731048] [0x00007ca76b0896c0] [trace]   Exported layer 53 print_z 10.8 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.731852] [0x00007ca76a8876c0] [trace]   Exported layer 54 print_z 11 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.732618] [0x00007ca76a0856c0] [trace]   Exported layer 55 print_z 11.2 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.733391] [0x00007ca76b0896c0] [trace]   Exported layer 56 print_z 11.4 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.734158] [0x00007ca76a8876c0] [trace]   Exported layer 57 print_z 11.6 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.734870] [0x00007ca76a0856c0] [trace]   Exported layer 58 print_z 11.8 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.735782] [0x00007ca76b0896c0] [trace]   Exported layer 59 print_z 12 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.736514] [0x00007ca76a8876c0] [trace]   Exported layer 60 print_z 12.2 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.737232] [0x00007ca76a0856c0] [trace]   Exported layer 61 print_z 12.4 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.738011] [0x00007ca77a0fc6c0] [trace]   Exported layer 62 print_z 12.6 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.739094] [0x00007ca78ffff6c0] [trace]   Exported layer 63 print_z 12.8 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.739802] [0x00007ca76a4866c0] [trace]   Exported layer 64 print_z 13 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.740485] [0x00007ca76b0896c0] [trace]   Exported layer 65 print_z 13.2 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.741218] [0x00007ca76a0856c0] [trace]   Exported layer 66 print_z 13.4 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.742024] [0x00007ca7787ff6c0] [trace]   Exported layer 67 print_z 13.6 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.742603] [0x00007ca78ffff6c0] [trace]   Exported layer 68 print_z 13.8 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.743161] [0x00007ca76a0856c0] [trace]   Exported layer 69 print_z 14 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.743904] [0x00007ca77a0fc6c0] [trace]   Exported layer 70 print_z 14.2 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.744499] [0x00007ca76a4866c0] [trace]   Exported layer 71 print_z 14.4 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.745026] [0x00007ca76a0856c0] [trace]   Exported layer 72 print_z 14.6 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.745577] [0x00007ca7787ff6c0] [trace]   Exported layer 73 print_z 14.8 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.746161] [0x00007ca76b0896c0] [trace]   Exported layer 74 print_z 15 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.746684] [0x00007ca76a0856c0] [trace]   Exported layer 75 print_z 15.2 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.747301] [0x00007ca78ffff6c0] [trace]   Exported layer 76 print_z 15.4 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.747803] [0x00007ca76ac886c0] [trace]   Exported layer 77 print_z 15.6 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.748374] [0x00007ca76a0856c0] [trace]   Exported layer 78 print_z 15.8 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.748912] [0x00007ca76ac886c0] [trace]   Exported layer 79 print_z 16 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.749393] [0x00007ca76a4866c0] [trace]   Exported layer 80 print_z 16.2 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.749861] [0x00007ca76a0856c0] [trace]   Exported layer 81 print_z 16.4 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.750382] [0x00007ca77a0fc6c0] [trace]   Exported layer 82 print_z 16.6 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.750926] [0x00007ca76b0896c0] [trace]   Exported layer 83 print_z 16.8 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.751419] [0x00007ca76a0856c0] [trace]   Exported layer 84 print_z 17 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.752049] [0x00007ca7787ff6c0] [trace]   Exported layer 85 print_z 17.2 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.752835] [0x00007ca76ac886c0] [trace]   Exported layer 86 print_z 17.4 Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 621MB
+[2026-12-20 21:25:34.753343] [0x00007ca76a0856c0] [trace]   Exported layer 87 print_z 17.6 Resident memory: 623MB; Shared memory: 149MB; Private memory: 474MB; Peak memory usage: 622MB
+[2026-12-20 21:25:34.754146] [0x00007ca76ac886c0] [trace]   Exported layer 88 print_z 17.8 Resident memory: 625MB; Shared memory: 149MB; Private memory: 476MB; Peak memory usage: 623MB
+[2026-12-20 21:25:34.754601] [0x00007ca76a0856c0] [trace]   Exported layer 89 print_z 18 Resident memory: 626MB; Shared memory: 149MB; Private memory: 477MB; Peak memory usage: 624MB
+[2026-12-20 21:25:34.755339] [0x00007ca76ac886c0] [trace]   Exported layer 90 print_z 18.2 Resident memory: 627MB; Shared memory: 149MB; Private memory: 479MB; Peak memory usage: 626MB
+[2026-12-20 21:25:34.755841] [0x00007ca76a0856c0] [trace]   Exported layer 91 print_z 18.4 Resident memory: 629MB; Shared memory: 149MB; Private memory: 480MB; Peak memory usage: 627MB
+[2026-12-20 21:25:34.756418] [0x00007ca78ffff6c0] [trace]   Exported layer 92 print_z 18.6 Resident memory: 630MB; Shared memory: 149MB; Private memory: 482MB; Peak memory usage: 629MB
+[2026-12-20 21:25:34.756986] [0x00007ca76a0856c0] [trace]   Exported layer 93 print_z 18.8 Resident memory: 631MB; Shared memory: 149MB; Private memory: 482MB; Peak memory usage: 629MB
+[2026-12-20 21:25:34.757564] [0x00007ca76a8876c0] [trace]   Exported layer 94 print_z 19 Resident memory: 631MB; Shared memory: 149MB; Private memory: 482MB; Peak memory usage: 629MB
+[2026-12-20 21:25:34.758114] [0x00007ca76a0856c0] [trace]   Exported layer 95 print_z 19.2 Resident memory: 631MB; Shared memory: 149MB; Private memory: 482MB; Peak memory usage: 630MB
+[2026-12-20 21:25:34.758686] [0x00007ca76a4866c0] [trace]   Exported layer 96 print_z 19.4 Resident memory: 631MB; Shared memory: 149MB; Private memory: 482MB; Peak memory usage: 630MB
+[2026-12-20 21:25:34.759654] [0x00007ca76ac886c0] [trace]   Exported layer 97 print_z 19.6 Resident memory: 631MB; Shared memory: 149MB; Private memory: 482MB; Peak memory usage: 630MB
+[2026-12-20 21:25:34.760439] [0x00007ca7787ff6c0] [trace]   Exported layer 98 print_z 19.8 Resident memory: 631MB; Shared memory: 149MB; Private memory: 482MB; Peak memory usage: 630MB
+[2026-12-20 21:25:34.761077] [0x00007ca76ac886c0] [trace]   Exported layer 99 print_z 20 Resident memory: 631MB; Shared memory: 149MB; Private memory: 483MB; Peak memory usage: 630MB
+[2026-12-20 21:25:34.761587] [0x00007ca76a8876c0] [trace]   Exported layer 100 print_z 20.2 Resident memory: 631MB; Shared memory: 149MB; Private memory: 483MB; Peak memory usage: 630MB
+[2026-12-20 21:25:34.762102] [0x00007ca76a0856c0] [trace]   Exported layer 101 print_z 20.4 Resident memory: 631MB; Shared memory: 149MB; Private memory: 483MB; Peak memory usage: 630MB
+[2026-12-20 21:25:34.762607] [0x00007ca78ffff6c0] [trace]   Exported layer 102 print_z 20.6 Resident memory: 632MB; Shared memory: 149MB; Private memory: 483MB; Peak memory usage: 630MB
+[2026-12-20 21:25:34.763191] [0x00007ca77a0fc6c0] [trace]   Exported layer 103 print_z 20.8 Resident memory: 632MB; Shared memory: 149MB; Private memory: 483MB; Peak memory usage: 630MB
+[2026-12-20 21:25:34.763650] [0x00007ca76a0856c0] [trace]   Exported layer 104 print_z 21 Resident memory: 632MB; Shared memory: 149MB; Private memory: 483MB; Peak memory usage: 631MB
+[2026-12-20 21:25:34.764111] [0x00007ca77a0fc6c0] [trace]   Exported layer 105 print_z 21.2 Resident memory: 632MB; Shared memory: 149MB; Private memory: 483MB; Peak memory usage: 631MB
+[2026-12-20 21:25:34.764590] [0x00007ca76a8876c0] [trace]   Exported layer 106 print_z 21.4 Resident memory: 632MB; Shared memory: 149MB; Private memory: 483MB; Peak memory usage: 631MB
+[2026-12-20 21:25:34.765122] [0x00007ca78ffff6c0] [trace]   Exported layer 107 print_z 21.6 Resident memory: 632MB; Shared memory: 149MB; Private memory: 483MB; Peak memory usage: 631MB
+[2026-12-20 21:25:34.765584] [0x00007ca76a0856c0] [trace]   Exported layer 108 print_z 21.8 Resident memory: 632MB; Shared memory: 149MB; Private memory: 483MB; Peak memory usage: 631MB
+[2026-12-20 21:25:34.766059] [0x00007ca76a8876c0] [trace]   Exported layer 109 print_z 22 Resident memory: 632MB; Shared memory: 149MB; Private memory: 483MB; Peak memory usage: 631MB
+[2026-12-20 21:25:34.766545] [0x00007ca76a0856c0] [trace]   Exported layer 110 print_z 22.2 Resident memory: 632MB; Shared memory: 149MB; Private memory: 483MB; Peak memory usage: 631MB
+[2026-12-20 21:25:34.767063] [0x00007ca76a8876c0] [trace]   Exported layer 111 print_z 22.4 Resident memory: 632MB; Shared memory: 149MB; Private memory: 484MB; Peak memory usage: 631MB
+[2026-12-20 21:25:34.767535] [0x00007ca76a0856c0] [trace]   Exported layer 112 print_z 22.6 Resident memory: 632MB; Shared memory: 149MB; Private memory: 484MB; Peak memory usage: 631MB
+[2026-12-20 21:25:34.768145] [0x00007ca7787ff6c0] [trace]   Exported layer 113 print_z 22.8 Resident memory: 632MB; Shared memory: 149MB; Private memory: 484MB; Peak memory usage: 631MB
+[2026-12-20 21:25:34.768657] [0x00007ca76a0856c0] [trace]   Exported layer 114 print_z 23 Resident memory: 632MB; Shared memory: 149MB; Private memory: 484MB; Peak memory usage: 631MB
+[2026-12-20 21:25:34.769261] [0x00007ca76ac886c0] [trace]   Exported layer 115 print_z 23.2 Resident memory: 632MB; Shared memory: 149MB; Private memory: 484MB; Peak memory usage: 631MB
+[2026-12-20 21:25:34.769729] [0x00007ca76a0856c0] [trace]   Exported layer 116 print_z 23.4 Resident memory: 632MB; Shared memory: 149MB; Private memory: 484MB; Peak memory usage: 631MB
+[2026-12-20 21:25:34.770285] [0x00007ca76b0896c0] [trace]   Exported layer 117 print_z 23.6 Resident memory: 633MB; Shared memory: 149MB; Private memory: 484MB; Peak memory usage: 631MB
+[2026-12-20 21:25:34.770714] [0x00007ca76a0856c0] [trace]   Exported layer 118 print_z 23.8 Resident memory: 633MB; Shared memory: 149MB; Private memory: 484MB; Peak memory usage: 631MB
+[2026-12-20 21:25:34.771211] [0x00007ca78ffff6c0] [trace]   Exported layer 119 print_z 24 Resident memory: 633MB; Shared memory: 149MB; Private memory: 484MB; Peak memory usage: 631MB
+[2026-12-20 21:25:34.771989] [0x00007ca76b0896c0] [trace]   Exported layer 120 print_z 24.2 Resident memory: 633MB; Shared memory: 149MB; Private memory: 484MB; Peak memory usage: 631MB
+[2026-12-20 21:25:34.772466] [0x00007ca76a0856c0] [trace]   Exported layer 121 print_z 24.4 Resident memory: 633MB; Shared memory: 149MB; Private memory: 484MB; Peak memory usage: 631MB
+[2026-12-20 21:25:34.772956] [0x00007ca77a0fc6c0] [trace]   Exported layer 122 print_z 24.6 Resident memory: 633MB; Shared memory: 149MB; Private memory: 484MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.773407] [0x00007ca76a0856c0] [trace]   Exported layer 123 print_z 24.8 Resident memory: 633MB; Shared memory: 149MB; Private memory: 484MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.773851] [0x00007ca77a0fc6c0] [trace]   Exported layer 124 print_z 25 Resident memory: 633MB; Shared memory: 149MB; Private memory: 484MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.774292] [0x00007ca76a0856c0] [trace]   Exported layer 125 print_z 25.2 Resident memory: 633MB; Shared memory: 149MB; Private memory: 484MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.774717] [0x00007ca77a0fc6c0] [trace]   Exported layer 126 print_z 25.4 Resident memory: 633MB; Shared memory: 149MB; Private memory: 484MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.775155] [0x00007ca76a4866c0] [trace]   Exported layer 127 print_z 25.6 Resident memory: 633MB; Shared memory: 149MB; Private memory: 484MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.775565] [0x00007ca76a0856c0] [trace]   Exported layer 128 print_z 25.8 Resident memory: 633MB; Shared memory: 149MB; Private memory: 484MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.776034] [0x00007ca76ac886c0] [trace]   Exported layer 129 print_z 26 Resident memory: 633MB; Shared memory: 149MB; Private memory: 484MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.776436] [0x00007ca76a0856c0] [trace]   Exported layer 130 print_z 26.2 Resident memory: 633MB; Shared memory: 149MB; Private memory: 484MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.776846] [0x00007ca76ac886c0] [trace]   Exported layer 131 print_z 26.4 Resident memory: 633MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.777185] [0x00007ca76a0856c0] [trace]   Exported layer 132 print_z 26.6 Resident memory: 633MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.777547] [0x00007ca78ffff6c0] [trace]   Exported layer 133 print_z 26.8 Resident memory: 633MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.777871] [0x00007ca76a0856c0] [trace]   Exported layer 134 print_z 27 Resident memory: 633MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.778222] [0x00007ca77a0fc6c0] [trace]   Exported layer 135 print_z 27.2 Resident memory: 633MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.778534] [0x00007ca76a0856c0] [trace]   Exported layer 136 print_z 27.4 Resident memory: 633MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.778859] [0x00007ca77a0fc6c0] [trace]   Exported layer 137 print_z 27.6 Resident memory: 633MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.779177] [0x00007ca76a0856c0] [trace]   Exported layer 138 print_z 27.8 Resident memory: 633MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.779640] [0x00007ca76a8876c0] [trace]   Exported layer 139 print_z 28 Resident memory: 633MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.779946] [0x00007ca76a0856c0] [trace]   Exported layer 140 print_z 28.2 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.780261] [0x00007ca77a0fc6c0] [trace]   Exported layer 141 print_z 28.4 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.780559] [0x00007ca76a0856c0] [trace]   Exported layer 142 print_z 28.6 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.780907] [0x00007ca77a0fc6c0] [trace]   Exported layer 143 print_z 28.8 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.781222] [0x00007ca76a0856c0] [trace]   Exported layer 144 print_z 29 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.781547] [0x00007ca77a0fc6c0] [trace]   Exported layer 145 print_z 29.2 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.781866] [0x00007ca76a0856c0] [trace]   Exported layer 146 print_z 29.4 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.782204] [0x00007ca7787ff6c0] [trace]   Exported layer 147 print_z 29.6 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.782478] [0x00007ca76a0856c0] [trace]   Exported layer 148 print_z 29.8 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.782797] [0x00007ca76ac886c0] [trace]   Exported layer 149 print_z 30 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.783077] [0x00007ca76a0856c0] [trace]   Exported layer 150 print_z 30.2 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.783388] [0x00007ca76ac886c0] [trace]   Exported layer 151 print_z 30.4 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.783674] [0x00007ca76a0856c0] [trace]   Exported layer 152 print_z 30.6 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 632MB
+[2026-12-20 21:25:34.784099] [0x00007ca76b0896c0] [trace]   Exported layer 153 print_z 30.8 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.784424] [0x00007ca76a0856c0] [trace]   Exported layer 154 print_z 31 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.784760] [0x00007ca76a4866c0] [trace]   Exported layer 155 print_z 31.2 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.785079] [0x00007ca76a0856c0] [trace]   Exported layer 156 print_z 31.4 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.785436] [0x00007ca76ac886c0] [trace]   Exported layer 157 print_z 31.6 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.785775] [0x00007ca76a0856c0] [trace]   Exported layer 158 print_z 31.8 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.786161] [0x00007ca78ffff6c0] [trace]   Exported layer 159 print_z 32 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.786443] [0x00007ca76a0856c0] [trace]   Exported layer 160 print_z 32.2 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.786709] [0x00007ca7787ff6c0] [trace]   Exported layer 161 print_z 32.4 Resident memory: 634MB; Shared memory: 149MB; Private memory: 485MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.786974] [0x00007ca77a0fc6c0] [trace]   Exported layer 162 print_z 32.6 Resident memory: 634MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.787217] [0x00007ca76a0856c0] [trace]   Exported layer 163 print_z 32.8 Resident memory: 634MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.787498] [0x00007ca77a0fc6c0] [trace]   Exported layer 164 print_z 33 Resident memory: 634MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.787756] [0x00007ca76a0856c0] [trace]   Exported layer 165 print_z 33.2 Resident memory: 634MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.788004] [0x00007ca77a0fc6c0] [trace]   Exported layer 166 print_z 33.4 Resident memory: 634MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.788247] [0x00007ca7787ff6c0] [trace]   Exported layer 167 print_z 33.6 Resident memory: 634MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.788422] [0x00007ca76a0856c0] [trace]   Exported layer 168 print_z 33.8 Resident memory: 634MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.788619] [0x00007ca78ffff6c0] [trace]   Exported layer 169 print_z 34 Resident memory: 634MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.788843] [0x00007ca76ac886c0] [trace]   Exported layer 170 print_z 34.2 Resident memory: 634MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.789071] [0x00007ca76a0856c0] [trace]   Exported layer 171 print_z 34.4 Resident memory: 634MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.789288] [0x00007ca76b0896c0] [trace]   Exported layer 172 print_z 34.6 Resident memory: 634MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.789470] [0x00007ca76a0856c0] [trace]   Exported layer 173 print_z 34.8 Resident memory: 634MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.789695] [0x00007ca76ac886c0] [trace]   Exported layer 174 print_z 35 Resident memory: 635MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.789899] [0x00007ca76a0856c0] [trace]   Exported layer 175 print_z 35.2 Resident memory: 635MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.790194] [0x00007ca76b0896c0] [trace]   Exported layer 176 print_z 35.4 Resident memory: 635MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.790509] [0x00007ca76a0856c0] [trace]   Exported layer 177 print_z 35.6 Resident memory: 635MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.790896] [0x00007ca78ffff6c0] [trace]   Exported layer 178 print_z 35.8 Resident memory: 635MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.791275] [0x00007ca76a0856c0] [trace]   Exported layer 179 print_z 36 Resident memory: 635MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.791658] [0x00007ca76a4866c0] [trace]   Exported layer 180 print_z 36.2 Resident memory: 635MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.792042] [0x00007ca78ffff6c0] [trace]   Exported layer 181 print_z 36.4 Resident memory: 635MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 633MB
+[2026-12-20 21:25:34.792423] [0x00007ca7787ff6c0] [trace]   Exported layer 182 print_z 36.6 Resident memory: 635MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 634MB
+[2026-12-20 21:25:34.792604] [0x00007ca76a0856c0] [trace]   Exported layer 183 print_z 36.8 Resident memory: 635MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 634MB
+[2026-12-20 21:25:34.792820] [0x00007ca76a0856c0] [trace]   Exported layer 184 print_z 37 Resident memory: 635MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 634MB
+[2026-12-20 21:25:34.793155] [0x00007ca78ffff6c0] [trace]   Exported layer 185 print_z 37.2 Resident memory: 635MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 634MB
+[2026-12-20 21:25:34.793463] [0x00007ca76a8876c0] [trace]   Exported layer 186 print_z 37.4 Resident memory: 635MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 634MB
+[2026-12-20 21:25:34.793752] [0x00007ca76a0856c0] [trace]   Exported layer 187 print_z 37.6 Resident memory: 635MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 634MB
+[2026-12-20 21:25:34.794143] [0x00007ca76b0896c0] [trace]   Exported layer 188 print_z 37.8 Resident memory: 635MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 634MB
+[2026-12-20 21:25:34.794611] [0x00007ca78ffff6c0] [trace]   Exported layer 189 print_z 38 Resident memory: 635MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 634MB
+[2026-12-20 21:25:34.794911] [0x00007ca76a0856c0] [trace]   Exported layer 190 print_z 38.2 Resident memory: 635MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 634MB
+[2026-12-20 21:25:34.795162] [0x00007ca76a0856c0] [trace]   Exported layer 191 print_z 38.4 Resident memory: 635MB; Shared memory: 149MB; Private memory: 486MB; Peak memory usage: 634MB
+[2026-12-20 21:25:34.795457] [0x00007ca76ac886c0] [trace]   Exported layer 192 print_z 38.6 Resident memory: 635MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 634MB
+[2026-12-20 21:25:34.795728] [0x00007ca76a0856c0] [trace]   Exported layer 193 print_z 38.8 Resident memory: 635MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 634MB
+[2026-12-20 21:25:34.796038] [0x00007ca76ac886c0] [trace]   Exported layer 194 print_z 39 Resident memory: 635MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 634MB
+[2026-12-20 21:25:34.796293] [0x00007ca76a0856c0] [trace]   Exported layer 195 print_z 39.2 Resident memory: 635MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 634MB
+[2026-12-20 21:25:34.796547] [0x00007ca77a0fc6c0] [trace]   Exported layer 196 print_z 39.4 Resident memory: 635MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 634MB
+[2026-12-20 21:25:34.796776] [0x00007ca76a0856c0] [trace]   Exported layer 197 print_z 39.6 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 634MB
+[2026-12-20 21:25:34.797099] [0x00007ca76ac886c0] [trace]   Exported layer 198 print_z 39.8 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 634MB
+[2026-12-20 21:25:34.797306] [0x00007ca76a0856c0] [trace]   Exported layer 199 print_z 40 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 634MB
+[2026-12-20 21:25:34.797527] [0x00007ca76b0896c0] [trace]   Exported layer 200 print_z 40.2 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 634MB
+[2026-12-20 21:25:34.797674] [0x00007ca76ac886c0] [trace]   Exported layer 201 print_z 40.4 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.797814] [0x00007ca76a0856c0] [trace]   Exported layer 202 print_z 40.6 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.797988] [0x00007ca78ffff6c0] [trace]   Exported layer 203 print_z 40.8 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.798146] [0x00007ca76a4866c0] [trace]   Exported layer 204 print_z 41 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.798286] [0x00007ca76a0856c0] [trace]   Exported layer 205 print_z 41.2 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.798452] [0x00007ca76ac886c0] [trace]   Exported layer 206 print_z 41.4 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.798595] [0x00007ca76a0856c0] [trace]   Exported layer 207 print_z 41.6 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.798759] [0x00007ca76ac886c0] [trace]   Exported layer 208 print_z 41.8 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.798903] [0x00007ca76a0856c0] [trace]   Exported layer 209 print_z 42 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.799067] [0x00007ca76ac886c0] [trace]   Exported layer 210 print_z 42.2 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.799223] [0x00007ca77a0fc6c0] [trace]   Exported layer 211 print_z 42.4 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.799362] [0x00007ca76a0856c0] [trace]   Exported layer 212 print_z 42.6 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.799529] [0x00007ca78ffff6c0] [trace]   Exported layer 213 print_z 42.8 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.799664] [0x00007ca76a0856c0] [trace]   Exported layer 214 print_z 43 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.799832] [0x00007ca76b0896c0] [trace]   Exported layer 215 print_z 43.2 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.799983] [0x00007ca76a0856c0] [trace]   Exported layer 216 print_z 43.4 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.800179] [0x00007ca78ffff6c0] [trace]   Exported layer 217 print_z 43.6 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.800353] [0x00007ca76a4866c0] [trace]   Exported layer 218 print_z 43.8 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.800519] [0x00007ca76a0856c0] [trace]   Exported layer 219 print_z 44 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.800713] [0x00007ca76ac886c0] [trace]   Exported layer 220 print_z 44.2 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.800889] [0x00007ca76a4866c0] [trace]   Exported layer 221 print_z 44.4 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.801065] [0x00007ca76a0856c0] [trace]   Exported layer 222 print_z 44.6 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.801260] [0x00007ca76ac886c0] [trace]   Exported layer 223 print_z 44.8 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.801434] [0x00007ca76a0856c0] [trace]   Exported layer 224 print_z 45 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.801631] [0x00007ca76ac886c0] [trace]   Exported layer 225 print_z 45.2 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.801824] [0x00007ca76b0896c0] [trace]   Exported layer 226 print_z 45.4 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.802000] [0x00007ca76a0856c0] [trace]   Exported layer 227 print_z 45.6 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.802188] [0x00007ca76b0896c0] [trace]   Exported layer 228 print_z 45.8 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.802349] [0x00007ca76a0856c0] [trace]   Exported layer 229 print_z 46 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.802541] [0x00007ca76ac886c0] [trace]   Exported layer 230 print_z 46.2 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.802700] [0x00007ca76a0856c0] [trace]   Exported layer 231 print_z 46.4 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.802902] [0x00007ca78ffff6c0] [trace]   Exported layer 232 print_z 46.6 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.803094] [0x00007ca76ac886c0] [trace]   Exported layer 233 print_z 46.8 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.803259] [0x00007ca76a0856c0] [trace]   Exported layer 234 print_z 47 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.803447] [0x00007ca76ac886c0] [trace]   Exported layer 235 print_z 47.2 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.803620] [0x00007ca77a0fc6c0] [trace]   Exported layer 236 print_z 47.4 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.803817] [0x00007ca76b0896c0] [trace]   Exported layer 237 print_z 47.6 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.803989] [0x00007ca76a0856c0] [trace]   Exported layer 238 print_z 47.8 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.804188] [0x00007ca76ac886c0] [trace]   Exported layer 239 print_z 48 Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.804681] [0x00007ca76a0856c0] [debug]   Start processing gcode,  Resident memory: 636MB; Shared memory: 149MB; Private memory: 487MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.806478] [0x00007ca76a0856c0] [info]    === FEATURE STATS BEGIN (feature_name:time_normal(s):filament_length(m)) ===
+[2026-12-20 21:25:34.806492] [0x00007ca76a0856c0] [info]    Perimeter:1520.56:1.758
+[2026-12-20 21:25:34.806496] [0x00007ca76a0856c0] [info]    Externalperimeter:827.16:1.016
+[2026-12-20 21:25:34.806500] [0x00007ca76a0856c0] [info]    Overhangperimeter:6.67:0.011
+[2026-12-20 21:25:34.806503] [0x00007ca76a0856c0] [info]    Internalinfill:169.90:0.467
+[2026-12-20 21:25:34.806506] [0x00007ca76a0856c0] [info]    Solidinfill:204.26:0.862
+[2026-12-20 21:25:34.806510] [0x00007ca76a0856c0] [info]    Topsolidinfill:36.17:0.116
+[2026-12-20 21:25:34.806513] [0x00007ca76a0856c0] [info]    Bridgeinfill:90.03:0.234
+[2026-12-20 21:25:34.806516] [0x00007ca76a0856c0] [info]    Skirt/Brim:1.00:0.005
+[2026-12-20 21:25:34.806519] [0x00007ca76a0856c0] [info]    Travel:158.41:0.000
+[2026-12-20 21:25:34.806523] [0x00007ca76a0856c0] [info]    Total:3222.18:4.468
+[2026-12-20 21:25:34.806524] [0x00007ca76a0856c0] [info]    === FEATURE STATS END ===
+[2026-12-20 21:25:34.836194] [0x00007ca76a0856c0] [debug]   Finished processing gcode,  Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 635MB
+[2026-12-20 21:25:34.836217] [0x00007ca76a0856c0] [info]    Exporting G-code finished Resident memory: 622MB; Shared memory: 149MB; Private memory: 473MB; Peak memory usage: 635MB

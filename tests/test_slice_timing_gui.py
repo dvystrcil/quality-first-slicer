@@ -137,5 +137,129 @@ class Summary(unittest.TestCase):
             self.assertEqual(data["orca_over_prusa"], [{"model": "small", "mode": "first", "ratio": 1.25}])
 
 
+def olog(t, msg):
+    """An Orca GUI log line at 2026-12-20 14:00:t."""
+    return f"[debug]\t2026-12-20 14:00:{t:09.6f}[Thread 0x1]:{msg} Resident memory: 1MB"
+
+
+def plog(t, msg):
+    """A PrusaSlicer --loglevel log line at 2026-12-20 14:00:t."""
+    return f"[2026-12-20 14:00:{t:09.6f}] [0x1] [debug]   {msg} Resident memory: 1MB"
+
+
+class ExportPhases(unittest.TestCase):
+    """The "Exporting G-code" step split by the log lines both slicers write inside it."""
+
+    TRACE = [olog(1.0, "Exporting G-code..."), olog(1.25, "Exported layer 0 print_z 0.2"),
+             olog(1.5, "Exported layer 1 print_z 0.4"), olog(2.0, "Exported layer 2 print_z 0.6"),
+             olog(2.1, "Start processing gcode,"), olog(2.4, "Finished processing gcode to /tmp/x.gcode "),
+             olog(2.45, "Exporting G-code finished")]
+
+    def test_trace_log_gives_all_five_phases(self):
+        self.assertEqual(RUN.export_phases(self.TRACE), {
+            "export_ms": 1450, "setup_ms": 250, "layers_ms": 750, "tail_ms": 100,
+            "generate_ms": 1100, "finalize_ms": 300, "write_ms": 50, "layers": 3})
+
+    def test_debug_log_has_no_layer_lines(self):
+        lines = [l for l in self.TRACE if "Exported layer" not in l]
+        self.assertEqual(RUN.export_phases(lines), {
+            "export_ms": 1450, "setup_ms": None, "layers_ms": None, "tail_ms": None,
+            "generate_ms": 1100, "finalize_ms": 300, "write_ms": 50, "layers": 0})
+
+    def test_prusa_lines_parse_the_same(self):
+        lines = [plog(5.0, "Exporting G-code..."), plog(5.5, "Exported layer 0 print_z 0.2"),
+                 plog(6.0, "Start processing gcode,"), plog(6.2, "Finished processing gcode,"),
+                 plog(6.3, "Exporting G-code finished")]
+        self.assertEqual(RUN.export_phases(lines), {
+            "export_ms": 1300, "setup_ms": 500, "layers_ms": 0, "tail_ms": 500,
+            "generate_ms": 1000, "finalize_ms": 200, "write_ms": 100, "layers": 1})
+
+    def test_only_the_last_export_counts(self):
+        # a log read across two slices: the phases belong to the second export
+        early = [olog(0.1, "Exporting G-code..."), olog(0.2, "Exported layer 0 print_z 0.2"),
+                 olog(0.3, "Start processing gcode,"), olog(0.4, "Finished processing gcode to a "),
+                 olog(0.5, "Exporting G-code finished")]
+        self.assertEqual(RUN.export_phases(early + self.TRACE)["export_ms"], 1450)
+        self.assertEqual(RUN.export_phases(early + self.TRACE)["layers"], 3)
+
+    def test_no_export_gives_none(self):
+        self.assertIsNone(RUN.export_phases([olog(1.0, "Generating walls...")]))
+
+    def test_unfinished_export_has_no_end_phases(self):
+        p = RUN.export_phases(self.TRACE[:4])
+        self.assertEqual((p["export_ms"], p["generate_ms"], p["finalize_ms"], p["layers"]), (None, None, None, 3))
+
+
+class OrcaSet(unittest.TestCase):
+    def test_parses_kind_key_value(self):
+        self.assertEqual(RUN.parse_set("process:reduce_crossing_wall=0"), ("process", "reduce_crossing_wall", "0"))
+        self.assertEqual(RUN.parse_set("machine:thumbnails="), ("machine", "thumbnails", ""))
+        self.assertEqual(RUN.parse_set('filament:enable_pressure_advance=["0"]'),
+                         ("filament", "enable_pressure_advance", ["0"]))
+
+    def test_rejects_unknown_kind_and_missing_equals(self):
+        for bad in ("printer:x=1", "process:x", "x=1"):
+            with self.assertRaises(ValueError):
+                RUN.parse_set(bad)
+
+    def test_seed_applies_overrides_to_the_fixture_copy_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            fx = Path(d) / "fx"
+            for kind, body in (("machine", {"thumbnails": "32x32/PNG", "name": "m"}),
+                               ("process", {"reduce_crossing_wall": "1"}), ("filament", {"x": ["1"]})):
+                (fx / kind).mkdir(parents=True)
+                (fx / kind / f"{kind}.json").write_text(json.dumps(body))
+            seed = RUN.orca_seed(Path(d) / "w", fx, [("machine", "thumbnails", ""), ("process", "reduce_crossing_wall", "0")])
+            m = json.loads((seed / "user/default/machine/machine.json").read_text())
+            p = json.loads((seed / "user/default/process/process.json").read_text())
+            self.assertEqual((m["thumbnails"], m["name"], p["reduce_crossing_wall"]), ("", "m", "0"))
+            self.assertEqual(json.loads((fx / "machine/machine.json").read_text())["thumbnails"], "32x32/PNG")
+
+    def test_seed_log_level(self):
+        with tempfile.TemporaryDirectory() as d:
+            fx = Path(d) / "fx"
+            for kind in ("machine", "process", "filament"):
+                (fx / kind).mkdir(parents=True)
+            seed = RUN.orca_seed(Path(d) / "w", fx, [], log_level="trace")
+            conf = json.loads((seed / "OrcaSlicer.conf").read_text())
+            self.assertEqual(conf["app"]["log_severity_level"], "trace")
+
+
+class PhaseSummary(unittest.TestCase):
+    def prow(self, variant="base", rep=1, rc=0, gen=1000, fin=200, slicer="orca"):
+        r = row(slicer=slicer, mode="gcode", rep=rep, rc=rc)
+        r.update(variant=variant, phases={"export_ms": gen + fin + 10, "setup_ms": None, "layers_ms": None,
+                                          "tail_ms": None, "generate_ms": gen, "finalize_ms": fin,
+                                          "write_ms": 10, "layers": 0})
+        return r
+
+    def test_medians_per_variant_and_failed_left_out(self):
+        rows = [self.prow(rep=1, gen=1000), self.prow(rep=2, gen=1400), self.prow(rep=3, gen=1200),
+                self.prow(rep=4, rc=3, gen=9), self.prow(variant="no-thumbs", gen=700), row(mode="gcode")]
+        p = SUM.phases(rows)
+        self.assertEqual(p[("small", "orca", "base", "gcode")]["generate_ms"], 1200)
+        self.assertEqual(p[("small", "orca", "base", "gcode")]["n"], 3)
+        self.assertEqual(p[("small", "orca", "no-thumbs", "gcode")]["generate_ms"], 700)
+        self.assertIsNone(p[("small", "orca", "base", "gcode")]["setup_ms"])
+        self.assertEqual(len(p), 2)  # the row without phases is not a group
+
+    def test_row_without_variant_is_base(self):
+        r = self.prow()
+        del r["variant"]
+        self.assertIn(("small", "orca", "base", "gcode"), SUM.phases([r]))
+
+    def test_cli_main_table_uses_base_rows_and_lists_every_variant_phase(self):
+        rows = [self.prow(gen=1000), self.prow(variant="no-thumbs", gen=500)]
+        rows[1]["wall_ms"] = 1
+        with tempfile.TemporaryDirectory() as d:
+            src = Path(d) / "runs.jsonl"
+            src.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+            out = Path(d) / "s.json"
+            self.assertEqual(SUM.main([str(src), "--json", str(out)]), 0)
+            data = json.loads(out.read_text())
+            self.assertEqual([g["wall_ms"]["median"] for g in data["groups"]], [1000])
+            self.assertEqual(sorted(p["variant"] for p in data["export_phases"]), ["base", "no-thumbs"])
+
+
 if __name__ == "__main__":
     unittest.main()

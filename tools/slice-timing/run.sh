@@ -5,6 +5,10 @@
 # interleaved so drift on the machine hits both. Writes WORKDIR/runs.jsonl and WORKDIR/env.json, then
 # summarize.py's table. Inputs: the two gpu-batch images, the Neptune 4 Pro fixture presets
 # (FIXTURES, from dvystrcil/gpu-batch-docker tests/compose/fixtures/orca) and the models Orca bundles.
+#
+# No profile mode here: Orca's CLI log (--debug N --logfile F) has no timestamps, so it cannot split the
+# export step. The export profile runs in the GUIs instead: gui/profile_export.sh, then
+# gui/export_log_phases.py (docs/slicing-speed-study.md, "GUI reslice — export profiling").
 set -euo pipefail
 W=$(realpath -m "$1"); REPS=${2:-5}
 HERE=$(cd "$(dirname "$0")" && pwd)

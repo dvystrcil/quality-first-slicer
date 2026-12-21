@@ -23,7 +23,7 @@ Medians of 5 runs; full spread in the [data](#data).
 3. **On a large print with a light mesh, the two tie.** On the Bunny (592 layers), the medians are within 1.5 %; single runs differ by up to 5 %.
 4. **Orca's command-line slice cache doesn't make a reslice faster; it makes it slower.** A reslice with `--load-slicedata` took 12 % (small), 3 % (medium) and 26 % (large) longer than slicing the same 3MF without the cache. Writing the cache with `--export-slicedata` also adds 8–13 % to the slice that writes it. The cache is safe: the G-code was identical with and without it, for every model.
 5. **Orca was deterministic, and Prusa was not on the cube.** Five identical Prusa runs gave 3 different G-code files for the cube; every Orca mode gave one. The [base comparison](base-comparison-prusaslicer-3.0.md) §6 saw the same with Prusa 3.0 (path order only).
-6. **In the GUI, Prusa reslices faster than Orca after a G-code-only change.** Both GUIs keep the sliced object in memory and re-run only G-code export, but Prusa's export is 1.5–1.9× faster. After a wall-count change both re-run the same steps, and the cold-slice pattern returns. "Orca is faster on a reslice because it caches" does not hold. Details in [GUI reslice](#gui-reslice).
+6. **In the GUI, Prusa reslices faster than Orca after a G-code-only change.** Both GUIs keep the sliced object in memory and re-run only G-code export, but Prusa's export is 1.5–1.9× faster. After a wall-count change both re-run the same steps, and the cold-slice pattern returns. "Orca is faster on a reslice because it caches" does not hold. Details in [GUI reslice](#gui-reslice). Most of the export gap is Orca's per-layer pipeline. Avoid crossing walls is on in the Orca preset and off in the Prusa config, and it is a third to two-thirds of the gap ([export profiling](#gui-reslice--export-profiling)).
 
 ## GUI reslice
 
@@ -62,12 +62,77 @@ So the owner's "Orca caches" observation is real in-memory reuse, but Prusa does
 
 ### What this does not answer
 
-- **Why Orca's G-code export is slower.** Both GUIs re-run only "Exporting G-code" after a speed change, but Orca's takes 1.5–1.9× as long. A profile of that step would tell whether it is worth fixing in the fork.
+- **Why Orca's G-code export is slower** is answered in [export profiling](#gui-reslice--export-profiling): mostly avoid crossing walls, which the Prusa config leaves off, and Orca's per-layer pipeline.
 - **Other kinds of change.** Only two were measured: a speed (G-code only) and the wall count (walls on). An infill or support change invalidates different steps.
 - **Preview time in Prusa.** Prusa does not log when its preview is ready, so the time a user waits to *see* the result is measured for Orca only.
 - **The fork's own build.** The GUI numbers are for upstream Orca 2.5.4, like the CLI numbers.
 
 Orca's `result.json` reports `sliced_time_with_cache` (3 s against `sliced_time` 6 s on the Bunny). That is the engine's own count of the time left after the cacheable steps. It is not what a CLI reslice achieves, as finding 4 shows.
+
+### GUI reslice — export profiling
+
+This answers why Orca's G-code export is slower ([#79](https://github.com/dvystrcil/quality-first-slicer/issues/79)). Both slicers' `do_export` writes the same log lines inside the "Exporting G-code" step, and at trace level a line per exported layer. The harness splits the step at those lines:
+
+- **setup:** from "Exporting G-code..." to layer 0. It holds the start G-code, tool ordering, thumbnails and **seam placement**. Seam placement logs its own sub-steps, including the mesh-visibility **raycast**.
+- **layers:** layer 0 to the last layer. This is the per-layer pipeline: G-code generation (travel planning, wipes, overhang speeds), the cooling buffer (`m_cooling_buffer`), Orca's fan mover and pressure-advance stages, and the G-code processor reading each line as it is written.
+- **finalize:** `GCodeProcessor::finalize`, the post-pass that rewrites the file with time estimates (M73). The setup calls `DoExport::init_gcode_processor` to prepare the processor.
+- **write:** the rename of the temporary file (0–1 ms in every run).
+
+Then each Orca export feature that the Neptune 4 Pro preset turns on and the Prusa config leaves off was turned off, one at a time, in a copy of the preset. Every variant was re-timed on the same `gcode` reslice (outer-wall speed 200 → 150 mm/s).
+
+**The gap reproduces.** Ctrl+R to G-code took Orca 1.13 s against Prusa 0.62 s on the Benchy, and 2.85 s against 1.84 s on the Bunny. [#78](https://github.com/dvystrcil/quality-first-slicer/pull/78) measured 1.12/0.59 s and 2.83/1.83 s at debug log level, so the trace log adds no measurable time.
+
+`gcode` reslice, median ms of 3 runs:
+
+| Model | Slicer | Export | Setup | of it: seam placement | of that: raycast | Layers | Finalize |
+|---|---|---|---|---|---|---|---|
+| Benchy | Orca | 1087 | 558 | 508 | 383 | 499 | 28 |
+| Benchy | Prusa | 592 | 458 | 454 | 284 | 101 | 32 |
+| Bunny | Orca | 2766 | 585 | 539 | 209 | 1789 | 391 |
+| Bunny | Prusa | 1821 | 406 | 396 | 151 | 1054 | 364 |
+
+Export spread across the 3 runs: Orca 1061–1146 and 2735–2816 ms, Prusa 564–607 and 1776–1847 ms.
+
+**The per-layer pipeline is about 80 % of the gap.** On the Benchy, Orca's export is 495 ms longer: layers +398 ms, setup +100 ms, finalize −4 ms. On the Bunny it is 945 ms longer: layers +735 ms, setup +179 ms, finalize +27 ms.
+
+Orca with one feature off, `gcode` reslice, median export ms (base 1087 / 2766):
+
+| Variant (`--orca-set`) | Benchy | Bunny |
+|---|---|---|
+| `reduce_crossing_wall=0` (avoid crossing walls off) | **751** | **2450** |
+| `thumbnails=` (none) | 1098 | 2836 |
+| `enable_pressure_advance=["0"]` | 1098 | 2820 |
+| `fan_speedup_time=0`, `fan_kickstart=0` (fan mover off) | 1115 | 2840 |
+| `exclude_object=0` | 1082 | 2855 |
+| `enable_overhang_speed=["0"]` | 1173 | 2850 |
+| `reduce_infill_retraction=0` | 1145 | 2837 |
+| `wipe=["0"]`, `wipe_on_loops=0` | 1138 | 3137 |
+| all of the above | **730** | **2362** |
+
+Each override was read back from the G-code's config block in every run. The variants ran at a 1-minute load average of 1.0–3.3, the base at 1.0–2.6, all from the slicers. Only avoid-crossing-walls moves the time by more than the spread. The other seven are at or above the base.
+
+#### Top contributors
+
+| # | Contributor | Cost in Orca's `gcode` reslice | Setting? | Evidence |
+|---|---|---|---|---|
+| 1 | **Avoid crossing walls**: travel planning around walls, in the per-layer pipeline | −336 ms on the Benchy (68 % of the gap), −316 ms on the Bunny (33 %) | **setting: yes**: `reduce_crossing_wall`. The Prusa config has `avoid_crossing_perimeters = 0` | measured (variant) |
+| 2 | **Rest of the per-layer pipeline**: Orca's G-code generation and its pipeline stages, against Prusa's | With all features off, layers take 180 against 101 ms on the Benchy and 1392 against 1054 ms on the Bunny: +79 and +338 ms | **setting: no**: code. Turning off the fan mover and pressure advance (`pressure_advance` stage) did not shorten it, so it is in generation, the `cooling_buffer` stage or the inline G-code processor; these logs cannot split it further | measured (phase) |
+| 3 | **Seam placement**, redone on every export by both slicers | Orca +54 ms (Benchy) and +143 ms (Bunny) over Prusa; the raycast is 209–383 ms of Orca's 508–539 ms | **setting: no** that keeps the same seams. In Orca's `SeamPlacer::init` the raycast runs only for the aligned, nearest and aligned-back seam positions, so another `seam_position` skips it, but it moves the seams. Not measured | measured (phase); source |
+| 4 | **G-code processor post-pass** (`GCodeProcessor::finalize`; set up by `init_gcode_processor`) | Same in both: 28 against 32 ms (Benchy), 391 against 364 ms (Bunny) | setting: no; **not a contributor** | measured (phase) |
+| — | Thumbnails, pressure advance (`enable_pressure_advance`; adaptive pressure advance is already off), fan mover, exclude-object labels, overhang speed, wipe, retract check | No change beyond the spread | setting: yes for each; **not contributors** | measured (variant) |
+
+Avoid crossing walls is a quality feature: it keeps travels inside the part, so fewer travels cross a wall and leave a string or a mark. Turning it off is not proposed; the comparison was simply unequal on that point. A fair test of item 1 is Prusa with `avoid_crossing_perimeters = 1`, which was not run. The two slicers' implementations of that feature differ, so it may cost Prusa less.
+
+Seam placement is the setup phase of both slicers, and both recompute it on a G-code-only change. It depends on the mesh and the walls, not on a speed. A cache that survives a G-code-only reslice would save 0.4–0.55 s in either slicer. That is the largest code-only saving these logs show, and it is fork work (G4) if it is wanted.
+
+**What this does not show.** It does not split item 2 by function. That needs a sampling profile (`perf record -g`) with symbols. On this laptop, `kernel.perf_event_paranoid` is 4, and the Flathub builds are stripped; their `com.orcaslicer.OrcaSlicer.Debug` and `com.prusa3d.PrusaSlicer.Debug` extensions exist but are not installed. Orca's CLI is no way around it: its log (`--debug 5 --logfile F`) has no timestamps, so `tools/slice-timing/run.sh` gained no profile mode. Validation: automated. Nothing was printed.
+
+**Rerun:** `FIXTURES=<gpu-batch-docker>/tests/compose/fixtures/orca tools/slice-timing/gui/profile_export.sh <root> 3 medium,large`, then `tools/slice-timing/gui/export_log_phases.py <root>` for the seam and raycast columns. Data is in [`export-profiling/`](../audit/slicing-speed/export-profiling/):
+- `export-runs.jsonl`: the 132 GUI slices, each with its phases and the overrides read back.
+- `export-summary.json`.
+- `export-log-phases.jsonl`: one row per export, with seam and raycast.
+- `logs/`: the base run's `gcode` export segments of both slicers' logs, verbatim.
+- `export-runs-contended-base.jsonl`: a first base run that was **discarded**. A compiler build raised the load to 4–7.5 during it.
 
 ## Method
 
@@ -132,4 +197,4 @@ Orca's `result.json` reports `sliced_time_with_cache` (3 s against `sliced_time`
 - Slicing speed is not a reason to prefer either base. Neither is consistently faster, and the biggest gap (Benchy) favours Orca, the current base.
 - The proposed G2 criterion (Q19) can start as a **guard**: the corpus run records cold-slice time, and a change that slows a cold slice by more than the run-to-run spread has to say why.
 - Orca's CLI slice cache is not worth keeping for speed. The GUI reslice does not use it, so it is G4 material (lean).
-- The GUI reslice is where a user waits most often, and there Orca loses to Prusa on a G-code-only change. Orca's G-code export time is a candidate for a G2 guard and for a profile.
+- The GUI reslice is where a user waits most often, and there Orca loses to Prusa on a G-code-only change. Orca's G-code export time is a candidate for a G2 guard. The export profile names two code targets for the fork: Orca's per-layer pipeline, and seam placement that is redone after a G-code-only change.
