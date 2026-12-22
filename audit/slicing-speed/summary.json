@@ -6,9 +6,9 @@
       "mode": "cached",
       "n": 5,
       "failed": 0,
-      "median_ms": 7958,
-      "min_ms": 7935,
-      "max_ms": 8023,
+      "median_ms": 7917,
+      "min_ms": 7871,
+      "max_ms": 7992,
       "distinct_gcode": 1
     },
     {
@@ -17,9 +17,9 @@
       "mode": "cold",
       "n": 5,
       "failed": 0,
-      "median_ms": 6173,
-      "min_ms": 6127,
-      "max_ms": 6608,
+      "median_ms": 6128,
+      "min_ms": 6034,
+      "max_ms": 6191,
       "distinct_gcode": 1
     },
     {
@@ -28,9 +28,9 @@
       "mode": "export",
       "n": 1,
       "failed": 0,
-      "median_ms": 7148,
-      "min_ms": 7148,
-      "max_ms": 7148,
+      "median_ms": 7235,
+      "min_ms": 7235,
+      "max_ms": 7235,
       "distinct_gcode": 1
     },
     {
@@ -39,9 +39,9 @@
       "mode": "project",
       "n": 5,
       "failed": 0,
-      "median_ms": 6305,
-      "min_ms": 6254,
-      "max_ms": 6356,
+      "median_ms": 6243,
+      "min_ms": 6195,
+      "max_ms": 6318,
       "distinct_gcode": 1
     },
     {
@@ -50,9 +50,9 @@
       "mode": "startup",
       "n": 5,
       "failed": 0,
-      "median_ms": 512,
-      "min_ms": 507,
-      "max_ms": 523,
+      "median_ms": 501,
+      "min_ms": 490,
+      "max_ms": 534,
       "distinct_gcode": 0
     },
     {
@@ -61,9 +61,9 @@
       "mode": "cold",
       "n": 5,
       "failed": 0,
-      "median_ms": 6261,
-      "min_ms": 6139,
-      "max_ms": 6417,
+      "median_ms": 7078,
+      "min_ms": 7072,
+      "max_ms": 7110,
       "distinct_gcode": 1
     },
     {
@@ -73,8 +73,8 @@
       "n": 5,
       "failed": 0,
       "median_ms": 73,
-      "min_ms": 73,
-      "max_ms": 80,
+      "min_ms": 71,
+      "max_ms": 79,
       "distinct_gcode": 0
     },
     {
@@ -83,9 +83,9 @@
       "mode": "cached",
       "n": 5,
       "failed": 0,
-      "median_ms": 3020,
-      "min_ms": 2957,
-      "max_ms": 3362,
+      "median_ms": 2903,
+      "min_ms": 2861,
+      "max_ms": 2917,
       "distinct_gcode": 1
     },
     {
@@ -94,9 +94,9 @@
       "mode": "cold",
       "n": 5,
       "failed": 0,
-      "median_ms": 2180,
-      "min_ms": 2170,
-      "max_ms": 2212,
+      "median_ms": 2170,
+      "min_ms": 2111,
+      "max_ms": 2189,
       "distinct_gcode": 1
     },
     {
@@ -105,9 +105,9 @@
       "mode": "export",
       "n": 1,
       "failed": 0,
-      "median_ms": 3219,
-      "min_ms": 3219,
-      "max_ms": 3219,
+      "median_ms": 2823,
+      "min_ms": 2823,
+      "max_ms": 2823,
       "distinct_gcode": 1
     },
     {
@@ -116,9 +116,9 @@
       "mode": "project",
       "n": 5,
       "failed": 0,
-      "median_ms": 2924,
-      "min_ms": 2859,
-      "max_ms": 3242,
+      "median_ms": 2686,
+      "min_ms": 2656,
+      "max_ms": 2713,
       "distinct_gcode": 1
     },
     {
@@ -127,9 +127,9 @@
       "mode": "startup",
       "n": 5,
       "failed": 0,
-      "median_ms": 1316,
-      "min_ms": 1275,
-      "max_ms": 1329,
+      "median_ms": 1284,
+      "min_ms": 1261,
+      "max_ms": 1324,
       "distinct_gcode": 0
     },
     {
@@ -138,9 +138,9 @@
       "mode": "cold",
       "n": 5,
       "failed": 0,
-      "median_ms": 4937,
-      "min_ms": 4844,
-      "max_ms": 5179,
+      "median_ms": 6276,
+      "min_ms": 6120,
+      "max_ms": 6320,
       "distinct_gcode": 1
     },
     {
@@ -149,9 +149,9 @@
       "mode": "startup",
       "n": 5,
       "failed": 0,
-      "median_ms": 248,
-      "min_ms": 238,
-      "max_ms": 267,
+      "median_ms": 245,
+      "min_ms": 240,
+      "max_ms": 249,
       "distinct_gcode": 0
     },
     {
@@ -160,9 +160,9 @@
       "mode": "cached",
       "n": 5,
       "failed": 0,
-      "median_ms": 1180,
-      "min_ms": 1171,
-      "max_ms": 1201,
+      "median_ms": 1178,
+      "min_ms": 1151,
+      "max_ms": 1195,
       "distinct_gcode": 1
     },
     {
@@ -171,9 +171,9 @@
       "mode": "cold",
       "n": 5,
       "failed": 0,
-      "median_ms": 971,
-      "min_ms": 960,
-      "max_ms": 979,
+      "median_ms": 969,
+      "min_ms": 932,
+      "max_ms": 994,
       "distinct_gcode": 1
     },
     {
@@ -182,9 +182,9 @@
       "mode": "export",
       "n": 1,
       "failed": 0,
-      "median_ms": 1140,
-      "min_ms": 1140,
-      "max_ms": 1140,
+      "median_ms": 1132,
+      "min_ms": 1132,
+      "max_ms": 1132,
       "distinct_gcode": 1
     },
     {
@@ -193,9 +193,9 @@
       "mode": "project",
       "n": 5,
       "failed": 0,
-      "median_ms": 1057,
-      "min_ms": 1022,
-      "max_ms": 1127,
+      "median_ms": 1047,
+      "min_ms": 1028,
+      "max_ms": 1063,
       "distinct_gcode": 1
     },
     {
@@ -204,9 +204,9 @@
       "mode": "startup",
       "n": 5,
       "failed": 0,
-      "median_ms": 266,
-      "min_ms": 262,
-      "max_ms": 270,
+      "median_ms": 260,
+      "min_ms": 256,
+      "max_ms": 274,
       "distinct_gcode": 0
     },
     {
@@ -215,10 +215,10 @@
       "mode": "cold",
       "n": 5,
       "failed": 0,
-      "median_ms": 764,
-      "min_ms": 746,
-      "max_ms": 915,
-      "distinct_gcode": 3
+      "median_ms": 918,
+      "min_ms": 897,
+      "max_ms": 1009,
+      "distinct_gcode": 4
     },
     {
       "model": "small",
@@ -226,16 +226,16 @@
       "mode": "startup",
       "n": 5,
       "failed": 0,
-      "median_ms": 48,
+      "median_ms": 47,
       "min_ms": 46,
-      "max_ms": 51,
+      "max_ms": 48,
       "distinct_gcode": 0
     }
   ],
   "cold_ratio_prusa_over_orca": {
-    "large": 1.014,
-    "medium": 2.265,
-    "small": 0.787
+    "large": 1.155,
+    "medium": 2.892,
+    "small": 0.947
   },
   "cached_gcode_identical": {
     "small": true,

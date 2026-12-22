@@ -65,39 +65,40 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
 <body>
 <div class="wrap">
   <header>
-    <div class="eyebrow"><a href="index.html">Quality-First Slicer</a> · study · 2026-12-20 · automated evidence</div>
+    <div class="eyebrow"><a href="index.html">Quality-First Slicer</a> · study · 2026-12-22 · automated evidence</div>
     <h1>Slicing speed: OrcaSlicer vs PrusaSlicer, cold slices and reslices</h1>
-    <p class="muted">The working belief was: Prusa is faster on a cold slice, and Orca is faster on a reslice because it caches. Measured from the command line and in both GUIs, on three models of rising complexity, neither half holds as stated. In the GUI, Prusa reslices faster after a G-code-only change.</p>
+    <p class="muted">The working belief was: Prusa is faster on a cold slice, and Orca is faster on a reslice because it caches. Measured from the command line and in both GUIs, on three models of rising complexity, only part of it holds: at equal settings Orca is faster on the two larger models, both cold and on a reslice, and the small cube is close.</p>
+    <p class="muted"><strong>Corrected on 2026-12-22.</strong> The first version ran Prusa with settings that differed from the Orca preset in 32 options, among them avoid crossing walls. It showed a tie on the Bunny and a faster Prusa reslice; neither holds at equal settings. (<a href="https://github.com/dvystrcil/quality-first-slicer/issues/81">issue 81</a>)</p>
   </header>
 
   <section class="stats" aria-label="Results">
-    <div class="stat"><small>Small · Voron cube · 3.4k triangles</small><b>Prusa −0.21 s</b><small>0.76 s vs 0.97 s. All of it is start-up: Orca 0.27 s, Prusa 0.05 s.</small></div>
-    <div class="stat"><small>Medium · 3DBenchy · 225k triangles</small><b>Orca 2.3× faster</b><small>2.18 s vs 4.94 s. The gap is in Prusa's slicing, not its start-up (0.25 s).</small></div>
-    <div class="stat"><small>Large · Stanford Bunny · 592 layers</small><b>Tie</b><small>6.17 s vs 6.26 s, medians within 1.5 %.</small></div>
+    <div class="stat"><small>Small · Voron cube · 3.4k triangles</small><b>Near tie</b><small>Prusa 0.92 s, Orca 0.97 s. Prusa starts 0.21 s sooner, so its lead is start-up.</small></div>
+    <div class="stat"><small>Medium · 3DBenchy · 225k triangles</small><b>Orca 2.9× faster</b><small>2.17 s vs 6.28 s. The gap is in Prusa's slicing, not its start-up (0.24 s).</small></div>
+    <div class="stat"><small>Large · Stanford Bunny · 592 layers</small><b>Orca faster</b><small>6.13 s vs 7.08 s. Prusa takes 15 % longer.</small></div>
   </section>
 
   <section>
     <h2>Cold slice: a new process slices the STL</h2>
     <div class="panel">
       <div class="legend"><span style="--c:var(--orca)">OrcaSlicer 2.5.4</span><span style="--c:var(--prusa)">PrusaSlicer 2.9.8</span></div>
-      <div class="chart" role="img" aria-label="Cold slice median seconds: small Orca 0.97, Prusa 0.76; medium Orca 2.18, Prusa 4.94; large Orca 6.17, Prusa 6.26">
+      <div class="chart" role="img" aria-label="Cold slice median seconds: small Orca 0.97, Prusa 0.92; medium Orca 2.17, Prusa 6.28; large Orca 6.13, Prusa 7.08">
         <div class="group"><div class="name">Small<small>cube · 150 layers</small></div>
-          <div class="bar" tabindex="0"><i style="--w:12.1%;--c:var(--orca)"></i><em>0.97 s</em><span class="tip">Orca · small · median 0.97 s (0.96–0.98, 5 runs)</span></div>
-          <div class="bar" tabindex="0"><i style="--w:9.5%;--c:var(--prusa)"></i><em>0.76 s</em><span class="tip">Prusa · small · median 0.76 s (0.75–0.92, 5 runs)</span></div></div>
+          <div class="bar" tabindex="0"><i style="--w:12.1%;--c:var(--orca)"></i><em>0.97 s</em><span class="tip">Orca · small · median 0.97 s (0.93–0.99, 5 runs)</span></div>
+          <div class="bar" tabindex="0"><i style="--w:11.5%;--c:var(--prusa)"></i><em>0.92 s</em><span class="tip">Prusa · small · median 0.92 s (0.90–1.01, 5 runs)</span></div></div>
         <div class="group"><div class="name">Medium<small>Benchy · 240 layers</small></div>
-          <div class="bar" tabindex="0"><i style="--w:27.3%;--c:var(--orca)"></i><em>2.18 s</em><span class="tip">Orca · medium · median 2.18 s (2.17–2.21, 5 runs)</span></div>
-          <div class="bar" tabindex="0"><i style="--w:61.8%;--c:var(--prusa)"></i><em>4.94 s</em><span class="tip">Prusa · medium · median 4.94 s (4.84–5.18, 5 runs)</span></div></div>
+          <div class="bar" tabindex="0"><i style="--w:27.1%;--c:var(--orca)"></i><em>2.17 s</em><span class="tip">Orca · medium · median 2.17 s (2.11–2.19, 5 runs)</span></div>
+          <div class="bar" tabindex="0"><i style="--w:78.5%;--c:var(--prusa)"></i><em>6.28 s</em><span class="tip">Prusa · medium · median 6.28 s (6.12–6.32, 5 runs)</span></div></div>
         <div class="group"><div class="name">Large<small>Bunny · 592 layers</small></div>
-          <div class="bar" tabindex="0"><i style="--w:77.1%;--c:var(--orca)"></i><em>6.17 s</em><span class="tip">Orca · large · median 6.17 s (6.13–6.61, 5 runs)</span></div>
-          <div class="bar" tabindex="0"><i style="--w:78.3%;--c:var(--prusa)"></i><em>6.26 s</em><span class="tip">Prusa · large · median 6.26 s (6.14–6.42, 5 runs)</span></div></div>
+          <div class="bar" tabindex="0"><i style="--w:76.6%;--c:var(--orca)"></i><em>6.13 s</em><span class="tip">Orca · large · median 6.13 s (6.03–6.19, 5 runs)</span></div>
+          <div class="bar" tabindex="0"><i style="--w:88.5%;--c:var(--prusa)"></i><em>7.08 s</em><span class="tip">Prusa · large · median 7.08 s (7.07–7.11, 5 runs)</span></div></div>
         <div class="axis"><span></span><div><span>0 s</span><span>2</span><span>4</span><span>6</span><span>8 s</span></div></div>
       </div>
       <details><summary>Table view, with start-up cost</summary>
         <div class="tablewrap"><table>
           <tr><th>Model</th><th>Orca cold</th><th>Prusa cold</th><th>Orca start-up</th><th>Prusa start-up</th><th>Prusa / Orca</th></tr>
-          <tr><td>Small</td><td class="n">0.97 s</td><td class="n">0.76 s</td><td class="n">0.27 s</td><td class="n">0.05 s</td><td class="n">0.79</td></tr>
-          <tr><td>Medium</td><td class="n">2.18 s</td><td class="n">4.94 s</td><td class="n">1.32 s*</td><td class="n">0.25 s</td><td class="n">2.27</td></tr>
-          <tr><td>Large</td><td class="n">6.17 s</td><td class="n">6.26 s</td><td class="n">0.51 s</td><td class="n">0.07 s</td><td class="n">1.01</td></tr>
+          <tr><td>Small</td><td class="n">0.97 s</td><td class="n">0.92 s</td><td class="n">0.26 s</td><td class="n">0.05 s</td><td class="n">0.95</td></tr>
+          <tr><td>Medium</td><td class="n">2.17 s</td><td class="n">6.28 s</td><td class="n">1.28 s*</td><td class="n">0.24 s</td><td class="n">2.89</td></tr>
+          <tr><td>Large</td><td class="n">6.13 s</td><td class="n">7.08 s</td><td class="n">0.50 s</td><td class="n">0.07 s</td><td class="n">1.16</td></tr>
         </table></div>
         <p class="muted">Start-up = start the process, load the presets and the STL, no slicing. *Orca's figure includes writing a 3MF, which overstates it on the 225k-triangle Benchy.</p>
       </details>
@@ -109,24 +110,24 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
     <p>Orca can write its intermediate slice data (<code>--export-slicedata</code>) and reuse it (<code>--load-slicedata</code>). Reusing it was <strong>slower</strong> than slicing the same 3MF from scratch, for every model. The G-code was identical with and without the cache, so the cache is safe, just not faster. PrusaSlicer's CLI has no equivalent.</p>
     <div class="panel">
       <div class="legend"><span style="--c:var(--orca)">3MF slice, no cache</span><span style="--c:var(--prusa)">3MF reslice with the cache</span></div>
-      <div class="chart" role="img" aria-label="Orca 3MF slice vs cached reslice, median seconds: small 1.06 vs 1.18; medium 2.92 vs 3.02; large 6.31 vs 7.96">
-        <div class="group"><div class="name">Small<small>+12 % with cache</small></div>
-          <div class="bar" tabindex="0"><i style="--w:13.2%;--c:var(--orca)"></i><em>1.06 s</em><span class="tip">Orca 3MF, no cache · small · 1.06 s (1.02–1.13)</span></div>
-          <div class="bar" tabindex="0"><i style="--w:14.8%;--c:var(--prusa)"></i><em>1.18 s</em><span class="tip">Orca 3MF, cached · small · 1.18 s (1.17–1.20)</span></div></div>
-        <div class="group"><div class="name">Medium<small>+3 % with cache</small></div>
-          <div class="bar" tabindex="0"><i style="--w:36.5%;--c:var(--orca)"></i><em>2.92 s</em><span class="tip">Orca 3MF, no cache · medium · 2.92 s (2.86–3.24)</span></div>
-          <div class="bar" tabindex="0"><i style="--w:37.8%;--c:var(--prusa)"></i><em>3.02 s</em><span class="tip">Orca 3MF, cached · medium · 3.02 s (2.96–3.36)</span></div></div>
-        <div class="group"><div class="name">Large<small>+26 % with cache</small></div>
-          <div class="bar" tabindex="0"><i style="--w:78.8%;--c:var(--orca)"></i><em>6.31 s</em><span class="tip">Orca 3MF, no cache · large · 6.31 s (6.25–6.36)</span></div>
-          <div class="bar" tabindex="0"><i style="--w:99.5%;--c:var(--prusa)"></i><em>7.96 s</em><span class="tip">Orca 3MF, cached · large · 7.96 s (7.93–8.02)</span></div></div>
-        <div class="axis"><span></span><div><span>0 s</span><span>2</span><span>4</span><span>6</span><span>8 s</span></div></div>
+      <div class="chart" role="img" aria-label="Orca 3MF slice vs cached reslice, median seconds: small 1.05 vs 1.18; medium 2.69 vs 2.90; large 6.24 vs 7.92">
+        <div class="group"><div class="name">Small<small>+13 % with cache</small></div>
+          <div class="bar" tabindex="0"><i style="--w:10.5%;--c:var(--orca)"></i><em>1.05 s</em><span class="tip">Orca 3MF, no cache · small · 1.05 s (1.03–1.06)</span></div>
+          <div class="bar" tabindex="0"><i style="--w:11.8%;--c:var(--prusa)"></i><em>1.18 s</em><span class="tip">Orca 3MF, cached · small · 1.18 s (1.15–1.20)</span></div></div>
+        <div class="group"><div class="name">Medium<small>+8 % with cache</small></div>
+          <div class="bar" tabindex="0"><i style="--w:26.9%;--c:var(--orca)"></i><em>2.69 s</em><span class="tip">Orca 3MF, no cache · medium · 2.69 s (2.66–2.71)</span></div>
+          <div class="bar" tabindex="0"><i style="--w:29.0%;--c:var(--prusa)"></i><em>2.90 s</em><span class="tip">Orca 3MF, cached · medium · 2.90 s (2.86–2.92)</span></div></div>
+        <div class="group"><div class="name">Large<small>+27 % with cache</small></div>
+          <div class="bar" tabindex="0"><i style="--w:62.4%;--c:var(--orca)"></i><em>6.24 s</em><span class="tip">Orca 3MF, no cache · large · 6.24 s (6.20–6.32)</span></div>
+          <div class="bar" tabindex="0"><i style="--w:79.2%;--c:var(--prusa)"></i><em>7.92 s</em><span class="tip">Orca 3MF, cached · large · 7.92 s (7.87–7.99)</span></div></div>
+        <div class="axis"><span></span><div><span>0 s</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10 s</span></div></div>
       </div>
       <details><summary>Table view</summary>
         <div class="tablewrap"><table>
           <tr><th>Model</th><th>3MF, no cache</th><th>Writing the cache (1 run)</th><th>Reslice with cache</th><th>Same G-code?</th></tr>
-          <tr><td>Small</td><td class="n">1.06 s</td><td class="n">1.14 s</td><td class="n">1.18 s</td><td>yes</td></tr>
-          <tr><td>Medium</td><td class="n">2.92 s</td><td class="n">3.22 s</td><td class="n">3.02 s</td><td>yes</td></tr>
-          <tr><td>Large</td><td class="n">6.31 s</td><td class="n">7.15 s</td><td class="n">7.96 s</td><td>yes</td></tr>
+          <tr><td>Small</td><td class="n">1.05 s</td><td class="n">1.13 s</td><td class="n">1.18 s</td><td>yes</td></tr>
+          <tr><td>Medium</td><td class="n">2.69 s</td><td class="n">2.82 s</td><td class="n">2.90 s</td><td>yes</td></tr>
+          <tr><td>Large</td><td class="n">6.24 s</td><td class="n">7.24 s</td><td class="n">7.92 s</td><td>yes</td></tr>
         </table></div>
       </details>
     </div>
@@ -134,41 +135,42 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
 
   <section>
     <h2>GUI reslice: both GUIs keep the sliced object in memory</h2>
-    <p>A script drove both GUIs on a private display: open the STL, slice, change one setting through the GUI's own search, slice again (Ctrl+R until the slicer logs that the G-code is written). After a speed change (G-code only), <strong>both re-ran only G-code export</strong>, and Prusa's was 1.5–1.9× faster. After a wall-count change, both re-ran from the walls on, skipped slicing the mesh, and the cold-slice pattern returned. Every one of the 90 slices logged the expected steps, and its G-code carried the new values.</p>
+    <p>A script drove both GUIs on a private display: open the STL, slice, change one setting through the GUI's own search, slice again (Ctrl+R until the slicer logs that the G-code is written). After a speed change (G-code only), <strong>both re-ran only G-code export</strong>, and Orca's was faster on the two larger models: Prusa took 1.7× as long on the Benchy and 7 % longer on the Bunny. On the cube, Orca took 1.2× as long. After a wall-count change, both re-ran from the walls on and skipped slicing the mesh, and Orca was faster on every model. Every one of the 90 slices logged the expected steps, and its G-code carried the new values.</p>
     <div class="panel">
       <div class="legend"><span style="--c:var(--orca)">OrcaSlicer 2.5.4</span><span style="--c:var(--prusa)">PrusaSlicer 2.9.8</span></div>
-      <div class="chart" role="img" aria-label="GUI reslice after a G-code-only change, median seconds: small Orca 0.55, Prusa 0.31; medium Orca 1.12, Prusa 0.59; large Orca 2.83, Prusa 1.83">
-        <div class="group"><div class="name">Small<small>cube · Orca 1.8×</small></div>
-          <div class="bar" tabindex="0"><i style="--w:18.3%;--c:var(--orca)"></i><em>0.55 s</em><span class="tip">Orca · small · G-code-only reslice, median 0.55 s (0.54–0.57, 5 runs)</span></div>
-          <div class="bar" tabindex="0"><i style="--w:10.3%;--c:var(--prusa)"></i><em>0.31 s</em><span class="tip">Prusa · small · G-code-only reslice, median 0.31 s (0.28–0.32, 5 runs)</span></div></div>
-        <div class="group"><div class="name">Medium<small>Benchy · Orca 1.9×</small></div>
-          <div class="bar" tabindex="0"><i style="--w:37.3%;--c:var(--orca)"></i><em>1.12 s</em><span class="tip">Orca · medium · G-code-only reslice, median 1.12 s (1.10–1.17, 5 runs)</span></div>
-          <div class="bar" tabindex="0"><i style="--w:19.7%;--c:var(--prusa)"></i><em>0.59 s</em><span class="tip">Prusa · medium · G-code-only reslice, median 0.59 s (0.59–0.62, 5 runs)</span></div></div>
-        <div class="group"><div class="name">Large<small>Bunny · Orca 1.5×</small></div>
-          <div class="bar" tabindex="0"><i style="--w:94.3%;--c:var(--orca)"></i><em>2.83 s</em><span class="tip">Orca · large · G-code-only reslice, median 2.83 s (2.78–2.88, 5 runs)</span></div>
-          <div class="bar" tabindex="0"><i style="--w:61.0%;--c:var(--prusa)"></i><em>1.83 s</em><span class="tip">Prusa · large · G-code-only reslice, median 1.83 s (1.75–1.91, 5 runs)</span></div></div>
-        <div class="axis"><span></span><div><span>0 s</span><span>1</span><span>2</span><span>3 s</span></div></div>
+      <div class="chart" role="img" aria-label="GUI reslice after a G-code-only change, median seconds: small Orca 0.56, Prusa 0.46; medium Orca 1.12, Prusa 1.89; large Orca 2.80, Prusa 2.99">
+        <div class="group"><div class="name">Small<small>cube · Orca +21 %</small></div>
+          <div class="bar" tabindex="0"><i style="--w:14.0%;--c:var(--orca)"></i><em>0.56 s</em><span class="tip">Orca · small · G-code-only reslice, median 0.56 s (0.52–0.57, 5 runs)</span></div>
+          <div class="bar" tabindex="0"><i style="--w:11.5%;--c:var(--prusa)"></i><em>0.46 s</em><span class="tip">Prusa · small · G-code-only reslice, median 0.46 s (0.44–0.47, 5 runs)</span></div></div>
+        <div class="group"><div class="name">Medium<small>Benchy · Prusa +68 %</small></div>
+          <div class="bar" tabindex="0"><i style="--w:28.1%;--c:var(--orca)"></i><em>1.12 s</em><span class="tip">Orca · medium · G-code-only reslice, median 1.12 s (1.11–1.15, 5 runs)</span></div>
+          <div class="bar" tabindex="0"><i style="--w:47.3%;--c:var(--prusa)"></i><em>1.89 s</em><span class="tip">Prusa · medium · G-code-only reslice, median 1.89 s (1.88–1.90, 5 runs)</span></div></div>
+        <div class="group"><div class="name">Large<small>Bunny · Prusa +7 %</small></div>
+          <div class="bar" tabindex="0"><i style="--w:70.0%;--c:var(--orca)"></i><em>2.80 s</em><span class="tip">Orca · large · G-code-only reslice, median 2.80 s (2.77–2.86, 5 runs)</span></div>
+          <div class="bar" tabindex="0"><i style="--w:74.8%;--c:var(--prusa)"></i><em>2.99 s</em><span class="tip">Prusa · large · G-code-only reslice, median 2.99 s (2.98–3.12, 5 runs)</span></div></div>
+        <div class="axis"><span></span><div><span>0 s</span><span>1</span><span>2</span><span>3</span><span>4 s</span></div></div>
       </div>
       <details><summary>Table view: first slice and both reslices</summary>
         <div class="tablewrap"><table>
           <tr><th>Model</th><th>Orca first</th><th>Prusa first</th><th>Orca speed reslice</th><th>Prusa speed reslice</th><th>Orca wall-count reslice</th><th>Prusa wall-count reslice</th><th>Orca preview after first</th></tr>
-          <tr><td>Small</td><td class="n">0.81 s</td><td class="n">0.75 s</td><td class="n">0.55 s</td><td class="n">0.31 s</td><td class="n">0.77 s</td><td class="n">0.70 s</td><td class="n">0.89 s</td></tr>
-          <tr><td>Medium</td><td class="n">1.84 s</td><td class="n">5.08 s</td><td class="n">1.12 s</td><td class="n">0.59 s</td><td class="n">1.53 s</td><td class="n">3.04 s</td><td class="n">1.93 s</td></tr>
-          <tr><td>Large</td><td class="n">5.89 s</td><td class="n">6.00 s</td><td class="n">2.83 s</td><td class="n">1.83 s</td><td class="n">5.69 s</td><td class="n">5.84 s</td><td class="n">7.00 s</td></tr>
+          <tr><td>Small</td><td class="n">0.80 s</td><td class="n">0.87 s</td><td class="n">0.56 s</td><td class="n">0.46 s</td><td class="n">0.74 s</td><td class="n">0.85 s</td><td class="n">0.87 s</td></tr>
+          <tr><td>Medium</td><td class="n">1.84 s</td><td class="n">6.34 s</td><td class="n">1.12 s</td><td class="n">1.89 s</td><td class="n">1.50 s</td><td class="n">4.12 s</td><td class="n">1.92 s</td></tr>
+          <tr><td>Large</td><td class="n">5.87 s</td><td class="n">7.01 s</td><td class="n">2.80 s</td><td class="n">2.99 s</td><td class="n">5.71 s</td><td class="n">7.09 s</td><td class="n">7.02 s</td></tr>
         </table></div>
         <p class="muted">Medians of 5 runs, from Ctrl+R to "Exporting G-code finished" in each slicer's own log. Speed reslice: outer-wall speed 200 → 150 mm/s. Wall-count reslice: 3 → 4 walls. Prusa does not log when its preview is ready.</p>
       </details>
     </div>
     <ul>
-      <li><strong>"Orca caches" is real, and Prusa does it too.</strong> Prusa's speed reslice costs 12 % of its first slice on the Benchy and 31 % on the Bunny. Orca's costs 61 % and 48 %. Both run the same steps, so Orca's G-code export itself is slower.</li>
+      <li><strong>"Orca caches" is real, and Prusa does it too.</strong> Prusa's speed reslice costs 30 % of its first slice on the Benchy and 43 % on the Bunny. Orca's costs 61 % and 48 %, of a shorter first slice.</li>
+      <li><strong>Avoid crossing walls costs Prusa more.</strong> Turning off only that option shortens Prusa's cold slice by 1.14 s on the Benchy and 1.02 s on the Bunny. In Orca it costs 0.34 s and 0.32 s of the G-code export. It is a quality setting and stays on.</li>
       <li><strong>GPU rendering mattered for Orca.</strong> Under Xvfb (software OpenGL) Orca keeps redrawing its G-code preview: about 270 % CPU while idle on the Bunny, and slices up to 56 % slower. Orca ran on a headless GPU display (gamescope), where it idles under 1 % CPU. Prusa does not redraw while idle and ran on Xvfb.</li>
-      <li>The owner's real profiles were not touched: each launch used a new data directory, and the <code>config/</code> trees hashed the same before and after.</li>
+      <li>The owner's real profiles were not touched: each launch used a new data directory, and the <code>config/</code> trees hashed the same before and after the first run.</li>
     </ul>
   </section>
   <section class="panel note">
     <h2>What this does not answer</h2>
     <ul>
-      <li><strong>Why Orca's G-code export is slower.</strong> Both GUIs re-run only that step after a speed change, and Orca's takes 1.5–1.9× as long. A profile would show whether the fork should fix it.</li>
+      <li><strong>Why Prusa is slow on a dense mesh.</strong> Most of the Benchy gap is outside the G-code export, and it was not profiled.</li>
       <li><strong>Other kinds of change.</strong> Only a speed and the wall count were measured. An infill or support change invalidates different steps.</li>
       <li><strong>Preview time in Prusa.</strong> Prusa does not log when its preview is ready, so the time to <em>see</em> a reslice is measured for Orca only.</li>
       <li><strong>The fork's own build.</strong> All numbers are for upstream Orca 2.5.4.</li>
@@ -179,9 +181,9 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
   <section>
     <h2>Other findings</h2>
     <ul>
-      <li><strong>Determinism.</strong> Five identical PrusaSlicer runs of the cube gave three different G-code files. Every Orca mode gave one. The <a href="https://github.com/dvystrcil/quality-first-slicer/blob/main/docs/base-comparison-prusaslicer-3.0.md">base comparison</a> saw the same with Prusa 3.0 (path order only).</li>
+      <li><strong>Determinism.</strong> Five identical PrusaSlicer runs of the cube gave four different G-code files. Every Orca mode gave one. The <a href="https://github.com/dvystrcil/quality-first-slicer/blob/main/docs/base-comparison-prusaslicer-3.0.md">base comparison</a> saw the same with Prusa 3.0 (path order only).</li>
       <li><strong>Orca's <code>--load-slicedata</code></strong> aborts on an STL (rc 134) and works only on a 3MF. The CLI flags are order-sensitive: the cache flags go before <code>--load-settings</code>, and <code>--outputdir</code> after <code>--slice</code>.</li>
-      <li>Orca's CLI loads an STL faster than the same model as a 3MF: 2.18 s against 2.92 s on the Benchy.</li>
+      <li>Orca's CLI loads an STL faster than the same model as a 3MF: 2.17 s against 2.69 s on the Benchy.</li>
     </ul>
   </section>
 
@@ -190,11 +192,11 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
     <ul>
       <li>One laptop (Intel Core i7-10750H, Linux 7.0). Each slice ran in its own container on the same 8 logical CPUs, with Orca and Prusa runs interleaved. 5 runs per cell; medians shown.</li>
       <li>OrcaSlicer 2.5.4 and PrusaSlicer 2.9.8, both native Linux Flathub builds, from the homelab batch images <code>gpu-batch-orcaslicer</code> / <code>gpu-batch-prusaslicer</code> 0.0.54. PrusaSlicer 3.0 beta has no Linux build, and Wine would not be a fair timing.</li>
-      <li>The owner's Neptune 4 Pro presets: 0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % gyroid, Klipper, no supports. Orca uses the preset files, and Prusa uses their CLI mirror.</li>
+      <li>The owner's Neptune 4 Pro presets: 0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % gyroid, Klipper, no supports. Orca uses the preset files, and Prusa uses their CLI mirror, checked option by option by a test.</li>
       <li>Models: those Orca bundles in <code>resources/handy_models</code>, at native size.</li>
       <li>Wall time includes process start, preset loading and G-code writing, as a user sees it.</li>
       <li>GUI: the Flathub apps (same versions), each launch with a new data directory. Synthetic X input (XTEST), timing from each slicer's log, steps and G-code values checked on every slice. Orca on a headless GPU display (gamescope), Prusa on Xvfb; GUIs on CPUs 0–7.</li>
-      <li>A first full run was discarded: other load kept the load average at 7–16, and large-model times swung 6.7–13.0 s. Its data is kept next to the clean run.</li>
+      <li>The first version's data, with the unequal Prusa settings, is kept in <code>audit/slicing-speed/superseded-81/</code>.</li>
     </ul>
   </section>
 

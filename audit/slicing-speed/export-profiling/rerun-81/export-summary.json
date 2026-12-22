@@ -1,0 +1,330 @@
+{
+  "groups": [
+    {
+      "model": "large",
+      "slicer": "orca",
+      "mode": "first",
+      "n": 3,
+      "failed": 0,
+      "distinct_gcode": 1,
+      "wall_ms": {
+        "median": 5901,
+        "min": 5881,
+        "max": 5913
+      },
+      "engine_ms": {
+        "median": 5874,
+        "min": 5851,
+        "max": 5882
+      },
+      "preview_ms": {
+        "median": 7013,
+        "min": 6970,
+        "max": 7015
+      }
+    },
+    {
+      "model": "large",
+      "slicer": "orca",
+      "mode": "gcode",
+      "n": 3,
+      "failed": 0,
+      "distinct_gcode": 1,
+      "wall_ms": {
+        "median": 2866,
+        "min": 2859,
+        "max": 2891
+      },
+      "engine_ms": {
+        "median": 2861,
+        "min": 2837,
+        "max": 2869
+      },
+      "preview_ms": {
+        "median": 3962,
+        "min": 3955,
+        "max": 4020
+      }
+    },
+    {
+      "model": "large",
+      "slicer": "prusa",
+      "mode": "first",
+      "n": 3,
+      "failed": 0,
+      "distinct_gcode": 1,
+      "wall_ms": {
+        "median": 7178,
+        "min": 7117,
+        "max": 7241
+      },
+      "engine_ms": {
+        "median": 7167,
+        "min": 7090,
+        "max": 7235
+      },
+      "preview_ms": null
+    },
+    {
+      "model": "large",
+      "slicer": "prusa",
+      "mode": "gcode",
+      "n": 3,
+      "failed": 0,
+      "distinct_gcode": 1,
+      "wall_ms": {
+        "median": 3086,
+        "min": 2996,
+        "max": 3195
+      },
+      "engine_ms": {
+        "median": 3065,
+        "min": 2992,
+        "max": 3190
+      },
+      "preview_ms": null
+    },
+    {
+      "model": "medium",
+      "slicer": "orca",
+      "mode": "first",
+      "n": 3,
+      "failed": 0,
+      "distinct_gcode": 1,
+      "wall_ms": {
+        "median": 1808,
+        "min": 1806,
+        "max": 1870
+      },
+      "engine_ms": {
+        "median": 1777,
+        "min": 1741,
+        "max": 1803
+      },
+      "preview_ms": {
+        "median": 1899,
+        "min": 1891,
+        "max": 1951
+      }
+    },
+    {
+      "model": "medium",
+      "slicer": "orca",
+      "mode": "gcode",
+      "n": 3,
+      "failed": 0,
+      "distinct_gcode": 1,
+      "wall_ms": {
+        "median": 1163,
+        "min": 1115,
+        "max": 1173
+      },
+      "engine_ms": {
+        "median": 1138,
+        "min": 1107,
+        "max": 1147
+      },
+      "preview_ms": {
+        "median": 1252,
+        "min": 1194,
+        "max": 1259
+      }
+    },
+    {
+      "model": "medium",
+      "slicer": "prusa",
+      "mode": "first",
+      "n": 3,
+      "failed": 0,
+      "distinct_gcode": 1,
+      "wall_ms": {
+        "median": 6377,
+        "min": 6263,
+        "max": 6546
+      },
+      "engine_ms": {
+        "median": 6195,
+        "min": 6130,
+        "max": 6347
+      },
+      "preview_ms": null
+    },
+    {
+      "model": "medium",
+      "slicer": "prusa",
+      "mode": "gcode",
+      "n": 3,
+      "failed": 0,
+      "distinct_gcode": 1,
+      "wall_ms": {
+        "median": 1876,
+        "min": 1856,
+        "max": 1942
+      },
+      "engine_ms": {
+        "median": 1862,
+        "min": 1842,
+        "max": 1918
+      },
+      "preview_ms": null
+    }
+  ],
+  "reslice_share_of_first": [
+    {
+      "model": "large",
+      "slicer": "orca",
+      "gcode": 0.486
+    },
+    {
+      "model": "large",
+      "slicer": "prusa",
+      "gcode": 0.43
+    },
+    {
+      "model": "medium",
+      "slicer": "orca",
+      "gcode": 0.643
+    },
+    {
+      "model": "medium",
+      "slicer": "prusa",
+      "gcode": 0.294
+    }
+  ],
+  "orca_over_prusa": [
+    {
+      "model": "large",
+      "mode": "first",
+      "ratio": 0.822
+    },
+    {
+      "model": "large",
+      "mode": "gcode",
+      "ratio": 0.929
+    },
+    {
+      "model": "medium",
+      "mode": "first",
+      "ratio": 0.284
+    },
+    {
+      "model": "medium",
+      "mode": "gcode",
+      "ratio": 0.62
+    }
+  ],
+  "export_phases": [
+    {
+      "model": "large",
+      "slicer": "orca",
+      "variant": "base",
+      "mode": "first",
+      "n": 3,
+      "export_ms": 2780,
+      "setup_ms": 586,
+      "layers_ms": 1787,
+      "tail_ms": 1,
+      "generate_ms": 2380,
+      "finalize_ms": 400,
+      "write_ms": 0
+    },
+    {
+      "model": "large",
+      "slicer": "orca",
+      "variant": "base",
+      "mode": "gcode",
+      "n": 3,
+      "export_ms": 2778,
+      "setup_ms": 584,
+      "layers_ms": 1793,
+      "tail_ms": 1,
+      "generate_ms": 2381,
+      "finalize_ms": 399,
+      "write_ms": 0
+    },
+    {
+      "model": "large",
+      "slicer": "prusa",
+      "variant": "base",
+      "mode": "first",
+      "n": 3,
+      "export_ms": 3167,
+      "setup_ms": 476,
+      "layers_ms": 2256,
+      "tail_ms": 0,
+      "generate_ms": 2742,
+      "finalize_ms": 403,
+      "write_ms": 0
+    },
+    {
+      "model": "large",
+      "slicer": "prusa",
+      "variant": "base",
+      "mode": "gcode",
+      "n": 3,
+      "export_ms": 3064,
+      "setup_ms": 415,
+      "layers_ms": 2214,
+      "tail_ms": 0,
+      "generate_ms": 2627,
+      "finalize_ms": 437,
+      "write_ms": 0
+    },
+    {
+      "model": "medium",
+      "slicer": "orca",
+      "variant": "base",
+      "mode": "first",
+      "n": 3,
+      "export_ms": 1133,
+      "setup_ms": 604,
+      "layers_ms": 491,
+      "tail_ms": 1,
+      "generate_ms": 1101,
+      "finalize_ms": 31,
+      "write_ms": 0
+    },
+    {
+      "model": "medium",
+      "slicer": "orca",
+      "variant": "base",
+      "mode": "gcode",
+      "n": 3,
+      "export_ms": 1101,
+      "setup_ms": 567,
+      "layers_ms": 506,
+      "tail_ms": 1,
+      "generate_ms": 1072,
+      "finalize_ms": 30,
+      "write_ms": 0
+    },
+    {
+      "model": "medium",
+      "slicer": "prusa",
+      "variant": "base",
+      "mode": "first",
+      "n": 3,
+      "export_ms": 2033,
+      "setup_ms": 685,
+      "layers_ms": 1312,
+      "tail_ms": 1,
+      "generate_ms": 1998,
+      "finalize_ms": 34,
+      "write_ms": 0
+    },
+    {
+      "model": "medium",
+      "slicer": "prusa",
+      "variant": "base",
+      "mode": "gcode",
+      "n": 3,
+      "export_ms": 1862,
+      "setup_ms": 556,
+      "layers_ms": 1278,
+      "tail_ms": 1,
+      "generate_ms": 1828,
+      "finalize_ms": 34,
+      "write_ms": 0
+    }
+  ]
+}
