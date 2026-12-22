@@ -45,8 +45,8 @@
 --first-layer-temperature 255
 --bed-temperature 75
 --first-layer-bed-temperature 75
---retract-length 0.8
---retract-speed 40
+--retract-length 0.4
+--retract-speed 20
 --use-relative-e-distances
 --cooling
 --slowdown-below-layer-time 8
@@ -55,3 +55,35 @@
 --max-fan-speed 30
 --min-fan-speed 0
 --disable-fan-first-layers 3
+--avoid-crossing-perimeters
+--perimeter-generator classic
+--no-thin-walls
+--no-thick-bridges
+--skirts 0
+--retract-before-wipe 70%
+--retract-before-travel 0.8
+--only-retract-when-crossing-perimeters
+--gcode-label-objects firmware
+--gcode-resolution 0.006
+--elefant-foot-compensation 0.1
+--extrusion-multiplier 0.9571
+--bridge-fan-speed 75
+--bridge-acceleration 7575
+--infill-anchor 400%
+--infill-anchor-max 40
+--infill-overlap 15%
+--solid-infill-below-area 15
+--seam-gap-distance 10%
+--small-perimeter-speed 50%
+--top-fill-pattern monotoniclines
+--top-one-perimeter-type top
+--top-solid-min-thickness 1
+--bottom-solid-min-thickness 0.8
+--enable-dynamic-overhang-speeds
+--overhang-speed-0 10
+--overhang-speed-1 30
+--overhang-speed-2 50
+--overhang-speed-3 100%
+--retract-lift 0.05
+--deretract-speed 40
+--no-extra-perimeters

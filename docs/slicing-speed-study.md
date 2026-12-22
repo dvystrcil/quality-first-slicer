@@ -10,6 +10,8 @@ The owner's working belief was that PrusaSlicer is faster on a cold slice, while
 
 ## Answer
 
+> **Under review ([#81](https://github.com/dvystrcil/quality-first-slicer/issues/81)).** The Prusa settings were not a full mirror of the owner's Orca preset ([mirror audit](#prusa-mirror-audit)). The old ones differed in 32 options, both ways: Prusa ran without avoid crossing walls, object labels or overhang slowdown, but with Arachne walls, thin-wall detection, extra perimeters and a skirt. Every number below that times Prusa is under review until the rerun. Answers 1 and 4 do not depend on Prusa's settings.
+
 | Model | Triangles · layers | Orca cold | Prusa cold | Faster |
 |---|---|---|---|---|
 | Small: Voron Design Cube v7 | 3.4k · 150 | 0.97 s | **0.76 s** | Prusa, by 0.21 s (21 %) |
@@ -19,11 +21,11 @@ The owner's working belief was that PrusaSlicer is faster on a cold slice, while
 Medians of 5 runs; full spread in the [data](#data).
 
 1. **Prusa's cold-slice edge is real only on a small model, and it is start-up cost, not slicing.** Starting the process, loading the presets and loading the cube takes Orca 0.27 s and Prusa 0.05 s. That 0.22 s gap is the whole difference.
-2. **On a dense mesh, Orca is much faster.** On the 225k-triangle Benchy, Prusa takes 2.3× as long. Prusa's start-up there is only 0.25 s, so the gap is in Prusa's slicing itself.
-3. **On a large print with a light mesh, the two tie.** On the Bunny (592 layers), the medians are within 1.5 %; single runs differ by up to 5 %.
+2. *(Under review, [#81](https://github.com/dvystrcil/quality-first-slicer/issues/81).)* **On a dense mesh, Orca is much faster.** On the 225k-triangle Benchy, Prusa takes 2.3× as long. Prusa's start-up there is only 0.25 s, so the gap is in Prusa's slicing itself.
+3. *(Under review, [#81](https://github.com/dvystrcil/quality-first-slicer/issues/81).)* **On a large print with a light mesh, the two tie.** On the Bunny (592 layers), the medians are within 1.5 %; single runs differ by up to 5 %.
 4. **Orca's command-line slice cache doesn't make a reslice faster; it makes it slower.** A reslice with `--load-slicedata` took 12 % (small), 3 % (medium) and 26 % (large) longer than slicing the same 3MF without the cache. Writing the cache with `--export-slicedata` also adds 8–13 % to the slice that writes it. The cache is safe: the G-code was identical with and without it, for every model.
-5. **Orca was deterministic, and Prusa was not on the cube.** Five identical Prusa runs gave 3 different G-code files for the cube; every Orca mode gave one. The [base comparison](base-comparison-prusaslicer-3.0.md) §6 saw the same with Prusa 3.0 (path order only).
-6. **In the GUI, Prusa reslices faster than Orca after a G-code-only change.** Both GUIs keep the sliced object in memory and re-run only G-code export, but Prusa's export is 1.5–1.9× faster. After a wall-count change both re-run the same steps, and the cold-slice pattern returns. "Orca is faster on a reslice because it caches" does not hold. Details in [GUI reslice](#gui-reslice). Most of the export gap is Orca's per-layer pipeline. Avoid crossing walls is on in the Orca preset and off in the Prusa config, and it is a third to two-thirds of the gap ([export profiling](#gui-reslice--export-profiling)).
+5. *(Re-check, [#81](https://github.com/dvystrcil/quality-first-slicer/issues/81): travel planning changes the paths.)* **Orca was deterministic, and Prusa was not on the cube.** Five identical Prusa runs gave 3 different G-code files for the cube; every Orca mode gave one. The [base comparison](base-comparison-prusaslicer-3.0.md) §6 saw the same with Prusa 3.0 (path order only).
+6. *(Under review, [#81](https://github.com/dvystrcil/quality-first-slicer/issues/81).)* **In the GUI, Prusa reslices faster than Orca after a G-code-only change.** Both GUIs keep the sliced object in memory and re-run only G-code export, but Prusa's export is 1.5–1.9× faster. After a wall-count change both re-run the same steps, and the cold-slice pattern returns. "Orca is faster on a reslice because it caches" does not hold. Details in [GUI reslice](#gui-reslice). Most of the export gap is Orca's per-layer pipeline. Avoid crossing walls is on in the Orca preset and off in the Prusa config, and it is a third to two-thirds of the gap ([export profiling](#gui-reslice--export-profiling)).
 
 ## GUI reslice
 
@@ -42,9 +44,9 @@ Both GUIs were driven by a script on a private display, 5 runs per cell. Per mod
 Medians of 5 runs; the widest spread in a cell is 13 % (cube, under 0.1 s). All 90 slices passed both checks in the method. As on the CLI, Orca gave one G-code per cell, and Prusa gave 5 different G-code files for the cube's 5 runs in each mode.
 
 1. **Both GUIs re-run exactly the steps a change invalidates, and the same steps.** After the speed change, both logged only "Exporting G-code". After the wall-count change, both re-ran from walls/perimeters on and skipped "Slicing volumes". This held in every one of the 90 slices.
-2. **Prusa's G-code-only reslice is faster on every model.** Orca takes 1.8× as long on the cube, 1.9× on the Benchy and 1.5× on the Bunny. Prusa's reslice costs 12 % of its first slice on the Benchy and 31 % on the Bunny; Orca's costs 61 % and 48 %. Both export the same steps, so Orca's G-code export itself is slower. This study does not show why.
-3. **After a wall-count change, the cold-slice pattern holds.** Orca is 2× as fast on the Benchy (1.53 s against 3.04 s). The Bunny and the cube are within 10 %. Skipping "Slicing volumes" saves little: the reslice is 83–97 % of the first slice, except Prusa on the Benchy (60 %).
-4. **The GUI first slice matches the CLI cold slice, less start-up.** The Benchy takes Orca 1.84 s in the GUI against 2.18 s on the CLI. Prusa takes 5.08 s against 4.94 s.
+2. *(Under review, [#81](https://github.com/dvystrcil/quality-first-slicer/issues/81).)* **Prusa's G-code-only reslice is faster on every model.** Orca takes 1.8× as long on the cube, 1.9× on the Benchy and 1.5× on the Bunny. Prusa's reslice costs 12 % of its first slice on the Benchy and 31 % on the Bunny; Orca's costs 61 % and 48 %. Both export the same steps, so Orca's G-code export itself is slower. This study does not show why.
+3. *(Under review, [#81](https://github.com/dvystrcil/quality-first-slicer/issues/81).)* **After a wall-count change, the cold-slice pattern holds.** Orca is 2× as fast on the Benchy (1.53 s against 3.04 s). The Bunny and the cube are within 10 %. Skipping "Slicing volumes" saves little: the reslice is 83–97 % of the first slice, except Prusa on the Benchy (60 %).
+4. *(Under review, [#81](https://github.com/dvystrcil/quality-first-slicer/issues/81).)* **The GUI first slice matches the CLI cold slice, less start-up.** The Benchy takes Orca 1.84 s in the GUI against 2.18 s on the CLI. Prusa takes 5.08 s against 4.94 s.
 5. **Orca shows its preview 0.07–1.2 s after the G-code is written** (Bunny: 7.00 s from Ctrl+R to preview, against 5.89 s to G-code). Prusa stayed in its 3D view and does not log a preview step, so it has no comparable number.
 
 So the owner's "Orca caches" observation is real in-memory reuse, but Prusa does the same reuse, and on a G-code-only change it is faster.
@@ -184,11 +186,66 @@ Profile: automated (`perf` 7.0.14, kernel 7.0.0-48, `kernel.perf_event_paranoid`
 - `logs/`: each run's `gcode` export segment of Orca's log, which sets the phase windows.
 - The 50–150 MB `perf.data` files are not committed.
 
+## Prusa mirror audit
+
+[#81](https://github.com/dvystrcil/quality-first-slicer/issues/81). The owner rates avoid crossing walls a default, not an exception, and Prusa ran without it. So the whole of [`prusa_args.txt`](../tools/base-comparison-slice/prusa_args.txt) was checked against the owner's Orca preset, option by option. The tool is [`mirror_audit.py`](../tools/base-comparison-slice/mirror_audit.py). Its inputs are the config blocks of real G-code from both GUIs (`run_gui.py` now saves each one), not the presets, because the G-code shows the values each slicer really used.
+
+Two Orca rules decide the effective values, and the G-code confirms both:
+- **The filament overrides the printer.** The filament preset sets retraction 0.4 mm at 20 mm/s, a 0.05 mm lift, and wipe off. The printer says 0.8 mm at 40 mm/s with wipe on. Orca's G-code retracts `G1 E-.4 F1200` and never wipes (`m_filament_retract_keys`, `PrintConfig.cpp`).
+- **Flow is print × filament.** `print_flow_ratio` 0.97 × `filament_flow_ratio` 0.9867 = 0.9571 (`GCode.cpp`: geometric × print × filament flow ratio).
+
+Each of Prusa's 373 options gets one status. "Not used" means it has no effect on this print, for example supports off, one extruder, no raft. "No equivalent" means it is a Prusa-only feature, set to off unless noted.
+
+| Status | Before | After |
+|---|---|---|
+| match | 74 | 105 |
+| accepted (a reason recorded) | 0 | 11 |
+| mismatch | 45 (32 after the map's own fixes) | **0** |
+| no equivalent | 34 | 31 |
+| not used | 219 | 226 |
+
+The options `prusa_args.txt` gained or changed:
+
+| Area | Was in Prusa | Now, as Orca |
+|---|---|---|
+| Travel | avoid crossing perimeters off | **on** (`reduce_crossing_wall = 1`) |
+| Walls | **Arachne**, thin walls on, extra perimeters on | classic (`wall_generator`), thin walls off, extra perimeters off (Orca has no such step) |
+| Bridges | thick bridges on, fan 100 %, acceleration = default | thick bridges off, fan 75 %, 7575 mm/s² (Orca 50 % of the outer-wall acceleration) |
+| Skirt | 1 loop | none (`skirt_loops = 0`) |
+| Retraction | 0.8 mm at 40 mm/s, no lift, before travel 2 mm, every travel | 0.4 mm at 20 mm/s, 0.05 mm lift, deretract 40 mm/s, before travel 0.8 mm, only when crossing perimeters (`reduce_infill_retraction = 1`) |
+| Flow | extrusion multiplier 1 | 0.9571 |
+| Overhangs | dynamic overhang speeds off | on; 10 / 30 / 50 mm/s, then no slowdown, for overlaps of 0 / 25 / 50 / 75 % (Orca's 4/4 … 1/4 bands; the bands line up only roughly) |
+| Objects | labels off | `firmware` (Klipper `EXCLUDE_OBJECT`, as Orca's `exclude_object = 1`) |
+| Shells | top/bottom min thickness 0, top pattern `monotonic`, one top perimeter off | 1 mm / 0.8 mm, `monotoniclines` (Orca `monotonicline`), on for top surfaces |
+| Infill | anchor 600 % / max 50, overlap 25 %, solid below 70 mm² | 400 % / 40, 15 %, 15 mm² |
+| Other | elephant foot 0, seam gap 15 %, small perimeters 15 mm/s, G-code resolution 0.0125 | 0.1, 10 %, 50 %, 0.006 (Orca's `resolution` is the G-code path one) |
+
+Accepted differences, each with its reason in `DECISIONS`:
+- **Custom G-code text.** Orca's are the owner's Klipper macros (`PRINT_START`, `PARK_TOOLHEAD`), Prusa's are its defaults. Text only, so no slicing or export work.
+- **Wall order.** Orca prints walls inner-outer-inner (`wall_sequence`), and Prusa has no such order.
+- **Machine limits.** Orca writes them into the G-code header, and Prusa uses them for its time estimate only.
+- **Accelerations Orca gives as a percent.** They have the same value once computed.
+
+Orca-only features stay on in Orca and have no Prusa switch: the fan mover, pressure advance in the G-code, and the first-layer speed ramp (`slow_down_layers = 4`). The #79 variants timed the first two, and neither changed the export time. Orca's `wipe_on_loops = 1` has no effect, because the filament turns wipe off.
+
+Known behavioural differences that remain with equal settings:
+- **Prusa retracts less often.** On the cube it retracts 152 times against Orca's 597, each 0.4 mm at F1200. "Only retract when crossing perimeters" and "reduce infill retraction" are different rules.
+- **Prusa writes fewer object-label lines.** It has 2 lines for the single object, against Orca's 300 per-layer lines.
+- **Gap fill differs.** Prusa fills gaps everywhere, and Orca only on top and bottom surfaces (`gap_fill_target = topbottom`).
+- **Filament use is close.** Filament used on the cube is 4243.7 mm (Orca) against 4281.6 mm (Prusa), 0.9 % apart.
+
+How the mirror stays true:
+- `tests/test_prusa_mirror.py` runs the audit on the committed configs with `prusa_args.txt` laid over Prusa's. A change that breaks the mirror fails CI.
+- `run_gui.py` gives a Prusa row rc 5 when its G-code config block does not show an option of `prusa_args.txt`. The options the mode itself changes are left out.
+- Data is in [`mirror/`](../audit/slicing-speed/mirror/): both configs, the pre-#81 Prusa config, both cube G-codes, and the audit as Markdown and JSON.
+
+Rerun: `python3 tools/base-comparison-slice/mirror_audit.py audit/slicing-speed/mirror/orca-config.json audit/slicing-speed/mirror/prusa-config.json --md audit/slicing-speed/mirror/mirror-audit.md`. Validation: automated.
+
 ## Method
 
 - **Machine:** one laptop, Intel Core i7-10750H, Linux 7.0. Every slice ran in its own container, pinned to the same 8 logical CPUs (`--cpuset-cpus 0-7`, `--memory 8g`). Orca and Prusa runs were interleaved, so any drift hits both. Wall-clock time is measured inside the container around the slicer process only.
 - **Slicers:** OrcaSlicer **2.5.4** (`gpu-batch-orcaslicer:0.0.54`) and PrusaSlicer **2.9.8** (`gpu-batch-prusaslicer:0.0.54`), both native Linux builds from Flathub. Digests are in [`env.json`](../audit/slicing-speed/env.json). PrusaSlicer 3.0.0-beta1 has no Linux build, and timing it under Wine would not be fair. Orca 2.5.4 is upstream, not the fork's build.
-- **Settings:** the owner's Neptune 4 Pro presets (0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % gyroid, Klipper). For Orca they come from `dvystrcil/gpu-batch-docker` `tests/compose/fixtures/orca` (commit `1e0758b`); for Prusa from the CLI mirror [`prusa_args.txt`](../tools/base-comparison-slice/prusa_args.txt). Supports off.
+- **Settings:** the owner's Neptune 4 Pro presets (0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % gyroid, Klipper). For Orca they come from `dvystrcil/gpu-batch-docker` `tests/compose/fixtures/orca` (commit `1e0758b`); for Prusa from the CLI mirror [`prusa_args.txt`](../tools/base-comparison-slice/prusa_args.txt). Supports off. The data below used the mirror before the [audit](#prusa-mirror-audit) fixed it.
 - **Models:** the Draco models Orca bundles in `resources/handy_models`, exported to STL by Orca itself, at native size. Orca shrinks an up-scaled model to fit the bed while Prusa does not, so scaling would not compare like with like.
 - **Modes**, 5 runs each:
   - `cold`: a new process slices the STL. This is what a command-line user gets.

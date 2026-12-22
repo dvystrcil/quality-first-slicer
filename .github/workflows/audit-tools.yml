@@ -23,6 +23,7 @@ on:
       - "tests/test_slice_timing_gui.py"
       - "tests/test_slice_timing_export_log.py"
       - "tests/test_slice_timing_perf.py"
+      - "tests/test_prusa_mirror.py"
       - "audit/slicing-speed/**"
       - ".github/workflows/audit-tools.yml"
   push:
@@ -48,6 +49,7 @@ on:
       - "tests/test_slice_timing_gui.py"
       - "tests/test_slice_timing_export_log.py"
       - "tests/test_slice_timing_perf.py"
+      - "tests/test_prusa_mirror.py"
       - "audit/slicing-speed/**"
       - ".github/workflows/audit-tools.yml"
   workflow_dispatch:

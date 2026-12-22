@@ -228,6 +228,8 @@ Every audit in `docs/` is pinned to Orca. A Prusa base would restart provenance 
 
 ## 6. Matched cube slice (AC4)
 
+> **Re-check ([#81](https://github.com/dvystrcil/quality-first-slicer/issues/81)).** This slice used `prusa_args.txt` before the [mirror audit](slicing-speed-study.md#prusa-mirror-audit). That version differed from the Orca preset in 32 options, among them avoid crossing walls, Arachne walls, the skirt and retraction. The results below predate the fix.
+
 **Evidence level: automated** (G-code read by a script). No printer was used.
 
 ### 6.1 Setup
