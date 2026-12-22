@@ -16,5 +16,8 @@
   "nproc": 12,
   "kernel": "7.0.0-48-generic",
   "reps": 5,
-  "note": "Flatpak version/commit filled in after the run from the same unchanged install (the run's own lookup had a bug, fixed in the same commit)."
+  "variant": "base",
+  "log_level": "debug",
+  "orca_set": [],
+  "perf": []
 }

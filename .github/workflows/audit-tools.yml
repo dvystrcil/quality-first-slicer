@@ -23,6 +23,7 @@ on:
       - "tests/test_slice_timing_gui.py"
       - "tests/test_slice_timing_export_log.py"
       - "tests/test_slice_timing_perf.py"
+      - "tests/test_prusa_mirror.py"
       - "audit/slicing-speed/**"
       - ".github/workflows/audit-tools.yml"
   push:
@@ -48,6 +49,7 @@ on:
       - "tests/test_slice_timing_gui.py"
       - "tests/test_slice_timing_export_log.py"
       - "tests/test_slice_timing_perf.py"
+      - "tests/test_prusa_mirror.py"
       - "audit/slicing-speed/**"
       - ".github/workflows/audit-tools.yml"
   workflow_dispatch:
@@ -77,7 +79,7 @@ jobs:
           python3 -m json.tool audit/dependency-use-map-linux-x86_64.json >/dev/null
           python3 -m json.tool audit/dependency-use-map-linux-x86_64-v2.4.2.json >/dev/null
           for f in audit/base-comparison-prusaslicer-3.0/*.json; do python3 -m json.tool "$f" >/dev/null; done
-          for f in audit/slicing-speed/*.json; do python3 -m json.tool "$f" >/dev/null; done
+          for f in audit/slicing-speed/*.json audit/slicing-speed/superseded-81/*.json audit/slicing-speed/export-profiling/rerun-81/*.json; do python3 -m json.tool "$f" >/dev/null; done
       - name: Check shell script syntax
         run: |
           bash -n tools/dependency-use-map/run.sh

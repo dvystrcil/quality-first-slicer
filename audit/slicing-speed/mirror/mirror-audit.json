@@ -1,0 +1,2881 @@
+[
+ {
+  "prusa_key": "arc_fitting",
+  "orca_key": "enable_arc_fitting",
+  "prusa": "disabled",
+  "orca": "disabled",
+  "status": "match"
+ },
+ {
+  "prusa_key": "autoemit_temperature_commands",
+  "orca_key": null,
+  "prusa": "1",
+  "orca": null,
+  "status": "not used",
+  "why": "start G-code sets the temperatures in both"
+ },
+ {
+  "prusa_key": "automatic_extrusion_widths",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "Prusa-only switch; off, so the explicit widths apply as in Orca"
+ },
+ {
+  "prusa_key": "automatic_infill_combination",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "Prusa-only; off"
+ },
+ {
+  "prusa_key": "automatic_infill_combination_max_layer_height",
+  "orca_key": null,
+  "prusa": "100%",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "Prusa-only; off"
+ },
+ {
+  "prusa_key": "avoid_crossing_curled_overhangs",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "Prusa-only; off"
+ },
+ {
+  "prusa_key": "avoid_crossing_perimeters",
+  "orca_key": "reduce_crossing_wall",
+  "prusa": "1",
+  "orca": "1",
+  "status": "match"
+ },
+ {
+  "prusa_key": "avoid_crossing_perimeters_max_detour",
+  "orca_key": "max_travel_detour_distance",
+  "prusa": "0",
+  "orca": "0",
+  "status": "match"
+ },
+ {
+  "prusa_key": "bed_custom_model",
+  "orca_key": "bed_custom_model",
+  "prusa": "",
+  "orca": "",
+  "status": "not used",
+  "why": "GUI bed model"
+ },
+ {
+  "prusa_key": "bed_custom_texture",
+  "orca_key": "bed_custom_texture",
+  "prusa": "",
+  "orca": "",
+  "status": "not used",
+  "why": "GUI bed model"
+ },
+ {
+  "prusa_key": "bed_shape",
+  "orca_key": "bed_shape",
+  "prusa": "0x0,235x0,235x235,0x235",
+  "orca": "0x0,235x0,235x235,0x235",
+  "status": "not used",
+  "why": "set to the same 235 x 235 mm bed"
+ },
+ {
+  "prusa_key": "bed_temperature",
+  "orca_key": "hot_plate_temp",
+  "prusa": "75",
+  "orca": "75",
+  "status": "match"
+ },
+ {
+  "prusa_key": "bed_temperature_extruder",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "before_layer_gcode",
+  "orca_key": "before_layer_change_gcode",
+  "prusa": "",
+  "orca": ";BEFORE_LAYER_CHANGE\\nG92 E0\\n;[layer_z]\\n;TIMELAPSE_TAKE_FRAME\\n\\n",
+  "status": "accepted",
+  "decision": "custom G-code text: Orca's are the owner's Klipper macros (PRINT_START, PARK_TOOLHEAD), Prusa's its defaults. Text only: they add no slicing or export work"
+ },
+ {
+  "prusa_key": "between_objects_gcode",
+  "orca_key": null,
+  "prusa": "",
+  "orca": null,
+  "status": "not used",
+  "why": "one object"
+ },
+ {
+  "prusa_key": "binary_gcode",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "0: plain text as Orca"
+ },
+ {
+  "prusa_key": "bottom_fill_pattern",
+  "orca_key": "bottom_surface_pattern",
+  "prusa": "monotonic",
+  "orca": "monotonic",
+  "status": "match"
+ },
+ {
+  "prusa_key": "bottom_solid_layers",
+  "orca_key": "bottom_shell_layers",
+  "prusa": "4",
+  "orca": "4",
+  "status": "match"
+ },
+ {
+  "prusa_key": "bottom_solid_min_thickness",
+  "orca_key": "bottom_shell_thickness",
+  "prusa": "0.8",
+  "orca": "0.8",
+  "status": "match"
+ },
+ {
+  "prusa_key": "bridge_acceleration",
+  "orca_key": "bridge_acceleration",
+  "prusa": "7575",
+  "orca": "50%",
+  "status": "accepted",
+  "decision": "same value: Orca's 50 % is of outer_wall_acceleration 15150 = 7575"
+ },
+ {
+  "prusa_key": "bridge_angle",
+  "orca_key": "bridge_angle",
+  "prusa": "0",
+  "orca": "0",
+  "status": "match"
+ },
+ {
+  "prusa_key": "bridge_fan_speed",
+  "orca_key": "overhang_fan_speed",
+  "prusa": "75",
+  "orca": "75",
+  "status": "match"
+ },
+ {
+  "prusa_key": "bridge_flow_ratio",
+  "orca_key": "bridge_flow",
+  "prusa": "1",
+  "orca": "1",
+  "status": "match"
+ },
+ {
+  "prusa_key": "bridge_speed",
+  "orca_key": "bridge_speed",
+  "prusa": "50",
+  "orca": "50",
+  "status": "match"
+ },
+ {
+  "prusa_key": "brim_separation",
+  "orca_key": "brim_object_gap",
+  "prusa": "0",
+  "orca": "0.1",
+  "status": "not used",
+  "why": "no brim in either"
+ },
+ {
+  "prusa_key": "brim_type",
+  "orca_key": "brim_type",
+  "prusa": "outer_only",
+  "orca": "no_brim",
+  "status": "not used",
+  "why": "no brim in either (Prusa brim_width = 0, Orca brim_type = no_brim)"
+ },
+ {
+  "prusa_key": "brim_width",
+  "orca_key": "brim_width",
+  "prusa": "0",
+  "orca": "9",
+  "status": "not used",
+  "why": "no brim in either"
+ },
+ {
+  "prusa_key": "chamber_minimal_temperature",
+  "orca_key": "chamber_minimal_temperature",
+  "prusa": "0",
+  "orca": "0",
+  "status": "not used",
+  "why": "0 in both"
+ },
+ {
+  "prusa_key": "chamber_temperature",
+  "orca_key": "chamber_temperature",
+  "prusa": "0",
+  "orca": "0",
+  "status": "not used",
+  "why": "0 in both"
+ },
+ {
+  "prusa_key": "color_change_gcode",
+  "orca_key": null,
+  "prusa": "M600",
+  "orca": null,
+  "status": "not used",
+  "why": "no color change in the print"
+ },
+ {
+  "prusa_key": "colorprint_heights",
+  "orca_key": null,
+  "prusa": "",
+  "orca": null,
+  "status": "not used",
+  "why": "no color change in the print"
+ },
+ {
+  "prusa_key": "complete_objects",
+  "orca_key": "print_sequence",
+  "prusa": "0",
+  "orca": "by layer",
+  "status": "match"
+ },
+ {
+  "prusa_key": "cooling",
+  "orca_key": "slow_down_for_layer_cooling",
+  "prusa": "1",
+  "orca": "1",
+  "status": "match"
+ },
+ {
+  "prusa_key": "cooling_perimeter_transition_distance",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "Prusa 3.0 option; 0"
+ },
+ {
+  "prusa_key": "cooling_slowdown_logic",
+  "orca_key": null,
+  "prusa": "uniform_cooling",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "Prusa 3.0 option; see base comparison"
+ },
+ {
+  "prusa_key": "cooling_tube_length",
+  "orca_key": "cooling_tube_length",
+  "prusa": "5",
+  "orca": "0",
+  "status": "not used",
+  "why": "MMU"
+ },
+ {
+  "prusa_key": "cooling_tube_retraction",
+  "orca_key": "cooling_tube_retraction",
+  "prusa": "91.5",
+  "orca": "0",
+  "status": "not used",
+  "why": "MMU"
+ },
+ {
+  "prusa_key": "custom_parameters_filament",
+  "orca_key": null,
+  "prusa": "\"\"",
+  "orca": null,
+  "status": "not used",
+  "why": "free-form metadata, no effect on the G-code"
+ },
+ {
+  "prusa_key": "custom_parameters_print",
+  "orca_key": null,
+  "prusa": "",
+  "orca": null,
+  "status": "not used",
+  "why": "free-form metadata, no effect on the G-code"
+ },
+ {
+  "prusa_key": "custom_parameters_printer",
+  "orca_key": null,
+  "prusa": "",
+  "orca": null,
+  "status": "not used",
+  "why": "free-form metadata, no effect on the G-code"
+ },
+ {
+  "prusa_key": "default_acceleration",
+  "orca_key": "default_acceleration",
+  "prusa": "15150",
+  "orca": "15150",
+  "status": "match"
+ },
+ {
+  "prusa_key": "default_filament_profile",
+  "orca_key": "default_filament_profile",
+  "prusa": "",
+  "orca": "\"Elegoo PLA @EN4 Series\"",
+  "status": "not used",
+  "why": "profile name"
+ },
+ {
+  "prusa_key": "default_print_profile",
+  "orca_key": "default_print_profile",
+  "prusa": "",
+  "orca": "0.20mm Standard @Elegoo N4Pro 0.4 nozzle",
+  "status": "not used",
+  "why": "profile name"
+ },
+ {
+  "prusa_key": "deretract_speed",
+  "orca_key": "deretraction_speed",
+  "prusa": "40",
+  "orca": "40",
+  "status": "match"
+ },
+ {
+  "prusa_key": "disable_fan_first_layers",
+  "orca_key": "close_fan_the_first_x_layers",
+  "prusa": "3",
+  "orca": "3",
+  "status": "match"
+ },
+ {
+  "prusa_key": "dont_support_bridges",
+  "orca_key": "bridge_no_support",
+  "prusa": "1",
+  "orca": "0",
+  "status": "not used",
+  "why": "supports are off in both"
+ },
+ {
+  "prusa_key": "draft_shield",
+  "orca_key": "draft_shield",
+  "prusa": "disabled",
+  "orca": "disabled",
+  "status": "not used",
+  "why": "skirt shield off in both (disabled)"
+ },
+ {
+  "prusa_key": "duplicate_distance",
+  "orca_key": null,
+  "prusa": "6",
+  "orca": null,
+  "status": "not used",
+  "why": "one object"
+ },
+ {
+  "prusa_key": "elefant_foot_compensation",
+  "orca_key": "elefant_foot_compensation",
+  "prusa": "0.1",
+  "orca": "0.1",
+  "status": "match"
+ },
+ {
+  "prusa_key": "enable_dynamic_fan_speeds",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "Prusa-only; off"
+ },
+ {
+  "prusa_key": "enable_dynamic_overhang_speeds",
+  "orca_key": "enable_overhang_speed",
+  "prusa": "1",
+  "orca": "1",
+  "status": "match"
+ },
+ {
+  "prusa_key": "end_filament_gcode",
+  "orca_key": "filament_end_gcode",
+  "prusa": "\"; Filament-specific end gcode \\n;END gcode for filament\\n\"",
+  "orca": "\"; filament end gcode\\n\"",
+  "status": "accepted",
+  "decision": "custom G-code text: Orca's are the owner's Klipper macros (PRINT_START, PARK_TOOLHEAD), Prusa's its defaults. Text only: they add no slicing or export work"
+ },
+ {
+  "prusa_key": "end_gcode",
+  "orca_key": "machine_end_gcode",
+  "prusa": "M104 S0 ; turn off temperature\\nG28 X0  ; home X axis\\nM84     ; disable motors\\n",
+  "orca": "PRINT_END\\n_SP_PRINT_END\\n",
+  "status": "accepted",
+  "decision": "custom G-code text: Orca's are the owner's Klipper macros (PRINT_START, PARK_TOOLHEAD), Prusa's its defaults. Text only: they add no slicing or export work"
+ },
+ {
+  "prusa_key": "ensure_vertical_shell_thickness",
+  "orca_key": "ensure_vertical_shell_thickness",
+  "prusa": "enabled",
+  "orca": "ensure_all",
+  "status": "match"
+ },
+ {
+  "prusa_key": "external_perimeter_acceleration",
+  "orca_key": "outer_wall_acceleration",
+  "prusa": "15150",
+  "orca": "15150",
+  "status": "match"
+ },
+ {
+  "prusa_key": "external_perimeter_extrusion_width",
+  "orca_key": "outer_wall_line_width",
+  "prusa": "0.42",
+  "orca": "0.42",
+  "status": "match"
+ },
+ {
+  "prusa_key": "external_perimeter_speed",
+  "orca_key": "outer_wall_speed",
+  "prusa": "200",
+  "orca": "200",
+  "status": "match"
+ },
+ {
+  "prusa_key": "external_perimeters_first",
+  "orca_key": "wall_sequence",
+  "prusa": "0",
+  "orca": "inner-outer-inner wall",
+  "status": "accepted",
+  "decision": "Orca prints walls inner-outer-inner (wall_sequence); Prusa has no such order"
+ },
+ {
+  "prusa_key": "extra_loading_move",
+  "orca_key": "extra_loading_move",
+  "prusa": "-2",
+  "orca": "0",
+  "status": "not used",
+  "why": "MMU"
+ },
+ {
+  "prusa_key": "extra_perimeters",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "Prusa adds walls where a slope would leave gaps; Orca has no such step, so it is off"
+ },
+ {
+  "prusa_key": "extra_perimeters_on_overhangs",
+  "orca_key": "extra_perimeters_on_overhangs",
+  "prusa": "0",
+  "orca": "0",
+  "status": "match"
+ },
+ {
+  "prusa_key": "extruder_clearance_height",
+  "orca_key": null,
+  "prusa": "20",
+  "orca": null,
+  "status": "not used",
+  "why": "one object, printed by layer"
+ },
+ {
+  "prusa_key": "extruder_clearance_radius",
+  "orca_key": "extruder_clearance_radius",
+  "prusa": "20",
+  "orca": "47",
+  "status": "not used",
+  "why": "one object, printed by layer"
+ },
+ {
+  "prusa_key": "extruder_colour",
+  "orca_key": "extruder_colour",
+  "prusa": "\"\"",
+  "orca": "#F2754E",
+  "status": "not used",
+  "why": "display only"
+ },
+ {
+  "prusa_key": "extruder_offset",
+  "orca_key": "extruder_offset",
+  "prusa": "0x0",
+  "orca": "-2.5x-3.5",
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "extrusion_axis",
+  "orca_key": null,
+  "prusa": "E",
+  "orca": null,
+  "status": "not used",
+  "why": "E in both; Orca has no such option"
+ },
+ {
+  "prusa_key": "extrusion_multiplier",
+  "orca_key": "filament_flow_ratio",
+  "prusa": "0.9571",
+  "orca": "0.957099",
+  "status": "match"
+ },
+ {
+  "prusa_key": "extrusion_width",
+  "orca_key": "line_width",
+  "prusa": "0.42",
+  "orca": "0.42",
+  "status": "match"
+ },
+ {
+  "prusa_key": "fan_always_on",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "Prusa-only switch; Orca keeps the fan at fan_min_speed"
+ },
+ {
+  "prusa_key": "fan_below_layer_time",
+  "orca_key": "fan_cooling_layer_time",
+  "prusa": "20",
+  "orca": "20",
+  "status": "match"
+ },
+ {
+  "prusa_key": "filament_abrasive",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "label only"
+ },
+ {
+  "prusa_key": "filament_colour",
+  "orca_key": "filament_colour",
+  "prusa": "#29B2B2",
+  "orca": "#F2754E",
+  "status": "not used",
+  "why": "display only"
+ },
+ {
+  "prusa_key": "filament_cooling_final_speed",
+  "orca_key": "filament_cooling_final_speed",
+  "prusa": "3.4",
+  "orca": "0",
+  "status": "not used",
+  "why": "single-extruder MMU ramming: one extruder, not used"
+ },
+ {
+  "prusa_key": "filament_cooling_initial_speed",
+  "orca_key": "filament_cooling_initial_speed",
+  "prusa": "2.2",
+  "orca": "0",
+  "status": "not used",
+  "why": "single-extruder MMU ramming: one extruder, not used"
+ },
+ {
+  "prusa_key": "filament_cooling_moves",
+  "orca_key": "filament_cooling_moves",
+  "prusa": "4",
+  "orca": "0",
+  "status": "not used",
+  "why": "single-extruder MMU ramming: one extruder, not used"
+ },
+ {
+  "prusa_key": "filament_cost",
+  "orca_key": "filament_cost",
+  "prusa": "0",
+  "orca": "14",
+  "status": "not used",
+  "why": "cost estimate only"
+ },
+ {
+  "prusa_key": "filament_density",
+  "orca_key": "filament_density",
+  "prusa": "0",
+  "orca": "1.29",
+  "status": "not used",
+  "why": "weight estimate only"
+ },
+ {
+  "prusa_key": "filament_deretract_speed",
+  "orca_key": null,
+  "prusa": "nil",
+  "orca": null,
+  "status": "not used",
+  "why": "per-filament override left at nil"
+ },
+ {
+  "prusa_key": "filament_diameter",
+  "orca_key": "filament_diameter",
+  "prusa": "1.75",
+  "orca": "1.75",
+  "status": "match"
+ },
+ {
+  "prusa_key": "filament_flush_speed",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "filament_flush_volume",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "filament_infill_max_crossing_speed",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "Prusa 3.0; 0 = off"
+ },
+ {
+  "prusa_key": "filament_infill_max_speed",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "Prusa 3.0; 0 = off"
+ },
+ {
+  "prusa_key": "filament_load_time",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "filament_loading_speed",
+  "orca_key": "filament_loading_speed",
+  "prusa": "28",
+  "orca": "0",
+  "status": "not used",
+  "why": "MMU loading: one extruder, not used"
+ },
+ {
+  "prusa_key": "filament_loading_speed_start",
+  "orca_key": "filament_loading_speed_start",
+  "prusa": "3",
+  "orca": "0",
+  "status": "not used",
+  "why": "MMU loading: one extruder, not used"
+ },
+ {
+  "prusa_key": "filament_max_volumetric_speed",
+  "orca_key": "filament_max_volumetric_speed",
+  "prusa": "32",
+  "orca": "32",
+  "status": "match"
+ },
+ {
+  "prusa_key": "filament_minimal_purge_on_wipe_tower",
+  "orca_key": "filament_minimal_purge_on_wipe_tower",
+  "prusa": "15",
+  "orca": "0",
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "filament_multitool_ramming",
+  "orca_key": "filament_multitool_ramming",
+  "prusa": "0",
+  "orca": "0",
+  "status": "not used",
+  "why": "multi-tool ramming: one extruder, not used"
+ },
+ {
+  "prusa_key": "filament_multitool_ramming_flow",
+  "orca_key": "filament_multitool_ramming_flow",
+  "prusa": "10",
+  "orca": "0",
+  "status": "not used",
+  "why": "multi-tool ramming: one extruder, not used"
+ },
+ {
+  "prusa_key": "filament_multitool_ramming_volume",
+  "orca_key": "filament_multitool_ramming_volume",
+  "prusa": "10",
+  "orca": "0",
+  "status": "not used",
+  "why": "multi-tool ramming: one extruder, not used"
+ },
+ {
+  "prusa_key": "filament_notes",
+  "orca_key": "filament_notes",
+  "prusa": "\"\"",
+  "orca": "\"\"",
+  "status": "not used",
+  "why": "text"
+ },
+ {
+  "prusa_key": "filament_purge_multiplier",
+  "orca_key": null,
+  "prusa": "100%",
+  "orca": null,
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "filament_ramming_parameters",
+  "orca_key": "filament_ramming_parameters",
+  "prusa": "\"120 100 6.6 6.8 7.2 7.6 7.9 8.2 8.7 9.4 9.9 10.0| 0.05 6.6 0.45 6.8 0.95 7.8 1.45 8.3 1.95 9.7 2.45 10 2.95 7.6 3.45 7.6 3.95 7.6 4.45 7.6 4.95 7.6\"",
+  "orca": "\"120 100 6.6 6.8 7.2 7.6 7.9 8.2 8.7 9.4 9.9 10.0| 0.05 6.6 0.45 6.8 0.95 7.8 1.45 8.3 1.95 9.7 2.45 10 2.95 7.6 3.45 7.6 3.95 7.6 4.45 7.6 4.95 7.6\"",
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "filament_retract_before_travel",
+  "orca_key": null,
+  "prusa": "nil",
+  "orca": null,
+  "status": "not used",
+  "why": "per-filament overrides left at nil: the print values apply"
+ },
+ {
+  "prusa_key": "filament_retract_before_wipe",
+  "orca_key": null,
+  "prusa": "nil",
+  "orca": null,
+  "status": "not used",
+  "why": "per-filament overrides left at nil: the print values apply"
+ },
+ {
+  "prusa_key": "filament_retract_layer_change",
+  "orca_key": null,
+  "prusa": "nil",
+  "orca": null,
+  "status": "not used",
+  "why": "per-filament overrides left at nil: the print values apply"
+ },
+ {
+  "prusa_key": "filament_retract_length",
+  "orca_key": null,
+  "prusa": "nil",
+  "orca": null,
+  "status": "not used",
+  "why": "per-filament overrides left at nil: the print values apply"
+ },
+ {
+  "prusa_key": "filament_retract_length_toolchange",
+  "orca_key": null,
+  "prusa": "nil",
+  "orca": null,
+  "status": "not used",
+  "why": "per-filament overrides left at nil: the print values apply"
+ },
+ {
+  "prusa_key": "filament_retract_lift",
+  "orca_key": null,
+  "prusa": "nil",
+  "orca": null,
+  "status": "not used",
+  "why": "per-filament overrides left at nil: the print values apply"
+ },
+ {
+  "prusa_key": "filament_retract_lift_above",
+  "orca_key": null,
+  "prusa": "nil",
+  "orca": null,
+  "status": "not used",
+  "why": "per-filament overrides left at nil: the print values apply"
+ },
+ {
+  "prusa_key": "filament_retract_lift_below",
+  "orca_key": null,
+  "prusa": "nil",
+  "orca": null,
+  "status": "not used",
+  "why": "per-filament overrides left at nil: the print values apply"
+ },
+ {
+  "prusa_key": "filament_retract_restart_extra",
+  "orca_key": null,
+  "prusa": "nil",
+  "orca": null,
+  "status": "not used",
+  "why": "per-filament overrides left at nil: the print values apply"
+ },
+ {
+  "prusa_key": "filament_retract_restart_extra_toolchange",
+  "orca_key": null,
+  "prusa": "nil",
+  "orca": null,
+  "status": "not used",
+  "why": "per-filament overrides left at nil: the print values apply"
+ },
+ {
+  "prusa_key": "filament_retract_speed",
+  "orca_key": null,
+  "prusa": "nil",
+  "orca": null,
+  "status": "not used",
+  "why": "per-filament overrides left at nil: the print values apply"
+ },
+ {
+  "prusa_key": "filament_seam_gap_distance",
+  "orca_key": null,
+  "prusa": "15%",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "per-filament seam gap; Prusa default"
+ },
+ {
+  "prusa_key": "filament_settings_id",
+  "orca_key": "filament_settings_id",
+  "prusa": "prusa-cfg.ini",
+  "orca": "\"E RPETG Red - MMU - cht-mze + bimetal\"",
+  "status": "not used",
+  "why": "profile name"
+ },
+ {
+  "prusa_key": "filament_shrinkage_compensation_xy",
+  "orca_key": null,
+  "prusa": "0%",
+  "orca": null,
+  "status": "not used",
+  "why": "XY scale; 0 % in Prusa means none"
+ },
+ {
+  "prusa_key": "filament_shrinkage_compensation_z",
+  "orca_key": "filament_shrinkage_compensation_z",
+  "prusa": "0%",
+  "orca": "100%",
+  "status": "not used",
+  "why": "Z scale; 0 % in Prusa means none, 100 % in Orca means none"
+ },
+ {
+  "prusa_key": "filament_soluble",
+  "orca_key": "filament_soluble",
+  "prusa": "0",
+  "orca": "0",
+  "status": "not used",
+  "why": "one material"
+ },
+ {
+  "prusa_key": "filament_spool_weight",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "weight estimate only"
+ },
+ {
+  "prusa_key": "filament_stamping_distance",
+  "orca_key": "filament_stamping_distance",
+  "prusa": "0",
+  "orca": "0",
+  "status": "not used",
+  "why": "MMU stamping: one extruder, not used"
+ },
+ {
+  "prusa_key": "filament_stamping_loading_speed",
+  "orca_key": "filament_stamping_loading_speed",
+  "prusa": "20",
+  "orca": "0",
+  "status": "not used",
+  "why": "MMU stamping: one extruder, not used"
+ },
+ {
+  "prusa_key": "filament_toolchange_delay",
+  "orca_key": "filament_toolchange_delay",
+  "prusa": "0",
+  "orca": "0",
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "filament_travel_lift_before_obstacle",
+  "orca_key": null,
+  "prusa": "nil",
+  "orca": null,
+  "status": "not used",
+  "why": "per-filament overrides left at nil: the print values apply"
+ },
+ {
+  "prusa_key": "filament_travel_max_lift",
+  "orca_key": null,
+  "prusa": "nil",
+  "orca": null,
+  "status": "not used",
+  "why": "per-filament overrides left at nil: the print values apply"
+ },
+ {
+  "prusa_key": "filament_travel_ramping_lift",
+  "orca_key": null,
+  "prusa": "nil",
+  "orca": null,
+  "status": "not used",
+  "why": "per-filament overrides left at nil: the print values apply"
+ },
+ {
+  "prusa_key": "filament_travel_slope",
+  "orca_key": null,
+  "prusa": "nil",
+  "orca": null,
+  "status": "not used",
+  "why": "per-filament overrides left at nil: the print values apply"
+ },
+ {
+  "prusa_key": "filament_type",
+  "orca_key": "filament_type",
+  "prusa": "PLA",
+  "orca": "PETG",
+  "status": "not used",
+  "why": "label only for this print (no per-type logic used)"
+ },
+ {
+  "prusa_key": "filament_unload_time",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "filament_unloading_speed",
+  "orca_key": "filament_unloading_speed",
+  "prusa": "90",
+  "orca": "0",
+  "status": "not used",
+  "why": "MMU unloading: one extruder, not used"
+ },
+ {
+  "prusa_key": "filament_unloading_speed_start",
+  "orca_key": "filament_unloading_speed_start",
+  "prusa": "100",
+  "orca": "0",
+  "status": "not used",
+  "why": "MMU unloading: one extruder, not used"
+ },
+ {
+  "prusa_key": "filament_vendor",
+  "orca_key": "filament_vendor",
+  "prusa": "(Unknown)",
+  "orca": "Elegoo",
+  "status": "not used",
+  "why": "text"
+ },
+ {
+  "prusa_key": "filament_wipe",
+  "orca_key": "filament_wipe",
+  "prusa": "nil",
+  "orca": "0",
+  "status": "not used",
+  "why": "per-filament override left at nil"
+ },
+ {
+  "prusa_key": "fill_angle",
+  "orca_key": "infill_direction",
+  "prusa": "45",
+  "orca": "45",
+  "status": "match"
+ },
+ {
+  "prusa_key": "fill_density",
+  "orca_key": "sparse_infill_density",
+  "prusa": "15%",
+  "orca": "15%",
+  "status": "match"
+ },
+ {
+  "prusa_key": "fill_pattern",
+  "orca_key": "sparse_infill_pattern",
+  "prusa": "gyroid",
+  "orca": "gyroid",
+  "status": "match"
+ },
+ {
+  "prusa_key": "first_layer_acceleration",
+  "orca_key": "initial_layer_acceleration",
+  "prusa": "15150",
+  "orca": "15150",
+  "status": "match"
+ },
+ {
+  "prusa_key": "first_layer_acceleration_over_raft",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "no raft"
+ },
+ {
+  "prusa_key": "first_layer_bed_temperature",
+  "orca_key": "hot_plate_temp_initial_layer",
+  "prusa": "75",
+  "orca": "75",
+  "status": "match"
+ },
+ {
+  "prusa_key": "first_layer_extrusion_width",
+  "orca_key": "initial_layer_line_width",
+  "prusa": "0.5",
+  "orca": "0.5",
+  "status": "match"
+ },
+ {
+  "prusa_key": "first_layer_height",
+  "orca_key": "initial_layer_print_height",
+  "prusa": "0.2",
+  "orca": "0.2",
+  "status": "match"
+ },
+ {
+  "prusa_key": "first_layer_infill_speed",
+  "orca_key": "initial_layer_infill_speed",
+  "prusa": "0",
+  "orca": "200",
+  "status": "no equivalent",
+  "why": "Prusa 2.9 per-feature first-layer speed; 0 = first_layer_speed"
+ },
+ {
+  "prusa_key": "first_layer_speed",
+  "orca_key": "initial_layer_speed",
+  "prusa": "150",
+  "orca": "150",
+  "status": "match"
+ },
+ {
+  "prusa_key": "first_layer_speed_over_raft",
+  "orca_key": null,
+  "prusa": "30",
+  "orca": null,
+  "status": "not used",
+  "why": "no raft"
+ },
+ {
+  "prusa_key": "first_layer_temperature",
+  "orca_key": "nozzle_temperature_initial_layer",
+  "prusa": "255",
+  "orca": "255",
+  "status": "match"
+ },
+ {
+  "prusa_key": "full_fan_speed_layer",
+  "orca_key": "full_fan_speed_layer",
+  "prusa": "0",
+  "orca": "0",
+  "status": "match"
+ },
+ {
+  "prusa_key": "fuzzy_skin",
+  "orca_key": "fuzzy_skin",
+  "prusa": "none",
+  "orca": "disabled_fuzzy",
+  "status": "match"
+ },
+ {
+  "prusa_key": "fuzzy_skin_point_dist",
+  "orca_key": null,
+  "prusa": "0.8",
+  "orca": null,
+  "status": "not used",
+  "why": "fuzzy skin off in both"
+ },
+ {
+  "prusa_key": "fuzzy_skin_thickness",
+  "orca_key": "fuzzy_skin_thickness",
+  "prusa": "0.3",
+  "orca": "0.2",
+  "status": "not used",
+  "why": "fuzzy skin off in both"
+ },
+ {
+  "prusa_key": "gap_fill_enabled",
+  "orca_key": null,
+  "prusa": "1",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "Prusa switch; Orca fills gaps by gap_fill_target"
+ },
+ {
+  "prusa_key": "gap_fill_speed",
+  "orca_key": "gap_infill_speed",
+  "prusa": "500",
+  "orca": "500",
+  "status": "match"
+ },
+ {
+  "prusa_key": "gcode_comments",
+  "orca_key": "gcode_comments",
+  "prusa": "0",
+  "orca": "0",
+  "status": "not used",
+  "why": "0 in both"
+ },
+ {
+  "prusa_key": "gcode_flavor",
+  "orca_key": "gcode_flavor",
+  "prusa": "klipper",
+  "orca": "klipper",
+  "status": "match"
+ },
+ {
+  "prusa_key": "gcode_label_objects",
+  "orca_key": "exclude_object",
+  "prusa": "firmware",
+  "orca": "1",
+  "status": "match"
+ },
+ {
+  "prusa_key": "gcode_resolution",
+  "orca_key": "resolution",
+  "prusa": "0.006",
+  "orca": "0.006",
+  "status": "match"
+ },
+ {
+  "prusa_key": "gcode_substitutions",
+  "orca_key": null,
+  "prusa": "",
+  "orca": null,
+  "status": "not used",
+  "why": "none"
+ },
+ {
+  "prusa_key": "high_current_on_filament_swap",
+  "orca_key": "high_current_on_filament_swap",
+  "prusa": "0",
+  "orca": "0",
+  "status": "not used",
+  "why": "MMU"
+ },
+ {
+  "prusa_key": "host_type",
+  "orca_key": "host_type",
+  "prusa": "prusalink",
+  "orca": "elegoolink",
+  "status": "not used",
+  "why": "network upload settings"
+ },
+ {
+  "prusa_key": "idle_temperature",
+  "orca_key": "idle_temperature",
+  "prusa": "nil",
+  "orca": "0",
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "infill_acceleration",
+  "orca_key": "sparse_infill_acceleration",
+  "prusa": "15150",
+  "orca": "100%",
+  "status": "accepted",
+  "decision": "same value: Orca's 100 % is of default_acceleration 15150"
+ },
+ {
+  "prusa_key": "infill_anchor",
+  "orca_key": "infill_anchor",
+  "prusa": "400%",
+  "orca": "400%",
+  "status": "match"
+ },
+ {
+  "prusa_key": "infill_anchor_max",
+  "orca_key": "infill_anchor_max",
+  "prusa": "40",
+  "orca": "40",
+  "status": "match"
+ },
+ {
+  "prusa_key": "infill_every_layers",
+  "orca_key": "infill_combination",
+  "prusa": "1",
+  "orca": "0",
+  "status": "no equivalent",
+  "why": "combine infill; 1 = off"
+ },
+ {
+  "prusa_key": "infill_extruder",
+  "orca_key": null,
+  "prusa": "1",
+  "orca": null,
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "infill_extrusion_width",
+  "orca_key": "sparse_infill_line_width",
+  "prusa": "0.45",
+  "orca": "0.45",
+  "status": "match"
+ },
+ {
+  "prusa_key": "infill_first",
+  "orca_key": "is_infill_first",
+  "prusa": "0",
+  "orca": "0",
+  "status": "match"
+ },
+ {
+  "prusa_key": "infill_overlap",
+  "orca_key": "infill_wall_overlap",
+  "prusa": "15%",
+  "orca": "15%",
+  "status": "match"
+ },
+ {
+  "prusa_key": "infill_speed",
+  "orca_key": "sparse_infill_speed",
+  "prusa": "700",
+  "orca": "700",
+  "status": "match"
+ },
+ {
+  "prusa_key": "interface_shells",
+  "orca_key": "interface_shells",
+  "prusa": "0",
+  "orca": "0",
+  "status": "match"
+ },
+ {
+  "prusa_key": "interlocking_beam",
+  "orca_key": "interlocking_beam",
+  "prusa": "0",
+  "orca": "0",
+  "status": "not used",
+  "why": "multi-material interlocking: one material, not used"
+ },
+ {
+  "prusa_key": "interlocking_beam_layer_count",
+  "orca_key": "interlocking_beam_layer_count",
+  "prusa": "2",
+  "orca": "2",
+  "status": "not used",
+  "why": "multi-material interlocking: one material, not used"
+ },
+ {
+  "prusa_key": "interlocking_beam_width",
+  "orca_key": "interlocking_beam_width",
+  "prusa": "0.8",
+  "orca": "0.8",
+  "status": "not used",
+  "why": "multi-material interlocking: one material, not used"
+ },
+ {
+  "prusa_key": "interlocking_boundary_avoidance",
+  "orca_key": "interlocking_boundary_avoidance",
+  "prusa": "2",
+  "orca": "2",
+  "status": "not used",
+  "why": "multi-material interlocking: one material, not used"
+ },
+ {
+  "prusa_key": "interlocking_depth",
+  "orca_key": "interlocking_depth",
+  "prusa": "2",
+  "orca": "2",
+  "status": "not used",
+  "why": "multi-material interlocking: one material, not used"
+ },
+ {
+  "prusa_key": "interlocking_orientation",
+  "orca_key": "interlocking_orientation",
+  "prusa": "22.5",
+  "orca": "22.5",
+  "status": "not used",
+  "why": "multi-material interlocking: one material, not used"
+ },
+ {
+  "prusa_key": "ironing",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "ironing off in both (Prusa ironing = 0, Orca ironing_type = no ironing)"
+ },
+ {
+  "prusa_key": "ironing_flowrate",
+  "orca_key": null,
+  "prusa": "15%",
+  "orca": null,
+  "status": "not used",
+  "why": "ironing off in both (Prusa ironing = 0, Orca ironing_type = no ironing)"
+ },
+ {
+  "prusa_key": "ironing_spacing",
+  "orca_key": "ironing_spacing",
+  "prusa": "0.1",
+  "orca": "0.15",
+  "status": "not used",
+  "why": "ironing off in both (Prusa ironing = 0, Orca ironing_type = no ironing)"
+ },
+ {
+  "prusa_key": "ironing_speed",
+  "orca_key": "ironing_speed",
+  "prusa": "15",
+  "orca": "30",
+  "status": "not used",
+  "why": "ironing off in both (Prusa ironing = 0, Orca ironing_type = no ironing)"
+ },
+ {
+  "prusa_key": "ironing_type",
+  "orca_key": "ironing_type",
+  "prusa": "top",
+  "orca": "no ironing",
+  "status": "not used",
+  "why": "ironing off in both (Prusa ironing = 0, Orca ironing_type = no ironing)"
+ },
+ {
+  "prusa_key": "layer_gcode",
+  "orca_key": "layer_change_gcode",
+  "prusa": "",
+  "orca": ";LAYER:{layer_num+1}\\n",
+  "status": "accepted",
+  "decision": "custom G-code text: Orca's are the owner's Klipper macros (PRINT_START, PARK_TOOLHEAD), Prusa's its defaults. Text only: they add no slicing or export work"
+ },
+ {
+  "prusa_key": "layer_height",
+  "orca_key": "layer_height",
+  "prusa": "0.2",
+  "orca": "0.2",
+  "status": "match"
+ },
+ {
+  "prusa_key": "machine_limits_usage",
+  "orca_key": "emit_machine_limits_to_gcode",
+  "prusa": "time_estimate_only",
+  "orca": "1",
+  "status": "accepted",
+  "decision": "Orca writes its machine limits into the start of the G-code (M201/M203); Prusa uses them for the time estimate only. A few header lines, no slicing work"
+ },
+ {
+  "prusa_key": "machine_max_acceleration_e",
+  "orca_key": "machine_max_acceleration_e",
+  "prusa": "10000,5000",
+  "orca": "600,5000",
+  "status": "not used",
+  "why": "limits used for the time estimate only (machine_limits_usage = time_estimate_only)"
+ },
+ {
+  "prusa_key": "machine_max_acceleration_extruding",
+  "orca_key": "machine_max_acceleration_extruding",
+  "prusa": "20000",
+  "orca": "20000,10000",
+  "status": "not used",
+  "why": "limits used for the time estimate only (machine_limits_usage = time_estimate_only)"
+ },
+ {
+  "prusa_key": "machine_max_acceleration_retracting",
+  "orca_key": "machine_max_acceleration_retracting",
+  "prusa": "1500,1250",
+  "orca": "20000,10000",
+  "status": "not used",
+  "why": "limits used for the time estimate only (machine_limits_usage = time_estimate_only)"
+ },
+ {
+  "prusa_key": "machine_max_acceleration_travel",
+  "orca_key": "machine_max_acceleration_travel",
+  "prusa": "20000",
+  "orca": "10000,10000",
+  "status": "not used",
+  "why": "limits used for the time estimate only (machine_limits_usage = time_estimate_only)"
+ },
+ {
+  "prusa_key": "machine_max_acceleration_x",
+  "orca_key": "machine_max_acceleration_x",
+  "prusa": "15150",
+  "orca": "15150,10000",
+  "status": "not used",
+  "why": "limits used for the time estimate only (machine_limits_usage = time_estimate_only)"
+ },
+ {
+  "prusa_key": "machine_max_acceleration_y",
+  "orca_key": "machine_max_acceleration_y",
+  "prusa": "15150",
+  "orca": "15150,10000",
+  "status": "not used",
+  "why": "limits used for the time estimate only (machine_limits_usage = time_estimate_only)"
+ },
+ {
+  "prusa_key": "machine_max_acceleration_z",
+  "orca_key": "machine_max_acceleration_z",
+  "prusa": "500,200",
+  "orca": "100,500",
+  "status": "not used",
+  "why": "limits used for the time estimate only (machine_limits_usage = time_estimate_only)"
+ },
+ {
+  "prusa_key": "machine_max_feedrate_e",
+  "orca_key": null,
+  "prusa": "120,120",
+  "orca": null,
+  "status": "not used",
+  "why": "limits used for the time estimate only (machine_limits_usage = time_estimate_only)"
+ },
+ {
+  "prusa_key": "machine_max_feedrate_x",
+  "orca_key": null,
+  "prusa": "500,200",
+  "orca": null,
+  "status": "not used",
+  "why": "limits used for the time estimate only (machine_limits_usage = time_estimate_only)"
+ },
+ {
+  "prusa_key": "machine_max_feedrate_y",
+  "orca_key": null,
+  "prusa": "500,200",
+  "orca": null,
+  "status": "not used",
+  "why": "limits used for the time estimate only (machine_limits_usage = time_estimate_only)"
+ },
+ {
+  "prusa_key": "machine_max_feedrate_z",
+  "orca_key": null,
+  "prusa": "12,12",
+  "orca": null,
+  "status": "not used",
+  "why": "limits used for the time estimate only (machine_limits_usage = time_estimate_only)"
+ },
+ {
+  "prusa_key": "machine_max_jerk_e",
+  "orca_key": "machine_max_jerk_e",
+  "prusa": "2.5,2.5",
+  "orca": "7.5,5",
+  "status": "not used",
+  "why": "limits used for the time estimate only (machine_limits_usage = time_estimate_only)"
+ },
+ {
+  "prusa_key": "machine_max_jerk_x",
+  "orca_key": "machine_max_jerk_x",
+  "prusa": "10,10",
+  "orca": "25,9",
+  "status": "not used",
+  "why": "limits used for the time estimate only (machine_limits_usage = time_estimate_only)"
+ },
+ {
+  "prusa_key": "machine_max_jerk_y",
+  "orca_key": "machine_max_jerk_y",
+  "prusa": "10,10",
+  "orca": "25,9",
+  "status": "not used",
+  "why": "limits used for the time estimate only (machine_limits_usage = time_estimate_only)"
+ },
+ {
+  "prusa_key": "machine_max_jerk_z",
+  "orca_key": "machine_max_jerk_z",
+  "prusa": "0.2,0.4",
+  "orca": "25,0.4",
+  "status": "not used",
+  "why": "limits used for the time estimate only (machine_limits_usage = time_estimate_only)"
+ },
+ {
+  "prusa_key": "machine_max_junction_deviation",
+  "orca_key": "machine_max_junction_deviation",
+  "prusa": "0,0",
+  "orca": "0.01,0.01",
+  "status": "not used",
+  "why": "limits used for the time estimate only (machine_limits_usage = time_estimate_only)"
+ },
+ {
+  "prusa_key": "machine_min_extruding_rate",
+  "orca_key": "machine_min_extruding_rate",
+  "prusa": "0,0",
+  "orca": "0,0",
+  "status": "not used",
+  "why": "limits used for the time estimate only"
+ },
+ {
+  "prusa_key": "machine_min_travel_rate",
+  "orca_key": "machine_min_travel_rate",
+  "prusa": "0,0",
+  "orca": "0,0",
+  "status": "not used",
+  "why": "limits used for the time estimate only"
+ },
+ {
+  "prusa_key": "max_fan_speed",
+  "orca_key": "fan_max_speed",
+  "prusa": "30",
+  "orca": "30",
+  "status": "match"
+ },
+ {
+  "prusa_key": "max_layer_height",
+  "orca_key": "max_layer_height",
+  "prusa": "0",
+  "orca": "0.28",
+  "status": "not used",
+  "why": "variable layer height only"
+ },
+ {
+  "prusa_key": "max_print_height",
+  "orca_key": null,
+  "prusa": "200",
+  "orca": null,
+  "status": "not used",
+  "why": "the model is far below it"
+ },
+ {
+  "prusa_key": "max_print_speed",
+  "orca_key": null,
+  "prusa": "80",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "auto speed; explicit speeds apply"
+ },
+ {
+  "prusa_key": "max_volumetric_extrusion_rate_slope_negative",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "pressure equalizer; 0 = off"
+ },
+ {
+  "prusa_key": "max_volumetric_extrusion_rate_slope_positive",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "pressure equalizer; 0 = off"
+ },
+ {
+  "prusa_key": "max_volumetric_speed",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "print-level cap; 0 = off (the filament cap applies in both)"
+ },
+ {
+  "prusa_key": "min_bead_width",
+  "orca_key": "min_bead_width",
+  "prusa": "85%",
+  "orca": "85%",
+  "status": "match"
+ },
+ {
+  "prusa_key": "min_fan_speed",
+  "orca_key": "fan_min_speed",
+  "prusa": "0",
+  "orca": "0",
+  "status": "match"
+ },
+ {
+  "prusa_key": "min_feature_size",
+  "orca_key": "min_feature_size",
+  "prusa": "25%",
+  "orca": "25%",
+  "status": "match"
+ },
+ {
+  "prusa_key": "min_layer_height",
+  "orca_key": "min_layer_height",
+  "prusa": "0.07",
+  "orca": "0.08",
+  "status": "not used",
+  "why": "variable layer height only"
+ },
+ {
+  "prusa_key": "min_print_speed",
+  "orca_key": "slow_down_min_speed",
+  "prusa": "10",
+  "orca": "10",
+  "status": "match"
+ },
+ {
+  "prusa_key": "min_skirt_length",
+  "orca_key": "min_skirt_length",
+  "prusa": "0",
+  "orca": "0",
+  "status": "not used",
+  "why": "no skirt printed"
+ },
+ {
+  "prusa_key": "mmu_segmented_region_interlocking_depth",
+  "orca_key": "mmu_segmented_region_interlocking_depth",
+  "prusa": "0",
+  "orca": "0",
+  "status": "not used",
+  "why": "multi-material: one material, not used"
+ },
+ {
+  "prusa_key": "mmu_segmented_region_max_width",
+  "orca_key": "mmu_segmented_region_max_width",
+  "prusa": "0",
+  "orca": "0",
+  "status": "not used",
+  "why": "multi-material: one material, not used"
+ },
+ {
+  "prusa_key": "multimaterial_purging",
+  "orca_key": null,
+  "prusa": "140",
+  "orca": null,
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "notes",
+  "orca_key": "notes",
+  "prusa": "",
+  "orca": "",
+  "status": "not used",
+  "why": "text"
+ },
+ {
+  "prusa_key": "nozzle_diameter",
+  "orca_key": "nozzle_diameter",
+  "prusa": "0.4",
+  "orca": "0.4",
+  "status": "match"
+ },
+ {
+  "prusa_key": "nozzle_high_flow",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "label only"
+ },
+ {
+  "prusa_key": "only_one_perimeter_first_layer",
+  "orca_key": "only_one_wall_first_layer",
+  "prusa": "0",
+  "orca": "0",
+  "status": "match"
+ },
+ {
+  "prusa_key": "only_retract_when_crossing_perimeters",
+  "orca_key": "reduce_infill_retraction",
+  "prusa": "1",
+  "orca": "1",
+  "status": "match"
+ },
+ {
+  "prusa_key": "ooze_prevention",
+  "orca_key": "ooze_prevention",
+  "prusa": "0",
+  "orca": "0",
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "output_filename_format",
+  "orca_key": null,
+  "prusa": "[input_filename_base].gcode",
+  "orca": null,
+  "status": "not used",
+  "why": "file name only"
+ },
+ {
+  "prusa_key": "over_bridge_speed",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "Prusa 2.9; 0 = off"
+ },
+ {
+  "prusa_key": "overhang_fan_speed_0",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "dynamic fan speeds are off in Prusa (enable_dynamic_fan_speeds = 0)"
+ },
+ {
+  "prusa_key": "overhang_fan_speed_1",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "dynamic fan speeds are off in Prusa (enable_dynamic_fan_speeds = 0)"
+ },
+ {
+  "prusa_key": "overhang_fan_speed_2",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "dynamic fan speeds are off in Prusa (enable_dynamic_fan_speeds = 0)"
+ },
+ {
+  "prusa_key": "overhang_fan_speed_3",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "dynamic fan speeds are off in Prusa (enable_dynamic_fan_speeds = 0)"
+ },
+ {
+  "prusa_key": "overhang_speed_0",
+  "orca_key": "overhang_4_4_speed",
+  "prusa": "10",
+  "orca": "10",
+  "status": "match"
+ },
+ {
+  "prusa_key": "overhang_speed_1",
+  "orca_key": "overhang_3_4_speed",
+  "prusa": "30",
+  "orca": "30",
+  "status": "match"
+ },
+ {
+  "prusa_key": "overhang_speed_2",
+  "orca_key": "overhang_2_4_speed",
+  "prusa": "50",
+  "orca": "50",
+  "status": "match"
+ },
+ {
+  "prusa_key": "overhang_speed_3",
+  "orca_key": "overhang_1_4_speed",
+  "prusa": "100%",
+  "orca": "0",
+  "status": "match"
+ },
+ {
+  "prusa_key": "overhangs",
+  "orca_key": "detect_overhang_wall",
+  "prusa": "1",
+  "orca": "1",
+  "status": "match"
+ },
+ {
+  "prusa_key": "parking_pos_retraction",
+  "orca_key": "parking_pos_retraction",
+  "prusa": "92",
+  "orca": "0",
+  "status": "not used",
+  "why": "MMU"
+ },
+ {
+  "prusa_key": "pause_print_gcode",
+  "orca_key": "machine_pause_gcode",
+  "prusa": "M601",
+  "orca": "M600",
+  "status": "not used",
+  "why": "no pause in the print"
+ },
+ {
+  "prusa_key": "perimeter_acceleration",
+  "orca_key": "inner_wall_acceleration",
+  "prusa": "15150",
+  "orca": "15150",
+  "status": "match"
+ },
+ {
+  "prusa_key": "perimeter_extruder",
+  "orca_key": null,
+  "prusa": "1",
+  "orca": null,
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "perimeter_extrusion_width",
+  "orca_key": "inner_wall_line_width",
+  "prusa": "0.45",
+  "orca": "0.45",
+  "status": "match"
+ },
+ {
+  "prusa_key": "perimeter_generator",
+  "orca_key": "wall_generator",
+  "prusa": "classic",
+  "orca": "classic",
+  "status": "match"
+ },
+ {
+  "prusa_key": "perimeter_speed",
+  "orca_key": "inner_wall_speed",
+  "prusa": "500",
+  "orca": "500",
+  "status": "match"
+ },
+ {
+  "prusa_key": "perimeters",
+  "orca_key": "wall_loops",
+  "prusa": "3",
+  "orca": "3",
+  "status": "match"
+ },
+ {
+  "prusa_key": "physical_printer_settings_id",
+  "orca_key": null,
+  "prusa": "",
+  "orca": null,
+  "status": "not used",
+  "why": "profile name"
+ },
+ {
+  "prusa_key": "post_process",
+  "orca_key": "post_process",
+  "prusa": "",
+  "orca": "",
+  "status": "not used",
+  "why": "none in either"
+ },
+ {
+  "prusa_key": "prefer_clockwise_movements",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "Prusa-only; off"
+ },
+ {
+  "prusa_key": "print_settings_id",
+  "orca_key": "print_settings_id",
+  "prusa": "prusa-cfg.ini",
+  "orca": "0.20mm Standard @Elegoo Neptune4Pro (0.4 nozzle) - MMU",
+  "status": "not used",
+  "why": "profile name"
+ },
+ {
+  "prusa_key": "printer_model",
+  "orca_key": "printer_model",
+  "prusa": "",
+  "orca": "Elegoo Neptune 4 Pro",
+  "status": "not used",
+  "why": "profile name"
+ },
+ {
+  "prusa_key": "printer_notes",
+  "orca_key": "printer_notes",
+  "prusa": "",
+  "orca": "",
+  "status": "not used",
+  "why": "text"
+ },
+ {
+  "prusa_key": "printer_settings_id",
+  "orca_key": "printer_settings_id",
+  "prusa": "prusa-cfg.ini",
+  "orca": "Elegoo Neptune 4 Pro (0.4 nozzle) -  MMU",
+  "status": "not used",
+  "why": "profile name"
+ },
+ {
+  "prusa_key": "printer_technology",
+  "orca_key": "printer_technology",
+  "prusa": "FFF",
+  "orca": "FFF",
+  "status": "not used",
+  "why": "FFF in both"
+ },
+ {
+  "prusa_key": "printer_variant",
+  "orca_key": "printer_variant",
+  "prusa": "",
+  "orca": "0.4",
+  "status": "not used",
+  "why": "profile name"
+ },
+ {
+  "prusa_key": "printer_vendor",
+  "orca_key": null,
+  "prusa": "",
+  "orca": null,
+  "status": "not used",
+  "why": "profile name"
+ },
+ {
+  "prusa_key": "raft_contact_distance",
+  "orca_key": "raft_contact_distance",
+  "prusa": "0.1",
+  "orca": "0.1",
+  "status": "not used",
+  "why": "no raft in either (raft_layers = 0)"
+ },
+ {
+  "prusa_key": "raft_expansion",
+  "orca_key": "raft_expansion",
+  "prusa": "1.5",
+  "orca": "1.5",
+  "status": "not used",
+  "why": "no raft in either (raft_layers = 0)"
+ },
+ {
+  "prusa_key": "raft_first_layer_density",
+  "orca_key": "raft_first_layer_density",
+  "prusa": "90%",
+  "orca": "90%",
+  "status": "not used",
+  "why": "no raft in either (raft_layers = 0)"
+ },
+ {
+  "prusa_key": "raft_first_layer_expansion",
+  "orca_key": "raft_first_layer_expansion",
+  "prusa": "3",
+  "orca": "2",
+  "status": "not used",
+  "why": "no raft in either (raft_layers = 0)"
+ },
+ {
+  "prusa_key": "raft_layers",
+  "orca_key": "raft_layers",
+  "prusa": "0",
+  "orca": "0",
+  "status": "not used",
+  "why": "no raft in either (raft_layers = 0)"
+ },
+ {
+  "prusa_key": "remaining_times",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "M73 progress lines; Orca writes them too"
+ },
+ {
+  "prusa_key": "resolution",
+  "orca_key": "resolution",
+  "prusa": "0",
+  "orca": "0.006",
+  "status": "no equivalent",
+  "why": "Prusa's input-mesh simplification, 0 = off; Orca's resolution is the G-code one (gcode_resolution)"
+ },
+ {
+  "prusa_key": "retract_before_travel",
+  "orca_key": "retraction_minimum_travel",
+  "prusa": "0.8",
+  "orca": "0.8",
+  "status": "match"
+ },
+ {
+  "prusa_key": "retract_before_wipe",
+  "orca_key": "retract_before_wipe",
+  "prusa": "70%",
+  "orca": "70%",
+  "status": "match"
+ },
+ {
+  "prusa_key": "retract_layer_change",
+  "orca_key": "retract_when_changing_layer",
+  "prusa": "0",
+  "orca": "0",
+  "status": "match"
+ },
+ {
+  "prusa_key": "retract_length",
+  "orca_key": "retraction_length",
+  "prusa": "0.4",
+  "orca": "0.4",
+  "status": "match"
+ },
+ {
+  "prusa_key": "retract_length_toolchange",
+  "orca_key": "retract_length_toolchange",
+  "prusa": "10",
+  "orca": "0",
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "retract_lift",
+  "orca_key": "z_hop",
+  "prusa": "0.05",
+  "orca": "0.05",
+  "status": "match"
+ },
+ {
+  "prusa_key": "retract_lift_above",
+  "orca_key": "retract_lift_above",
+  "prusa": "0",
+  "orca": "0",
+  "status": "no equivalent",
+  "why": "no lift in either"
+ },
+ {
+  "prusa_key": "retract_lift_below",
+  "orca_key": "retract_lift_below",
+  "prusa": "0",
+  "orca": "264",
+  "status": "no equivalent",
+  "why": "no lift in either"
+ },
+ {
+  "prusa_key": "retract_restart_extra",
+  "orca_key": "retract_restart_extra",
+  "prusa": "0",
+  "orca": "0",
+  "status": "match"
+ },
+ {
+  "prusa_key": "retract_restart_extra_toolchange",
+  "orca_key": "retract_restart_extra_toolchange",
+  "prusa": "0",
+  "orca": "0",
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "retract_speed",
+  "orca_key": "retraction_speed",
+  "prusa": "20",
+  "orca": "20",
+  "status": "match"
+ },
+ {
+  "prusa_key": "scarf_seam_entire_loop",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "scarf seams off in both (Prusa scarf_seam_placement = nowhere, Orca seam_slope_type = none)"
+ },
+ {
+  "prusa_key": "scarf_seam_length",
+  "orca_key": null,
+  "prusa": "20",
+  "orca": null,
+  "status": "not used",
+  "why": "scarf seams off in both (Prusa scarf_seam_placement = nowhere, Orca seam_slope_type = none)"
+ },
+ {
+  "prusa_key": "scarf_seam_max_segment_length",
+  "orca_key": null,
+  "prusa": "1",
+  "orca": null,
+  "status": "not used",
+  "why": "scarf seams off in both (Prusa scarf_seam_placement = nowhere, Orca seam_slope_type = none)"
+ },
+ {
+  "prusa_key": "scarf_seam_on_inner_perimeters",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "scarf seams off in both (Prusa scarf_seam_placement = nowhere, Orca seam_slope_type = none)"
+ },
+ {
+  "prusa_key": "scarf_seam_only_on_smooth",
+  "orca_key": null,
+  "prusa": "1",
+  "orca": null,
+  "status": "not used",
+  "why": "scarf seams off in both (Prusa scarf_seam_placement = nowhere, Orca seam_slope_type = none)"
+ },
+ {
+  "prusa_key": "scarf_seam_placement",
+  "orca_key": null,
+  "prusa": "nowhere",
+  "orca": null,
+  "status": "not used",
+  "why": "scarf seams off in both (Prusa scarf_seam_placement = nowhere, Orca seam_slope_type = none)"
+ },
+ {
+  "prusa_key": "scarf_seam_start_height",
+  "orca_key": null,
+  "prusa": "0%",
+  "orca": null,
+  "status": "not used",
+  "why": "scarf seams off in both (Prusa scarf_seam_placement = nowhere, Orca seam_slope_type = none)"
+ },
+ {
+  "prusa_key": "seam_gap_distance",
+  "orca_key": "seam_gap",
+  "prusa": "10%",
+  "orca": "10%",
+  "status": "match"
+ },
+ {
+  "prusa_key": "seam_position",
+  "orca_key": "seam_position",
+  "prusa": "aligned",
+  "orca": "aligned",
+  "status": "match"
+ },
+ {
+  "prusa_key": "silent_mode",
+  "orca_key": null,
+  "prusa": "1",
+  "orca": null,
+  "status": "not used",
+  "why": "time estimate only"
+ },
+ {
+  "prusa_key": "single_extruder_multi_material",
+  "orca_key": "single_extruder_multi_material",
+  "prusa": "0",
+  "orca": "1",
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "single_extruder_multi_material_priming",
+  "orca_key": "single_extruder_multi_material_priming",
+  "prusa": "1",
+  "orca": "0",
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "skirt_distance",
+  "orca_key": "skirt_distance",
+  "prusa": "6",
+  "orca": "2",
+  "status": "not used",
+  "why": "no skirt printed"
+ },
+ {
+  "prusa_key": "skirt_height",
+  "orca_key": "skirt_height",
+  "prusa": "1",
+  "orca": "1",
+  "status": "not used",
+  "why": "no skirt printed (skirts/skirt_loops decided)"
+ },
+ {
+  "prusa_key": "skirts",
+  "orca_key": "skirt_loops",
+  "prusa": "0",
+  "orca": "0",
+  "status": "match"
+ },
+ {
+  "prusa_key": "slice_closing_radius",
+  "orca_key": "slice_closing_radius",
+  "prusa": "0.049",
+  "orca": "0.01",
+  "status": "not used",
+  "why": "decided in DECISIONS"
+ },
+ {
+  "prusa_key": "slicing_mode",
+  "orca_key": "slicing_mode",
+  "prusa": "regular",
+  "orca": "regular",
+  "status": "not used",
+  "why": "regular in both"
+ },
+ {
+  "prusa_key": "slowdown_below_layer_time",
+  "orca_key": "slow_down_layer_time",
+  "prusa": "8",
+  "orca": "8",
+  "status": "match"
+ },
+ {
+  "prusa_key": "small_perimeter_speed",
+  "orca_key": "small_perimeter_speed",
+  "prusa": "50%",
+  "orca": "50%",
+  "status": "match"
+ },
+ {
+  "prusa_key": "solid_infill_acceleration",
+  "orca_key": "internal_solid_infill_acceleration",
+  "prusa": "15150",
+  "orca": "100%",
+  "status": "accepted",
+  "decision": "same value: Orca's 100 % is of default_acceleration 15150"
+ },
+ {
+  "prusa_key": "solid_infill_below_area",
+  "orca_key": "minimum_sparse_infill_area",
+  "prusa": "15",
+  "orca": "15",
+  "status": "match"
+ },
+ {
+  "prusa_key": "solid_infill_every_layers",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "0 = off"
+ },
+ {
+  "prusa_key": "solid_infill_extruder",
+  "orca_key": null,
+  "prusa": "1",
+  "orca": null,
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "solid_infill_extrusion_width",
+  "orca_key": "internal_solid_infill_line_width",
+  "prusa": "0.42",
+  "orca": "0.42",
+  "status": "match"
+ },
+ {
+  "prusa_key": "solid_infill_speed",
+  "orca_key": "internal_solid_infill_speed",
+  "prusa": "500",
+  "orca": "500",
+  "status": "match"
+ },
+ {
+  "prusa_key": "spiral_vase",
+  "orca_key": "spiral_mode",
+  "prusa": "0",
+  "orca": "0",
+  "status": "match"
+ },
+ {
+  "prusa_key": "staggered_inner_seams",
+  "orca_key": "staggered_inner_seams",
+  "prusa": "0",
+  "orca": "0",
+  "status": "no equivalent",
+  "why": "off in both"
+ },
+ {
+  "prusa_key": "standby_temperature_delta",
+  "orca_key": "standby_temperature_delta",
+  "prusa": "-5",
+  "orca": "-5",
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "start_filament_gcode",
+  "orca_key": "filament_start_gcode",
+  "prusa": "\"; Filament gcode\\n\"",
+  "orca": "\"; Filament gcode\\nRESPOND PREFIX=orca MSG=\\\"... Setting filament\\\"\\nSET_GCODE_OFFSET Z=0.175\\nMPC_SET HEATER=extruder FILAMENT_DENSITY=[filament_density] FILAMENT_HEAT_CAPACITY=2.0\"",
+  "status": "accepted",
+  "decision": "custom G-code text: Orca's are the owner's Klipper macros (PRINT_START, PARK_TOOLHEAD), Prusa's its defaults. Text only: they add no slicing or export work"
+ },
+ {
+  "prusa_key": "start_gcode",
+  "orca_key": "machine_start_gcode",
+  "prusa": "G28 ; home all axes\\nG1 Z5 F5000 ; lift nozzle\\n",
+  "orca": "PARK_TOOLHEAD\\n\\nRESPOND PREFIX=orca MSG=\\\"Setting feed and flow rate to 100%\\\"\\nM220 S100 ;Set the feed speed to 100%\\nM221 S100 ;Set the flow rate to 100%\\n\\n_SP_PRINT_START LANE=[initial_tool] TEMP=[nozzle_temperature_initial_layer]\\n\\nPRINT_START EXTRUDER=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] CHAMBER_TEMP=[chamber_temperature]\\n",
+  "status": "accepted",
+  "decision": "custom G-code text: Orca's are the owner's Klipper macros (PRINT_START, PARK_TOOLHEAD), Prusa's its defaults. Text only: they add no slicing or export work"
+ },
+ {
+  "prusa_key": "support_material",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_angle",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_auto",
+  "orca_key": null,
+  "prusa": "1",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_bottom_contact_distance",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_bottom_interface_layers",
+  "orca_key": null,
+  "prusa": "-1",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_buildplate_only",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_closing_radius",
+  "orca_key": null,
+  "prusa": "2",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_contact_distance",
+  "orca_key": null,
+  "prusa": "0.2",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_enforce_layers",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_extruder",
+  "orca_key": null,
+  "prusa": "1",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_extrusion_width",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_interface_contact_loops",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_interface_extruder",
+  "orca_key": null,
+  "prusa": "1",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_interface_layers",
+  "orca_key": null,
+  "prusa": "3",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_interface_pattern",
+  "orca_key": null,
+  "prusa": "rectilinear",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_interface_spacing",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_interface_speed",
+  "orca_key": null,
+  "prusa": "100%",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_pattern",
+  "orca_key": null,
+  "prusa": "rectilinear",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_spacing",
+  "orca_key": null,
+  "prusa": "2.5",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_speed",
+  "orca_key": null,
+  "prusa": "60",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_style",
+  "orca_key": null,
+  "prusa": "grid",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_synchronize_layers",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_threshold",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_with_sheath",
+  "orca_key": null,
+  "prusa": "1",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_material_xy_spacing",
+  "orca_key": null,
+  "prusa": "50%",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both (support_material = 0, enable_support = 0)"
+ },
+ {
+  "prusa_key": "support_tree_angle",
+  "orca_key": null,
+  "prusa": "40",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both"
+ },
+ {
+  "prusa_key": "support_tree_angle_slow",
+  "orca_key": null,
+  "prusa": "25",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both"
+ },
+ {
+  "prusa_key": "support_tree_branch_diameter",
+  "orca_key": null,
+  "prusa": "2",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both"
+ },
+ {
+  "prusa_key": "support_tree_branch_diameter_angle",
+  "orca_key": null,
+  "prusa": "5",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both"
+ },
+ {
+  "prusa_key": "support_tree_branch_diameter_double_wall",
+  "orca_key": null,
+  "prusa": "3",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both"
+ },
+ {
+  "prusa_key": "support_tree_branch_distance",
+  "orca_key": null,
+  "prusa": "1",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both"
+ },
+ {
+  "prusa_key": "support_tree_tip_diameter",
+  "orca_key": null,
+  "prusa": "0.8",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both"
+ },
+ {
+  "prusa_key": "support_tree_top_rate",
+  "orca_key": null,
+  "prusa": "15%",
+  "orca": null,
+  "status": "not used",
+  "why": "supports are off in both"
+ },
+ {
+  "prusa_key": "temperature",
+  "orca_key": "nozzle_temperature",
+  "prusa": "255",
+  "orca": "255",
+  "status": "match"
+ },
+ {
+  "prusa_key": "template_custom_gcode",
+  "orca_key": "template_custom_gcode",
+  "prusa": "",
+  "orca": "",
+  "status": "not used",
+  "why": "text"
+ },
+ {
+  "prusa_key": "thick_bridges",
+  "orca_key": "thick_bridges",
+  "prusa": "0",
+  "orca": "0",
+  "status": "match"
+ },
+ {
+  "prusa_key": "thin_walls",
+  "orca_key": "detect_thin_wall",
+  "prusa": "0",
+  "orca": "0",
+  "status": "match"
+ },
+ {
+  "prusa_key": "thumbnails",
+  "orca_key": "thumbnails",
+  "prusa": "",
+  "orca": "320x320/PNG, 32x32/COLPIC, 160x160/COLPIC, 32x32/PNG",
+  "status": "not used",
+  "why": "preview images in the file header; Orca's cost is timed separately (variant no-thumbnails)"
+ },
+ {
+  "prusa_key": "thumbnails_format",
+  "orca_key": "thumbnails_format",
+  "prusa": "PNG",
+  "orca": "COLPIC",
+  "status": "not used",
+  "why": "preview images in the file header; Orca's cost is timed separately (variant no-thumbnails)"
+ },
+ {
+  "prusa_key": "toolchange_gcode",
+  "orca_key": "change_filament_gcode",
+  "prusa": "",
+  "orca": "_SP_SET_PURGE PURGE=[first_flush_volume] \\n\\n\\n",
+  "status": "not used",
+  "why": "one extruder: no tool change"
+ },
+ {
+  "prusa_key": "toolchange_ordering",
+  "orca_key": "toolchange_ordering",
+  "prusa": "optimized",
+  "orca": "default",
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "top_fill_pattern",
+  "orca_key": "top_surface_pattern",
+  "prusa": "monotoniclines",
+  "orca": "monotonicline",
+  "status": "match"
+ },
+ {
+  "prusa_key": "top_infill_extrusion_width",
+  "orca_key": "top_surface_line_width",
+  "prusa": "0.42",
+  "orca": "0.42",
+  "status": "match"
+ },
+ {
+  "prusa_key": "top_one_perimeter_type",
+  "orca_key": "only_one_wall_top",
+  "prusa": "top",
+  "orca": "1",
+  "status": "match"
+ },
+ {
+  "prusa_key": "top_solid_infill_acceleration",
+  "orca_key": "top_surface_acceleration",
+  "prusa": "15150",
+  "orca": "15150",
+  "status": "match"
+ },
+ {
+  "prusa_key": "top_solid_infill_speed",
+  "orca_key": "top_surface_speed",
+  "prusa": "150",
+  "orca": "150",
+  "status": "match"
+ },
+ {
+  "prusa_key": "top_solid_layers",
+  "orca_key": "top_shell_layers",
+  "prusa": "5",
+  "orca": "5",
+  "status": "match"
+ },
+ {
+  "prusa_key": "top_solid_min_thickness",
+  "orca_key": "top_shell_thickness",
+  "prusa": "1",
+  "orca": "1",
+  "status": "match"
+ },
+ {
+  "prusa_key": "travel_acceleration",
+  "orca_key": "travel_acceleration",
+  "prusa": "15150",
+  "orca": "15150",
+  "status": "match"
+ },
+ {
+  "prusa_key": "travel_lift_before_obstacle",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "Prusa z-hop variant; no lift in either"
+ },
+ {
+  "prusa_key": "travel_max_lift",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "Prusa z-hop ramp; no lift in either"
+ },
+ {
+  "prusa_key": "travel_ramping_lift",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "off"
+ },
+ {
+  "prusa_key": "travel_short_distance_acceleration",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "no equivalent",
+  "why": "Prusa 3.0; 0 = off"
+ },
+ {
+  "prusa_key": "travel_slope",
+  "orca_key": "travel_slope",
+  "prusa": "0",
+  "orca": "3",
+  "status": "no equivalent",
+  "why": "no lift in either"
+ },
+ {
+  "prusa_key": "travel_speed",
+  "orca_key": "travel_speed",
+  "prusa": "700",
+  "orca": "700",
+  "status": "match"
+ },
+ {
+  "prusa_key": "travel_speed_z",
+  "orca_key": "travel_speed_z",
+  "prusa": "0",
+  "orca": "0",
+  "status": "not used",
+  "why": "0 in both"
+ },
+ {
+  "prusa_key": "use_firmware_retraction",
+  "orca_key": "use_firmware_retraction",
+  "prusa": "0",
+  "orca": "0",
+  "status": "match"
+ },
+ {
+  "prusa_key": "use_relative_e_distances",
+  "orca_key": "use_relative_e_distances",
+  "prusa": "1",
+  "orca": "1",
+  "status": "match"
+ },
+ {
+  "prusa_key": "use_volumetric_e",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "0"
+ },
+ {
+  "prusa_key": "used_filament_compensation",
+  "orca_key": null,
+  "prusa": "1",
+  "orca": null,
+  "status": "not used",
+  "why": "estimate only"
+ },
+ {
+  "prusa_key": "variable_layer_height",
+  "orca_key": null,
+  "prusa": "1",
+  "orca": null,
+  "status": "not used",
+  "why": "no variable layer height in either"
+ },
+ {
+  "prusa_key": "wall_distribution_count",
+  "orca_key": "wall_distribution_count",
+  "prusa": "1",
+  "orca": "1",
+  "status": "match"
+ },
+ {
+  "prusa_key": "wall_transition_angle",
+  "orca_key": "wall_transition_angle",
+  "prusa": "10",
+  "orca": "10",
+  "status": "match"
+ },
+ {
+  "prusa_key": "wall_transition_filter_deviation",
+  "orca_key": "wall_transition_filter_deviation",
+  "prusa": "25%",
+  "orca": "25%",
+  "status": "match"
+ },
+ {
+  "prusa_key": "wall_transition_length",
+  "orca_key": "wall_transition_length",
+  "prusa": "100%",
+  "orca": "100%",
+  "status": "match"
+ },
+ {
+  "prusa_key": "wipe",
+  "orca_key": "wipe",
+  "prusa": "0",
+  "orca": "0",
+  "status": "match"
+ },
+ {
+  "prusa_key": "wipe_into_infill",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "wipe_into_objects",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "one extruder"
+ },
+ {
+  "prusa_key": "wipe_tower",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "one extruder: no wipe tower in either"
+ },
+ {
+  "prusa_key": "wipe_tower_acceleration",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "one extruder: no wipe tower in either"
+ },
+ {
+  "prusa_key": "wipe_tower_bridging",
+  "orca_key": "wipe_tower_bridging",
+  "prusa": "10",
+  "orca": "10",
+  "status": "not used",
+  "why": "one extruder: no wipe tower in either"
+ },
+ {
+  "prusa_key": "wipe_tower_brim_width",
+  "orca_key": null,
+  "prusa": "2",
+  "orca": null,
+  "status": "not used",
+  "why": "one extruder: no wipe tower in either"
+ },
+ {
+  "prusa_key": "wipe_tower_cone_angle",
+  "orca_key": "wipe_tower_cone_angle",
+  "prusa": "0",
+  "orca": "30",
+  "status": "not used",
+  "why": "one extruder: no wipe tower in either"
+ },
+ {
+  "prusa_key": "wipe_tower_extra_flow",
+  "orca_key": "wipe_tower_extra_flow",
+  "prusa": "100%",
+  "orca": "100%",
+  "status": "not used",
+  "why": "one extruder: no wipe tower in either"
+ },
+ {
+  "prusa_key": "wipe_tower_extra_spacing",
+  "orca_key": "wipe_tower_extra_spacing",
+  "prusa": "100%",
+  "orca": "100%",
+  "status": "not used",
+  "why": "one extruder: no wipe tower in either"
+ },
+ {
+  "prusa_key": "wipe_tower_extruder",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "one extruder: no wipe tower in either"
+ },
+ {
+  "prusa_key": "wipe_tower_no_sparse_layers",
+  "orca_key": "wipe_tower_no_sparse_layers",
+  "prusa": "0",
+  "orca": "0",
+  "status": "not used",
+  "why": "one extruder: no wipe tower in either"
+ },
+ {
+  "prusa_key": "wipe_tower_width",
+  "orca_key": null,
+  "prusa": "60",
+  "orca": null,
+  "status": "not used",
+  "why": "one extruder: no wipe tower in either"
+ },
+ {
+  "prusa_key": "wiping_volumes_matrix",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "one extruder: no wipe tower in either"
+ },
+ {
+  "prusa_key": "wiping_volumes_use_custom_matrix",
+  "orca_key": null,
+  "prusa": "0",
+  "orca": null,
+  "status": "not used",
+  "why": "one extruder: no wipe tower in either"
+ },
+ {
+  "prusa_key": "xy_size_compensation",
+  "orca_key": "xy_contour_compensation",
+  "prusa": "0",
+  "orca": "0",
+  "status": "match"
+ },
+ {
+  "prusa_key": "z_offset",
+  "orca_key": "z_offset",
+  "prusa": "0",
+  "orca": "0",
+  "status": "not used",
+  "why": "0 in both"
+ }
+]

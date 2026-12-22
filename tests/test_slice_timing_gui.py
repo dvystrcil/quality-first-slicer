@@ -78,6 +78,37 @@ class GcodeConfig(unittest.TestCase):
                          {"external_perimeter_speed": "200", "perimeters": None})
 
 
+class ConfigBlock(unittest.TestCase):
+    """The whole effective config a slice used, for the Prusa mirror audit (issue 81)."""
+
+    def test_orca_block(self):
+        text = ("G1 X1\n; not = config\n; CONFIG_BLOCK_START\n; reduce_crossing_wall = 1\n"
+                "; filament_settings_id = \"E RPETG\"\n; empty =\n; CONFIG_BLOCK_END\n; after = x\n")
+        self.assertEqual(RUN.config_block(text),
+                         {"reduce_crossing_wall": "1", "filament_settings_id": '"E RPETG"', "empty": ""})
+
+    def test_prusa_block(self):
+        text = "; prusaslicer_config = begin\n; avoid_crossing_perimeters = 0\n; perimeters = 3\n; prusaslicer_config = end\n"
+        self.assertEqual(RUN.config_block(text), {"avoid_crossing_perimeters": "0", "perimeters": "3"})
+
+    def test_no_block(self):
+        self.assertEqual(RUN.config_block("G1 X1\n; a = 1\n"), {})
+
+    def test_prusa_rows_check_the_mirror(self):
+        # rc 5 when Prusa's G-code shows a prusa_args.txt option that did not take effect
+        cfg = dict(RUN.mirror_args(), avoid_crossing_perimeters="0")
+        self.assertIn("avoid_crossing_perimeters: 1 asked, 0 in the G-code", RUN.mirror_misses("prusa", cfg))
+        self.assertEqual(RUN.mirror_misses("prusa", RUN.mirror_args()), [])
+        self.assertEqual(RUN.mirror_misses("orca", {}), [])
+        # the options a mode changes on purpose (KEYS: wall speed 200 -> 150, perimeters 3 -> 4) are not misses
+        self.assertEqual(RUN.mirror_misses("prusa", dict(RUN.mirror_args(), external_perimeter_speed="150",
+                                                         perimeters="4")), [])
+
+    def test_save_gcode_flag(self):
+        self.assertTrue(RUN.parser().parse_args(["w", "--save-gcode"]).save_gcode)
+        self.assertFalse(RUN.parser().parse_args(["w"]).save_gcode)
+
+
 def row(model="small", slicer="orca", mode="first", rep=1, rc=0, wall=1000, engine=900, preview=None, sha="a"):
     return {"model": model, "slicer": slicer, "mode": mode, "rep": rep, "rc": rc, "wall_ms": wall,
             "engine_ms": engine, "preview_ms": preview, "gcode_sha": sha}
