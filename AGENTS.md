@@ -56,6 +56,20 @@ For substantial work, define acceptance criteria before implementation. At compl
 - A negative logical coordinate is not automatically a physical collision. Account for coordinate modes, offsets, transforms, mesh compensation, and machine geometry before drawing conclusions.
 - Label validation evidence accurately: automated, community physical validation, project-hardware physical validation, or unverified. Never imply a printer was physically tested when it was not.
 
+### Errors and warnings
+
+Every error or warning a user sees says what went wrong and what to do next, in plain words. This applies to all of them: uploads, printer connections, slicing, profiles, files. Bring an old message up to this rule when you change the code around it.
+
+- **Name the cause, not the symptom.** "The printer's storage is full" is a cause. "Unable to save file" and "HTTP 500" are symptoms.
+- **Give one next step the user can do.** "Delete old G-code files and try again."
+- **Look for the cause in what we already receive.** Error codes, response bodies and chained exceptions often contain it. Check that we do not drop it on the way to the dialog. In a chain, find out which error is the cause; it is not always the first or the last.
+- **Do not guess.** Name a cause only when a specific code or field identifies it. For anything else, keep the original message. A wrong cause sends the user to fix the wrong thing.
+- **Base each message on a real failure.** Trigger the failure or use a captured response, and keep it as a test case. Also test that an unknown error keeps its original text.
+- **Keep the technical detail.** Show the short code or reason under the plain message, and write the full response to the log. Never put a raw traceback or JSON in the dialog.
+- **Warn early when we can.** If the failure can be known before the work starts, say so then.
+
+Worked example: [OrcaSlicer#27](https://github.com/dvystrcil/OrcaSlicer/issues/27) (five upload failure causes that all showed the same text) and [OrcaSlicer#29](https://github.com/dvystrcil/OrcaSlicer/issues/29) (the early warning for one of them).
+
 ## 8. Documentation and decisions
 
 - Update relevant documentation in the same change as behavior or policy changes.
