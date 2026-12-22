@@ -6,7 +6,8 @@
 Prints a Markdown table per model, slicer and mode (first, gcode, perimeters) with the median and
 range of each time, then each reslice as a share of the first slice, then Orca's median over
 Prusa's per mode, then "slice-timing-gui: OK". A row with a non-zero rc is counted in "failed" and
-left out of the times.
+left out of the times. Rows that carry export phases (run_gui.py) also get an "Export phases"
+table per variant; the other tables use only the "base" rows (unchanged presets).
 """
 import argparse
 import json
@@ -35,6 +36,35 @@ def summarize(rows):
             g[m] = stats(r.get(m) for r in ok)
         out[key] = g
     return out
+
+
+PHASES = ("export_ms", "setup_ms", "layers_ms", "tail_ms", "generate_ms", "finalize_ms", "write_ms")
+
+
+def phases(rows):
+    """{(model, slicer, variant, mode): {"n": ok rows, phase: median ms or None}} for rows that carry
+    run_gui.py's export phases. A row without "variant" ran the unchanged presets: "base"."""
+    groups = {}
+    for r in rows:
+        if r["rc"] == 0 and r.get("phases"):
+            groups.setdefault((r["model"], r["slicer"], r.get("variant", "base"), r["mode"]), []).append(r["phases"])
+    out = {}
+    for key, ps in groups.items():
+        g = {"n": len(ps)}
+        for name in PHASES:
+            v = [p[name] for p in ps if p.get(name) is not None]
+            g[name] = statistics.median(v) if v else None
+        out[key] = g
+    return out
+
+
+def phase_table(ph):
+    s = lambda x: "—" if x is None else f"{x:.0f}"
+    lines = ["| Model | Slicer | Variant | Mode | Runs | Export | Setup | Layers | Tail | Generate | Finalize | Write |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for (m, sl, var, mode), g in sorted(ph.items()):
+        lines.append(f"| {m} | {sl} | {var} | {mode} | {g['n']} | " + " | ".join(s(g[p]) for p in PHASES) + " |")
+    return "\n".join(lines)
 
 
 def _median(summary, key, metric="wall_ms"):
@@ -86,9 +116,12 @@ def main(argv):
     a = ap.parse_args(argv)
     with open(a.runs, encoding="utf-8") as f:
         rows = [json.loads(l) for l in f if l.strip()]
-    summary = summarize(rows)
+    summary = summarize([r for r in rows if r.get("variant", "base") == "base"])  # variants: phases only
     shares, ratio = reslice_share(summary), orca_over_prusa(summary)
     print(table(summary))
+    ph = phases(rows)
+    if ph:
+        print("\nExport phases, median ms:\n" + phase_table(ph))
     for (model, slicer), v in shares.items():
         print(f"{model} {slicer}: reslice / first = " + ", ".join(f"{m} {x}" for m, x in v.items()))
     for (model, mode), x in ratio.items():
@@ -97,7 +130,8 @@ def main(argv):
         with open(a.json, "w", encoding="utf-8") as f:
             json.dump({"groups": [dict(zip(("model", "slicer", "mode"), k), **v) for k, v in sorted(summary.items())],
                        "reslice_share_of_first": [{"model": m, "slicer": s, **v} for (m, s), v in shares.items()],
-                       "orca_over_prusa": [{"model": m, "mode": md, "ratio": x} for (m, md), x in ratio.items()]},
+                       "orca_over_prusa": [{"model": m, "mode": md, "ratio": x} for (m, md), x in ratio.items()],
+                       "export_phases": [dict(zip(("model", "slicer", "variant", "mode"), k), **v) for k, v in sorted(ph.items())]},
                       f, indent=2)
             f.write("\n")
     print("slice-timing-gui: OK")

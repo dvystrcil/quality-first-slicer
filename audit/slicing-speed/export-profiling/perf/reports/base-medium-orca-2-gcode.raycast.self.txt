@@ -1,0 +1,19 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 1K of event 'cpu/cycles/P' (time slices: 462593.439862,462593.868572)
+# Event count (approx.): 4462513197
+#
+# Overhead  Symbol                                                                                                                                                                                                                                                                                                                                                                                              
+# ........  ....................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    93.65%  [.] bool Slic3r::AABBTreeIndirect::detail::intersect_ray_recursive_first_hit<Slic3r::AABBTreeIndirect::detail::RayIntersector<Eigen::Matrix<float, 3, 1, 2, 3, 1>, Eigen::Matrix<int, 3, 1, 2, 3, 1>, Slic3r::AABBTreeIndirect::Tree<3, float>, Eigen::Matrix<double, 3, 1, 2, 3, 1> >, double>(Slic3r::AABBTreeIndirect::detail::RayIntersector<Eigen::Matrix<float, 3, 1, 2, 3, 1>, Eigen::Matrix<
+     5.04%  [.] std::enable_if<std::is_same<Eigen::Matrix<double, 3, 1, 2, 3, 1>::Scalar, double>::value&&std::is_same<Eigen::CwiseUnaryOp<Eigen::internal::core_cast_op<float, double>, Eigen::Matrix<float, 3, 1, 2, 3, 1> const>::Scalar, double>::value, bool>::type Slic3r::AABBTreeIndirect::detail::intersect_triangle<Eigen::Matrix<double, 3, 1, 2, 3, 1>, Eigen::CwiseUnaryOp<Eigen::internal::core_ca
+     0.52%  [.] Slic3r::its_face_normal(indexed_triangle_set const&, int)                                                                                                                                                                                                                                                                                                                                       
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#
