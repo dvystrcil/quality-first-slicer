@@ -72,6 +72,7 @@ jobs:
           python3 -m json.tool audit/orcaslicer-v2.5.0-binary-artifacts.json >/dev/null
           python3 -m json.tool audit/dependency-use-map-linux-x86_64.json >/dev/null
           python3 -m json.tool audit/dependency-use-map-linux-x86_64-v2.4.2.json >/dev/null
+          python3 -m json.tool audit/dependency-use-map-linux-x86_64-665552c1.json >/dev/null
           for f in audit/base-comparison-prusaslicer-3.0/*.json; do python3 -m json.tool "$f" >/dev/null; done
           for f in audit/slicing-speed/*.json; do python3 -m json.tool "$f" >/dev/null; done
       - name: Check shell script syntax

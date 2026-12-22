@@ -1,6 +1,6 @@
 {
  "root_target": "OrcaSlicer",
- "release_tus_scanned": 1123,
+ "release_tus_scanned": 1105,
  "app_link_closure": [
   "-L/__w/OrcaSlicer/OrcaSlicer/deps/build/OrcaSlicer_dep/usr/local/lib",
   "-latk-1.0",
@@ -166,17 +166,12 @@
   "Python3::Python",
   "Qhull::qhullcpp",
   "Qhull::qhullstatic_r",
-  "SLVS::slvs",
   "TBB::tbb",
   "TBB::tbbmalloc",
   "TKBO",
   "TKBRep",
-  "TKBool",
   "TKCAF",
   "TKCDF",
-  "TKDE",
-  "TKDESTEP",
-  "TKFillet",
   "TKG2d",
   "TKG3d",
   "TKGeomAlgo",
@@ -185,14 +180,18 @@
   "TKLCAF",
   "TKMath",
   "TKMesh",
-  "TKOffset",
   "TKPrim",
+  "TKSTEP",
+  "TKSTEP209",
+  "TKSTEPAttr",
+  "TKSTEPBase",
   "TKService",
   "TKShHealing",
   "TKTopAlgo",
   "TKV3d",
   "TKVCAF",
   "TKXCAF",
+  "TKXDESTEP",
   "TKXSBase",
   "TKernel",
   "Threads::Threads",
@@ -384,7 +383,7 @@
   "fff_print_tests": {
    "type": "EXECUTABLE",
    "source_dir": "tests/fff_print",
-   "sources": 42,
+   "sources": 43,
    "direct_target_deps": [
     "Catch2",
     "Catch2WithMain",
@@ -511,7 +510,7 @@
   "libslic3r": {
    "type": "STATIC_LIBRARY",
    "source_dir": "src/libslic3r",
-   "sources": 572,
+   "sources": 556,
    "direct_target_deps": [
     "Clipper2",
     "admesh",
@@ -538,7 +537,7 @@
   "libslic3r_gui": {
    "type": "STATIC_LIBRARY",
    "source_dir": "src/slic3r",
-   "sources": 954,
+   "sources": 942,
    "direct_target_deps": [
     "Clipper2",
     "admesh",
@@ -566,7 +565,7 @@
   "libslic3r_tests": {
    "type": "EXECUTABLE",
    "source_dir": "tests/libslic3r",
-   "sources": 91,
+   "sources": 84,
    "direct_target_deps": [
     "Catch2",
     "Catch2WithMain",
@@ -715,7 +714,7 @@
   "slic3rutils_tests": {
    "type": "EXECUTABLE",
    "source_dir": "tests/slic3rutils",
-   "sources": 66,
+   "sources": 67,
    "direct_target_deps": [
     "Catch2",
     "Catch2WithMain",
@@ -780,16 +779,16 @@
    "headers_available": 13
   },
   "deps_src/admesh": {
-   "consumer_tus": 443,
-   "consumer_tus_in_app": 328,
+   "consumer_tus": 426,
+   "consumer_tus_in_app": 317,
    "by_target": {
     "OrcaSlicer": 1,
     "OrcaSlicer_profile_validator": 1,
-    "fff_print_tests": 32,
-    "libslic3r": 114,
+    "fff_print_tests": 33,
+    "libslic3r": 108,
     "libslic3r_cgal": 3,
-    "libslic3r_gui": 210,
-    "libslic3r_tests": 49,
+    "libslic3r_gui": 205,
+    "libslic3r_tests": 42,
     "orca_stubgen": 1,
     "sla_print_tests": 4,
     "slic3rutils_tests": 27,
@@ -810,12 +809,6 @@
     "src/libslic3r/BeltTransform.cpp",
     "src/libslic3r/Brim.cpp",
     "src/libslic3r/BuildVolume.cpp",
-    "src/libslic3r/CAD/CadDocument.cpp",
-    "src/libslic3r/CAD/GeometryEngine.cpp",
-    "src/libslic3r/CAD/SketchEngine.cpp",
-    "src/libslic3r/CAD/SketchImport.cpp",
-    "src/libslic3r/CAD/SketchInference.cpp",
-    "src/libslic3r/CAD/SketchSolver.cpp",
     "src/libslic3r/ConnectedBodies.cpp",
     "src/libslic3r/ContourZ.cpp",
     "src/libslic3r/CutSurface.cpp",
@@ -836,7 +829,13 @@
     "src/libslic3r/Format/3mf.cpp",
     "src/libslic3r/Format/AMF.cpp",
     "src/libslic3r/Format/DRC.cpp",
-    "... (403 more)"
+    "src/libslic3r/Format/OBJ.cpp",
+    "src/libslic3r/Format/SL1.cpp",
+    "src/libslic3r/Format/STEP.cpp",
+    "src/libslic3r/Format/STL.cpp",
+    "src/libslic3r/Format/bbs_3mf.cpp",
+    "src/libslic3r/Format/svg.cpp",
+    "... (386 more)"
    ],
    "headers_used": 1,
    "headers": [
@@ -1014,13 +1013,13 @@
    "headers_available": 1
   },
   "deps_src/imgui": {
-   "consumer_tus": 278,
-   "consumer_tus_in_app": 270,
+   "consumer_tus": 272,
+   "consumer_tus_in_app": 264,
    "by_target": {
     "OrcaSlicer": 1,
     "imguizmo": 1,
     "libslic3r": 1,
-    "libslic3r_gui": 267,
+    "libslic3r_gui": 261,
     "slic3rutils_tests": 8
    },
    "consumer_files": [
@@ -1051,12 +1050,6 @@
     "src/slic3r/GUI/BindDialog.cpp",
     "src/slic3r/GUI/BitmapCache.cpp",
     "src/slic3r/GUI/BonjourDialog.cpp",
-    "src/slic3r/GUI/CAD/DesignCanvas.cpp",
-    "src/slic3r/GUI/CAD/DesignPanel.cpp",
-    "src/slic3r/GUI/CAD/DesignRowList.cpp",
-    "src/slic3r/GUI/CAD/DesignSketchTool.cpp",
-    "src/slic3r/GUI/CAD/DesignTextDialog.cpp",
-    "src/slic3r/GUI/CAD/SketchInlineEditor.cpp",
     "src/slic3r/GUI/CaliHistoryDialog.cpp",
     "src/slic3r/GUI/Calibration.cpp",
     "src/slic3r/GUI/CalibrationPanel.cpp",
@@ -1064,7 +1057,13 @@
     "src/slic3r/GUI/CalibrationWizardCaliPage.cpp",
     "src/slic3r/GUI/CalibrationWizardPage.cpp",
     "src/slic3r/GUI/CalibrationWizardPresetPage.cpp",
-    "... (238 more)"
+    "src/slic3r/GUI/CalibrationWizardSavePage.cpp",
+    "src/slic3r/GUI/CalibrationWizardStartPage.cpp",
+    "src/slic3r/GUI/CameraPopup.cpp",
+    "src/slic3r/GUI/CapsuleButton.cpp",
+    "src/slic3r/GUI/CloneDialog.cpp",
+    "src/slic3r/GUI/ColorDecomposeDialog.cpp",
+    "... (232 more)"
    ],
    "headers_used": 7,
    "headers": [
@@ -1094,15 +1093,15 @@
    "headers_available": 1
   },
   "deps_src/libigl": {
-   "consumer_tus": 357,
-   "consumer_tus_in_app": 288,
+   "consumer_tus": 354,
+   "consumer_tus_in_app": 284,
    "by_target": {
     "OrcaSlicer": 1,
     "OrcaSlicer_profile_validator": 1,
-    "fff_print_tests": 31,
+    "fff_print_tests": 32,
     "libslic3r": 94,
     "libslic3r_cgal": 3,
-    "libslic3r_gui": 190,
+    "libslic3r_gui": 186,
     "libslic3r_tests": 22,
     "orca_stubgen": 1,
     "slic3rutils_tests": 13,
@@ -1149,7 +1148,7 @@
     "src/libslic3r/Format/svg.cpp",
     "src/libslic3r/GCode.cpp",
     "src/libslic3r/GCode/AdaptivePAProcessor.cpp",
-    "... (317 more)"
+    "... (314 more)"
    ],
    "headers_used": 170,
    "headers": [
@@ -1385,15 +1384,15 @@
    "headers_available": 1
   },
   "deps_src/nanosvg": {
-   "consumer_tus": 335,
-   "consumer_tus_in_app": 270,
+   "consumer_tus": 330,
+   "consumer_tus_in_app": 264,
    "by_target": {
     "OrcaSlicer": 1,
     "OrcaSlicer_profile_validator": 1,
-    "fff_print_tests": 31,
-    "libslic3r": 73,
+    "fff_print_tests": 32,
+    "libslic3r": 72,
     "libslic3r_cgal": 1,
-    "libslic3r_gui": 195,
+    "libslic3r_gui": 190,
     "libslic3r_tests": 18,
     "orca_stubgen": 1,
     "sla_print_tests": 1,
@@ -1411,7 +1410,6 @@
     "src/libslic3r/BeltSliceStrategy.cpp",
     "src/libslic3r/BeltTransform.cpp",
     "src/libslic3r/Brim.cpp",
-    "src/libslic3r/CAD/SketchImport.cpp",
     "src/libslic3r/ContourZ.cpp",
     "src/libslic3r/CutSurface.cpp",
     "src/libslic3r/CutUtils.cpp",
@@ -1441,7 +1439,8 @@
     "src/libslic3r/GCode/GCodeProcessor.cpp",
     "src/libslic3r/GCode/OrderingStrategies.cpp",
     "src/libslic3r/GCode/PreciseSeam.cpp",
-    "... (295 more)"
+    "src/libslic3r/GCode/PressureEqualizer.cpp",
+    "... (290 more)"
    ],
    "headers_used": 2,
    "headers": [
@@ -1451,20 +1450,20 @@
    "headers_available": 2
   },
   "deps_src/nlohmann": {
-   "consumer_tus": 552,
-   "consumer_tus_in_app": 445,
+   "consumer_tus": 550,
+   "consumer_tus_in_app": 441,
    "by_target": {
     "OrcaSlicer": 1,
     "OrcaSlicer_profile_validator": 1,
-    "fff_print_tests": 31,
+    "fff_print_tests": 32,
     "filament_group_tests": 1,
     "generate_system_cache": 1,
     "libslic3r": 88,
-    "libslic3r_gui": 356,
+    "libslic3r_gui": 352,
     "libslic3r_tests": 23,
     "orca_stubgen": 1,
     "profile_include_dump": 1,
-    "slic3rutils_tests": 47,
+    "slic3rutils_tests": 48,
     "texture_unwrap_dump": 1
    },
    "consumer_files": [
@@ -1508,7 +1507,7 @@
     "src/libslic3r/GCode.cpp",
     "src/libslic3r/GCode/AdaptivePAProcessor.cpp",
     "src/libslic3r/GCode/AvoidCrossingPerimeters.cpp",
-    "... (512 more)"
+    "... (510 more)"
    ],
    "headers_used": 41,
    "headers": [
@@ -1663,24 +1662,24 @@
    "headers_available": 1
   },
   "deps_src/semver": {
-   "consumer_tus": 816,
-   "consumer_tus_in_app": 629,
+   "consumer_tus": 799,
+   "consumer_tus_in_app": 617,
    "by_target": {
     "OrcaSlicer": 1,
     "OrcaSlicer_profile_validator": 1,
-    "fff_print_tests": 35,
+    "fff_print_tests": 36,
     "filament_group_tests": 1,
     "generate_system_cache": 1,
     "libnest2d": 1,
     "libnest2d_tests": 4,
-    "libslic3r": 240,
+    "libslic3r": 233,
     "libslic3r_cgal": 5,
-    "libslic3r_gui": 382,
-    "libslic3r_tests": 83,
+    "libslic3r_gui": 377,
+    "libslic3r_tests": 76,
     "orca_stubgen": 1,
     "profile_include_dump": 1,
     "sla_print_tests": 4,
-    "slic3rutils_tests": 55,
+    "slic3rutils_tests": 56,
     "texture_unwrap_dump": 1
    },
    "consumer_files": [
@@ -1718,13 +1717,13 @@
     "src/libslic3r/BridgeDetector.cpp",
     "src/libslic3r/Brim.cpp",
     "src/libslic3r/BuildVolume.cpp",
-    "src/libslic3r/CAD/CadDocument.cpp",
-    "src/libslic3r/CAD/GeometryEngine.cpp",
-    "src/libslic3r/CAD/SketchConstraints.cpp",
-    "src/libslic3r/CAD/SketchEngine.cpp",
-    "src/libslic3r/CAD/SketchImport.cpp",
-    "src/libslic3r/CAD/SketchInference.cpp",
-    "... (776 more)"
+    "src/libslic3r/Circle.cpp",
+    "src/libslic3r/ClipperUtils.cpp",
+    "src/libslic3r/ClipperZUtils.cpp",
+    "src/libslic3r/Color.cpp",
+    "src/libslic3r/ColorDecomposeRecipe.cpp",
+    "src/libslic3r/Config.cpp",
+    "... (759 more)"
    ],
    "headers_used": 1,
    "headers": [
@@ -1891,27 +1890,27 @@
    ]
   },
   "prefix/boost": {
-   "consumer_tus": 865,
-   "consumer_tus_in_app": 675,
+   "consumer_tus": 849,
+   "consumer_tus_in_app": 664,
    "by_target": {
     "OrcaSlicer": 1,
     "OrcaSlicer_profile_validator": 1,
     "admesh": 6,
-    "fff_print_tests": 35,
+    "fff_print_tests": 36,
     "filament_group_tests": 1,
     "generate_system_cache": 1,
     "hintsToPot": 1,
     "imgui": 1,
     "libnest2d": 1,
     "libnest2d_tests": 4,
-    "libslic3r": 251,
+    "libslic3r": 244,
     "libslic3r_cgal": 6,
-    "libslic3r_gui": 409,
-    "libslic3r_tests": 84,
+    "libslic3r_gui": 405,
+    "libslic3r_tests": 77,
     "orca_stubgen": 1,
     "profile_include_dump": 1,
     "sla_print_tests": 4,
-    "slic3rutils_tests": 56,
+    "slic3rutils_tests": 57,
     "texture_unwrap_dump": 1
    },
    "consumer_files": [
@@ -1955,7 +1954,7 @@
     "src/libslic3r/BeltTransform.cpp",
     "src/libslic3r/BlacklistedLibraryCheck.cpp",
     "src/libslic3r/BoundingBox.cpp",
-    "... (825 more)"
+    "... (809 more)"
    ],
    "headers_used": 5488,
    "headers": [
@@ -2023,22 +2022,22 @@
    ]
   },
   "prefix/cereal": {
-   "consumer_tus": 702,
-   "consumer_tus_in_app": 542,
+   "consumer_tus": 687,
+   "consumer_tus_in_app": 532,
    "by_target": {
     "OrcaSlicer": 1,
     "OrcaSlicer_profile_validator": 1,
-    "fff_print_tests": 34,
+    "fff_print_tests": 35,
     "filament_group_tests": 1,
     "generate_system_cache": 1,
-    "libslic3r": 174,
+    "libslic3r": 168,
     "libslic3r_cgal": 3,
-    "libslic3r_gui": 364,
-    "libslic3r_tests": 66,
+    "libslic3r_gui": 360,
+    "libslic3r_tests": 59,
     "orca_stubgen": 1,
     "profile_include_dump": 1,
     "sla_print_tests": 4,
-    "slic3rutils_tests": 50,
+    "slic3rutils_tests": 51,
     "texture_unwrap_dump": 1
    },
    "consumer_files": [
@@ -2060,12 +2059,6 @@
     "src/libslic3r/BridgeDetector.cpp",
     "src/libslic3r/Brim.cpp",
     "src/libslic3r/BuildVolume.cpp",
-    "src/libslic3r/CAD/CadDocument.cpp",
-    "src/libslic3r/CAD/GeometryEngine.cpp",
-    "src/libslic3r/CAD/SketchEngine.cpp",
-    "src/libslic3r/CAD/SketchImport.cpp",
-    "src/libslic3r/CAD/SketchInference.cpp",
-    "src/libslic3r/CAD/SketchSolver.cpp",
     "src/libslic3r/Config.cpp",
     "src/libslic3r/ConnectedBodies.cpp",
     "src/libslic3r/ContourZ.cpp",
@@ -2082,7 +2075,13 @@
     "src/libslic3r/Feature/Interlocking/InterlockingGenerator.cpp",
     "src/libslic3r/Feature/Interlocking/VoxelUtils.cpp",
     "src/libslic3r/FilamentGroup.cpp",
-    "... (662 more)"
+    "src/libslic3r/FilamentGroupUtils.cpp",
+    "src/libslic3r/FilamentMixer.cpp",
+    "src/libslic3r/Fill/AdaptiveInfillField.cpp",
+    "src/libslic3r/Fill/Fill.cpp",
+    "src/libslic3r/Fill/Fill3DHoneycomb.cpp",
+    "src/libslic3r/Fill/FillAdaptive.cpp",
+    "... (647 more)"
    ],
    "headers_used": 24,
    "headers": [
@@ -2198,25 +2197,25 @@
    ]
   },
   "prefix/eigen3": {
-   "consumer_tus": 789,
-   "consumer_tus_in_app": 609,
+   "consumer_tus": 772,
+   "consumer_tus_in_app": 597,
    "by_target": {
     "OrcaSlicer": 1,
     "OrcaSlicer_profile_validator": 1,
     "admesh": 6,
-    "fff_print_tests": 35,
+    "fff_print_tests": 36,
     "filament_group_tests": 1,
     "generate_system_cache": 1,
     "libnest2d": 1,
     "libnest2d_tests": 4,
-    "libslic3r": 230,
+    "libslic3r": 223,
     "libslic3r_cgal": 6,
-    "libslic3r_gui": 365,
-    "libslic3r_tests": 80,
+    "libslic3r_gui": 360,
+    "libslic3r_tests": 73,
     "orca_stubgen": 1,
     "profile_include_dump": 1,
     "sla_print_tests": 4,
-    "slic3rutils_tests": 51,
+    "slic3rutils_tests": 52,
     "texture_unwrap_dump": 1
    },
    "consumer_files": [
@@ -2256,11 +2255,11 @@
     "src/libslic3r/BridgeDetector.cpp",
     "src/libslic3r/Brim.cpp",
     "src/libslic3r/BuildVolume.cpp",
-    "src/libslic3r/CAD/CadDocument.cpp",
-    "src/libslic3r/CAD/GeometryEngine.cpp",
-    "src/libslic3r/CAD/SketchConstraints.cpp",
-    "src/libslic3r/CAD/SketchEngine.cpp",
-    "... (749 more)"
+    "src/libslic3r/Circle.cpp",
+    "src/libslic3r/ClipperUtils.cpp",
+    "src/libslic3r/ClipperZUtils.cpp",
+    "src/libslic3r/Config.cpp",
+    "... (732 more)"
    ],
    "headers_used": 276,
    "headers": [
@@ -2576,17 +2575,17 @@
    ]
   },
   "prefix/occt": {
-   "consumer_tus": 334,
-   "consumer_tus_in_app": 265,
+   "consumer_tus": 319,
+   "consumer_tus_in_app": 256,
    "by_target": {
     "OrcaSlicer": 1,
     "OrcaSlicer_profile_validator": 1,
-    "fff_print_tests": 30,
-    "libslic3r": 75,
-    "libslic3r_gui": 189,
-    "libslic3r_tests": 23,
+    "fff_print_tests": 31,
+    "libslic3r": 70,
+    "libslic3r_gui": 185,
+    "libslic3r_tests": 17,
     "orca_stubgen": 1,
-    "slic3rutils_tests": 13,
+    "slic3rutils_tests": 12,
     "texture_unwrap_dump": 1
    },
    "consumer_files": [
@@ -2600,11 +2599,6 @@
     "src/libslic3r/BeltSliceStrategy.cpp",
     "src/libslic3r/BeltTransform.cpp",
     "src/libslic3r/Brim.cpp",
-    "src/libslic3r/CAD/CadDocument.cpp",
-    "src/libslic3r/CAD/GeometryEngine.cpp",
-    "src/libslic3r/CAD/SketchEngine.cpp",
-    "src/libslic3r/CAD/SketchInference.cpp",
-    "src/libslic3r/CAD/SketchSolver.cpp",
     "src/libslic3r/ContourZ.cpp",
     "src/libslic3r/CutUtils.cpp",
     "src/libslic3r/ExclusionVolumeGeometry.cpp",
@@ -2630,71 +2624,76 @@
     "src/libslic3r/GCode/ConflictChecker.cpp",
     "src/libslic3r/GCode/CoolingBuffer.cpp",
     "src/libslic3r/GCode/GCodeProcessor.cpp",
-    "... (294 more)"
+    "src/libslic3r/GCode/OrderingStrategies.cpp",
+    "src/libslic3r/GCode/PreciseSeam.cpp",
+    "src/libslic3r/GCode/PressureEqualizer.cpp",
+    "src/libslic3r/GCode/PrintExtents.cpp",
+    "src/libslic3r/GCode/SeamPlacer.cpp",
+    "... (279 more)"
    ],
-   "headers_used": 636,
+   "headers_used": 408,
    "headers": [
-    "PREFIX/occt/Adaptor2d_Curve2d.hxx",
-    "PREFIX/occt/Adaptor3d_Curve.hxx",
-    "PREFIX/occt/Adaptor3d_CurveOnSurface.hxx",
-    "PREFIX/occt/Adaptor3d_Surface.hxx",
-    "PREFIX/occt/Approx_ParametrizationType.hxx",
-    "PREFIX/occt/BOPAlgo_Algo.hxx",
-    "PREFIX/occt/BOPAlgo_BuilderShape.hxx",
-    "PREFIX/occt/BOPAlgo_GlueEnum.hxx",
-    "PREFIX/occt/BOPAlgo_Operation.hxx",
-    "PREFIX/occt/BOPAlgo_Options.hxx",
-    "PREFIX/occt/BOPAlgo_PBuilder.hxx",
-    "PREFIX/occt/BOPAlgo_PPaveFiller.hxx",
-    "PREFIX/occt/BOPAlgo_RemoveFeatures.hxx",
-    "PREFIX/occt/BRepAdaptor_Curve.hxx",
-    "PREFIX/occt/BRepAdaptor_Curve2d.hxx",
-    "PREFIX/occt/BRepAdaptor_Surface.hxx",
-    "PREFIX/occt/BRepAlgoAPI_Algo.hxx",
-    "PREFIX/occt/BRepAlgoAPI_BooleanOperation.hxx",
-    "PREFIX/occt/BRepAlgoAPI_BuilderAlgo.hxx",
-    "PREFIX/occt/BRepAlgoAPI_Common.hxx",
-    "PREFIX/occt/BRepAlgoAPI_Cut.hxx",
-    "PREFIX/occt/BRepAlgoAPI_Defeaturing.hxx",
-    "PREFIX/occt/BRepAlgoAPI_Fuse.hxx",
-    "PREFIX/occt/BRepAlgoAPI_Section.hxx",
-    "PREFIX/occt/BRepAlgo_Image.hxx",
-    "PREFIX/occt/BRepBndLib.hxx",
     "PREFIX/occt/BRepBuilderAPI_Command.hxx",
     "PREFIX/occt/BRepBuilderAPI_EdgeError.hxx",
     "PREFIX/occt/BRepBuilderAPI_FaceError.hxx",
     "PREFIX/occt/BRepBuilderAPI_MakeEdge.hxx",
     "PREFIX/occt/BRepBuilderAPI_MakeFace.hxx",
-    "PREFIX/occt/BRepBuilderAPI_MakePolygon.hxx",
     "PREFIX/occt/BRepBuilderAPI_MakeShape.hxx",
-    "PREFIX/occt/BRepBuilderAPI_MakeSolid.hxx",
-    "PREFIX/occt/BRepBuilderAPI_MakeVertex.hxx",
     "PREFIX/occt/BRepBuilderAPI_MakeWire.hxx",
     "PREFIX/occt/BRepBuilderAPI_ModifyShape.hxx",
-    "PREFIX/occt/BRepBuilderAPI_PipeError.hxx",
-    "PREFIX/occt/BRepBuilderAPI_Sewing.hxx",
-    "PREFIX/occt/BRepBuilderAPI_Sewing.lxx",
     "PREFIX/occt/BRepBuilderAPI_Transform.hxx",
-    "PREFIX/occt/BRepBuilderAPI_TransitionMode.hxx",
     "PREFIX/occt/BRepBuilderAPI_WireError.hxx",
-    "PREFIX/occt/BRepCheck_Analyzer.hxx",
-    "PREFIX/occt/BRepCheck_Result.hxx",
-    "PREFIX/occt/BRepCheck_Status.hxx",
-    "PREFIX/occt/BRepClass_Edge.hxx",
-    "PREFIX/occt/BRepClass_FClass2dOfFClassifier.hxx",
-    "PREFIX/occt/BRepClass_FClassifier.hxx",
-    "PREFIX/occt/BRepClass_FaceClassifier.hxx",
-    "PREFIX/occt/BRepClass_Intersector.hxx",
-    "PREFIX/occt/BRepExtrema_DistShapeShape.hxx",
     "PREFIX/occt/BRepExtrema_ElementFilter.hxx",
+    "PREFIX/occt/BRepExtrema_MapOfIntegerPackedMapOfInteger.hxx",
     "PREFIX/occt/BRepExtrema_OverlapTool.hxx",
     "PREFIX/occt/BRepExtrema_SelfIntersection.hxx",
-    "PREFIX/occt/BRepExtrema_SolutionElem.hxx",
-    "PREFIX/occt/BRepExtrema_SupportType.hxx",
     "PREFIX/occt/BRepExtrema_TriangleSet.hxx",
-    "PREFIX/occt/BRepFill_EdgeFaceAndOrder.hxx",
-    "PREFIX/occt/BRepFill_FaceAndOrder.hxx",
-    "... (576 more)"
+    "PREFIX/occt/BRepLib_Command.hxx",
+    "PREFIX/occt/BRepLib_EdgeError.hxx",
+    "PREFIX/occt/BRepLib_FaceError.hxx",
+    "PREFIX/occt/BRepLib_MakeEdge.hxx",
+    "PREFIX/occt/BRepLib_MakeFace.hxx",
+    "PREFIX/occt/BRepLib_MakeShape.hxx",
+    "PREFIX/occt/BRepLib_MakeWire.hxx",
+    "PREFIX/occt/BRepLib_ShapeModification.hxx",
+    "PREFIX/occt/BRepLib_WireError.hxx",
+    "PREFIX/occt/BRepMesh_Circle.hxx",
+    "PREFIX/occt/BRepMesh_DegreeOfFreedom.hxx",
+    "PREFIX/occt/BRepMesh_DiscretRoot.hxx",
+    "PREFIX/occt/BRepMesh_Edge.hxx",
+    "PREFIX/occt/BRepMesh_IncrementalMesh.hxx",
+    "PREFIX/occt/BRepMesh_OrientedEdge.hxx",
+    "PREFIX/occt/BRepMesh_PairOfIndex.hxx",
+    "PREFIX/occt/BRepMesh_Triangle.hxx",
+    "PREFIX/occt/BRepMesh_Vertex.hxx",
+    "PREFIX/occt/BRepPrimAPI_MakePrism.hxx",
+    "PREFIX/occt/BRepPrimAPI_MakeSweep.hxx",
+    "PREFIX/occt/BRepSweep_Builder.hxx",
+    "PREFIX/occt/BRepSweep_Builder.lxx",
+    "PREFIX/occt/BRepSweep_NumLinearRegularSweep.hxx",
+    "PREFIX/occt/BRepSweep_Prism.hxx",
+    "PREFIX/occt/BRepSweep_Tool.hxx",
+    "PREFIX/occt/BRepSweep_Translation.hxx",
+    "PREFIX/occt/BRepSweep_Trsf.hxx",
+    "PREFIX/occt/BRepTools.hxx",
+    "PREFIX/occt/BRepTools_Modifier.hxx",
+    "PREFIX/occt/BRepTools_Modifier.lxx",
+    "PREFIX/occt/BRep_Builder.hxx",
+    "PREFIX/occt/BRep_Builder.lxx",
+    "PREFIX/occt/BRep_ListOfPointRepresentation.hxx",
+    "PREFIX/occt/BRep_PointRepresentation.hxx",
+    "PREFIX/occt/BRep_PointRepresentation.lxx",
+    "PREFIX/occt/BRep_TFace.hxx",
+    "PREFIX/occt/BRep_TVertex.hxx",
+    "PREFIX/occt/BRep_TVertex.lxx",
+    "PREFIX/occt/BRep_Tool.hxx",
+    "PREFIX/occt/BVH_BinaryTree.hxx",
+    "PREFIX/occt/BVH_BinnedBuilder.hxx",
+    "PREFIX/occt/BVH_Box.hxx",
+    "PREFIX/occt/BVH_BuildQueue.hxx",
+    "PREFIX/occt/BVH_BuildThread.hxx",
+    "PREFIX/occt/BVH_Builder.hxx",
+    "... (348 more)"
    ]
   },
   "prefix/opencv4": {
@@ -2749,21 +2748,21 @@
    ]
   },
   "prefix/openssl": {
-   "consumer_tus": 568,
-   "consumer_tus_in_app": 452,
+   "consumer_tus": 567,
+   "consumer_tus_in_app": 450,
    "by_target": {
     "OrcaSlicer": 1,
     "OrcaSlicer_profile_validator": 1,
-    "fff_print_tests": 31,
+    "fff_print_tests": 32,
     "generate_system_cache": 1,
-    "libslic3r": 126,
+    "libslic3r": 125,
     "libslic3r_cgal": 2,
-    "libslic3r_gui": 323,
-    "libslic3r_tests": 41,
+    "libslic3r_gui": 322,
+    "libslic3r_tests": 39,
     "orca_stubgen": 1,
     "profile_include_dump": 1,
     "sla_print_tests": 3,
-    "slic3rutils_tests": 36,
+    "slic3rutils_tests": 38,
     "texture_unwrap_dump": 1
    },
    "consumer_files": [
@@ -2785,7 +2784,6 @@
     "src/libslic3r/BeltTransform.cpp",
     "src/libslic3r/Brim.cpp",
     "src/libslic3r/BuildVolume.cpp",
-    "src/libslic3r/CAD/SketchImport.cpp",
     "src/libslic3r/ClipperUtils.cpp",
     "src/libslic3r/ColorDecomposeRecipe.cpp",
     "src/libslic3r/Config.cpp",
@@ -2807,7 +2805,8 @@
     "src/libslic3r/Fill/FillBase.cpp",
     "src/libslic3r/Fill/FillConcentric.cpp",
     "src/libslic3r/Fill/FillConcentricInternal.cpp",
-    "... (528 more)"
+    "src/libslic3r/Fill/FillCrossHatch.cpp",
+    "... (527 more)"
    ],
    "headers_used": 65,
    "headers": [
@@ -3153,43 +3152,29 @@
     "PREFIX/rtc/version.h"
    ]
   },
-  "prefix/slvs": {
-   "consumer_tus": 1,
-   "consumer_tus_in_app": 1,
-   "by_target": {
-    "libslic3r": 1
-   },
-   "consumer_files": [
-    "src/libslic3r/CAD/SketchSolver.cpp"
-   ],
-   "headers_used": 1,
-   "headers": [
-    "PREFIX/slvs.h"
-   ]
-  },
   "prefix/tbb": {
-   "consumer_tus": 944,
-   "consumer_tus_in_app": 743,
+   "consumer_tus": 926,
+   "consumer_tus_in_app": 730,
    "by_target": {
     "Clipper2": 5,
     "OrcaSlicer": 1,
     "OrcaSlicer_profile_validator": 1,
     "admesh": 6,
-    "fff_print_tests": 36,
+    "fff_print_tests": 37,
     "filament_group_tests": 1,
     "generate_system_cache": 1,
     "hintsToPot": 1,
     "imgui": 6,
     "libnest2d": 1,
     "libnest2d_tests": 4,
-    "libslic3r": 260,
+    "libslic3r": 252,
     "libslic3r_cgal": 7,
-    "libslic3r_gui": 457,
-    "libslic3r_tests": 87,
+    "libslic3r_gui": 452,
+    "libslic3r_tests": 80,
     "orca_stubgen": 1,
     "profile_include_dump": 1,
     "sla_print_tests": 5,
-    "slic3rutils_tests": 62,
+    "slic3rutils_tests": 63,
     "texture_unwrap_dump": 1
    },
    "consumer_files": [
@@ -3233,7 +3218,7 @@
     "src/libslic3r/Arachne/WallToolPaths.cpp",
     "src/libslic3r/Arachne/utils/ExtrusionLine.cpp",
     "src/libslic3r/Arachne/utils/PolylineStitcher.cpp",
-    "... (904 more)"
+    "... (886 more)"
    ],
    "headers_used": 109,
    "headers": [
@@ -3301,10 +3286,10 @@
    ]
   },
   "prefix/wx": {
-   "consumer_tus": 237,
-   "consumer_tus_in_app": 229,
+   "consumer_tus": 234,
+   "consumer_tus_in_app": 226,
    "by_target": {
-    "libslic3r_gui": 229,
+    "libslic3r_gui": 226,
     "slic3rutils_tests": 8
    },
    "consumer_files": [
@@ -3326,9 +3311,6 @@
     "src/slic3r/GUI/BindDialog.cpp",
     "src/slic3r/GUI/BitmapCache.cpp",
     "src/slic3r/GUI/BitmapComboBox.cpp",
-    "src/slic3r/GUI/CAD/DesignPanel.cpp",
-    "src/slic3r/GUI/CAD/DesignTextDialog.cpp",
-    "src/slic3r/GUI/CAD/McpControl.cpp",
     "src/slic3r/GUI/CaliHistoryDialog.cpp",
     "src/slic3r/GUI/Calibration.cpp",
     "src/slic3r/GUI/CalibrationPanel.cpp",
@@ -3348,7 +3330,10 @@
     "src/slic3r/GUI/ConnectPrinter.cpp",
     "src/slic3r/GUI/CreatePresetsDialog.cpp",
     "src/slic3r/GUI/DeviceCore/DevAxis.cpp",
-    "... (197 more)"
+    "src/slic3r/GUI/DeviceCore/DevAxisCtrl.cpp",
+    "src/slic3r/GUI/DeviceCore/DevBed.cpp",
+    "src/slic3r/GUI/DeviceCore/DevCalib.cpp",
+    "... (194 more)"
    ],
    "headers_used": 3,
    "headers": [
@@ -3358,11 +3343,11 @@
    ]
   },
   "prefix/wx-3.3": {
-   "consumer_tus": 447,
-   "consumer_tus_in_app": 416,
+   "consumer_tus": 441,
+   "consumer_tus_in_app": 410,
    "by_target": {
     "OrcaSlicer": 1,
-    "libslic3r_gui": 415,
+    "libslic3r_gui": 409,
     "orca_stubgen": 1,
     "slic3rutils_tests": 30
    },
@@ -3399,15 +3384,15 @@
     "src/slic3r/GUI/BitmapCache.cpp",
     "src/slic3r/GUI/BitmapComboBox.cpp",
     "src/slic3r/GUI/BonjourDialog.cpp",
-    "src/slic3r/GUI/CAD/DesignCanvas.cpp",
-    "src/slic3r/GUI/CAD/DesignPanel.cpp",
-    "src/slic3r/GUI/CAD/DesignRowList.cpp",
-    "src/slic3r/GUI/CAD/DesignSketchTool.cpp",
-    "src/slic3r/GUI/CAD/DesignTextDialog.cpp",
-    "src/slic3r/GUI/CAD/McpControl.cpp",
-    "src/slic3r/GUI/CAD/SketchInlineEditor.cpp",
     "src/slic3r/GUI/CaliHistoryDialog.cpp",
-    "... (407 more)"
+    "src/slic3r/GUI/Calibration.cpp",
+    "src/slic3r/GUI/CalibrationPanel.cpp",
+    "src/slic3r/GUI/CalibrationWizard.cpp",
+    "src/slic3r/GUI/CalibrationWizardCaliPage.cpp",
+    "src/slic3r/GUI/CalibrationWizardPage.cpp",
+    "src/slic3r/GUI/CalibrationWizardPresetPage.cpp",
+    "src/slic3r/GUI/CalibrationWizardSavePage.cpp",
+    "... (401 more)"
    ],
    "headers_used": 420,
    "headers": [
@@ -3475,11 +3460,11 @@
    ]
   },
   "src/glad": {
-   "consumer_tus": 72,
-   "consumer_tus_in_app": 70,
+   "consumer_tus": 70,
+   "consumer_tus_in_app": 68,
    "by_target": {
     "OrcaSlicer": 1,
-    "libslic3r_gui": 63,
+    "libslic3r_gui": 61,
     "libvgcode": 6,
     "slic3rutils_tests": 2
    },
@@ -3494,8 +3479,6 @@
     "src/slic3r/GUI/3DBed.cpp",
     "src/slic3r/GUI/3DScene.cpp",
     "src/slic3r/GUI/BitmapCache.cpp",
-    "src/slic3r/GUI/CAD/DesignCanvas.cpp",
-    "src/slic3r/GUI/CAD/DesignSketchTool.cpp",
     "src/slic3r/GUI/Camera.cpp",
     "src/slic3r/GUI/FrameProfiler.cpp",
     "src/slic3r/GUI/GCodeViewer.cpp",
@@ -3524,7 +3507,9 @@
     "src/slic3r/GUI/Gizmos/GLGizmoRotate.cpp",
     "src/slic3r/GUI/Gizmos/GLGizmoSVG.cpp",
     "src/slic3r/GUI/Gizmos/GLGizmoScale.cpp",
-    "... (32 more)"
+    "src/slic3r/GUI/Gizmos/GLGizmoSeam.cpp",
+    "src/slic3r/GUI/Gizmos/GLGizmoSimplify.cpp",
+    "... (30 more)"
    ],
    "headers_used": 2,
    "headers": [
@@ -3533,11 +3518,11 @@
    ]
   },
   "src/libvgcode": {
-   "consumer_tus": 99,
-   "consumer_tus_in_app": 97,
+   "consumer_tus": 97,
+   "consumer_tus_in_app": 95,
    "by_target": {
     "OrcaSlicer": 1,
-    "libslic3r_gui": 96,
+    "libslic3r_gui": 94,
     "slic3rutils_tests": 2
    },
    "consumer_files": [
@@ -3549,8 +3534,6 @@
     "src/slic3r/GUI/BBLTopbar.cpp",
     "src/slic3r/GUI/BackgroundSlicingProcess.cpp",
     "src/slic3r/GUI/BeltPurgeTower.cpp",
-    "src/slic3r/GUI/CAD/DesignCanvas.cpp",
-    "src/slic3r/GUI/CAD/DesignSketchTool.cpp",
     "src/slic3r/GUI/CloneDialog.cpp",
     "src/slic3r/GUI/DailyTips.cpp",
     "src/slic3r/GUI/DesktopIntegrationDialog.cpp",
@@ -3581,7 +3564,9 @@
     "src/slic3r/GUI/Gizmos/GLGizmoMeshBoolean.cpp",
     "src/slic3r/GUI/Gizmos/GLGizmoMmuSegmentation.cpp",
     "src/slic3r/GUI/Gizmos/GLGizmoMove.cpp",
-    "... (59 more)"
+    "src/slic3r/GUI/Gizmos/GLGizmoPainterBase.cpp",
+    "src/slic3r/GUI/Gizmos/GLGizmoRotate.cpp",
+    "... (57 more)"
    ],
    "headers_used": 5,
    "headers": [
@@ -3608,15 +3593,14 @@
    ]
   },
   "system/GL": {
-   "consumer_tus": 18,
-   "consumer_tus_in_app": 18,
+   "consumer_tus": 17,
+   "consumer_tus_in_app": 17,
    "by_target": {
     "OrcaSlicer": 1,
-    "libslic3r_gui": 17
+    "libslic3r_gui": 16
    },
    "consumer_files": [
     "src/OrcaSlicer.cpp",
-    "src/slic3r/GUI/CAD/DesignCanvas.cpp",
     "src/slic3r/GUI/GLCanvas3D.cpp",
     "src/slic3r/GUI/GLToolbar.cpp",
     "src/slic3r/GUI/GUI_App.cpp",
