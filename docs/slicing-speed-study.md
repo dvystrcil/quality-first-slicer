@@ -116,7 +116,7 @@ Each override was read back from the G-code's config block in every run. The var
 | # | Contributor | Cost in Orca's `gcode` reslice | Setting? | Evidence |
 |---|---|---|---|---|
 | 1 | **Avoid crossing walls**: travel planning around walls, in the per-layer pipeline | −336 ms on the Benchy (68 % of the gap), −316 ms on the Bunny (33 %) | **setting: yes**: `reduce_crossing_wall`. The Prusa config has `avoid_crossing_perimeters = 0` | measured (variant) |
-| 2 | **Rest of the per-layer pipeline**: Orca's G-code generation and its pipeline stages, against Prusa's | With all features off, layers take 180 against 101 ms on the Benchy and 1392 against 1054 ms on the Bunny: +79 and +338 ms | **setting: no**: code. Turning off the fan mover and pressure advance (`pressure_advance` stage) did not shorten it, so it is in generation, the `cooling_buffer` stage or the inline G-code processor; these logs cannot split it further | measured (phase) |
+| 2 | **Rest of the per-layer pipeline**: Orca's G-code generation and its pipeline stages, against Prusa's | With all features off, layers take 180 against 101 ms on the Benchy and 1392 against 1054 ms on the Bunny: +79 and +338 ms | **setting: no**: code. Turning off the fan mover and pressure advance (`pressure_advance` stage) did not shorten it, so it is in generation, the `cooling_buffer` stage or the inline G-code processor; the log phases cannot split it further, the function-level profile below names the parts | measured (phase) |
 | 3 | **Seam placement**, redone on every export by both slicers | Orca +54 ms (Benchy) and +143 ms (Bunny) over Prusa; the raycast is 209–383 ms of Orca's 508–539 ms | **setting: no** that keeps the same seams. In Orca's `SeamPlacer::init` the raycast runs only for the aligned, nearest and aligned-back seam positions, so another `seam_position` skips it, but it moves the seams. Not measured | measured (phase); source |
 | 4 | **G-code processor post-pass** (`GCodeProcessor::finalize`; set up by `init_gcode_processor`) | Same in both: 28 against 32 ms (Benchy), 391 against 364 ms (Bunny) | setting: no; **not a contributor** | measured (phase) |
 | — | Thumbnails, pressure advance (`enable_pressure_advance`; adaptive pressure advance is already off), fan mover, exclude-object labels, overhang speed, wipe, retract check | No change beyond the spread | setting: yes for each; **not contributors** | measured (variant) |
@@ -125,7 +125,7 @@ Avoid crossing walls is a quality feature: it keeps travels inside the part, so 
 
 Seam placement is the setup phase of both slicers, and both recompute it on a G-code-only change. It depends on the mesh and the walls, not on a speed. A cache that survives a G-code-only reslice would save 0.4–0.55 s in either slicer. That is the largest code-only saving these logs show, and it is fork work (G4) if it is wanted.
 
-**What this does not show.** It does not split item 2 by function. That needs a sampling profile (`perf record -g`) with symbols. On this laptop, `kernel.perf_event_paranoid` is 4, and the Flathub builds are stripped; their `com.orcaslicer.OrcaSlicer.Debug` and `com.prusa3d.PrusaSlicer.Debug` extensions exist but are not installed. Orca's CLI is no way around it: its log (`--debug 5 --logfile F`) has no timestamps, so `tools/slice-timing/run.sh` gained no profile mode. Validation: automated. Nothing was printed.
+**What this does not show.** The log phases do not split item 2 by function; the function-level profile below does, for Orca. Orca's CLI is no way around it: its log (`--debug 5 --logfile F`) has no timestamps, so `tools/slice-timing/run.sh` gained no profile mode. Validation: automated. Nothing was printed.
 
 **Rerun:** `FIXTURES=<gpu-batch-docker>/tests/compose/fixtures/orca tools/slice-timing/gui/profile_export.sh <root> 3 medium,large`, then `tools/slice-timing/gui/export_log_phases.py <root>` for the seam and raycast columns. Data is in [`export-profiling/`](../audit/slicing-speed/export-profiling/):
 - `export-runs.jsonl`: the 132 GUI slices, each with its phases and the overrides read back.
@@ -133,6 +133,56 @@ Seam placement is the setup phase of both slicers, and both recompute it on a G-
 - `export-log-phases.jsonl`: one row per export, with seam and raycast.
 - `logs/`: the base run's `gcode` export segments of both slicers' logs, verbatim.
 - `export-runs-contended-base.jsonl`: a first base run that was **discarded**. A compiler build raised the load to 4–7.5 during it.
+
+#### Function-level profile (Orca)
+
+`perf record` ran on Orca's own process around the same `gcode` reslice, 3 runs each on the Benchy and the Bunny, with DWARF call graphs at 999 Hz. Symbols come from Flathub's `com.orcaslicer.OrcaSlicer.Debug`, merged into the stripped binary. Each record is cut at the log's phase lines, so every function's share is for one phase.
+
+Prusa is not profiled. Flathub's `com.prusa3d.PrusaSlicer.Debug` was built on 2024-09-28 from an older PrusaSlicer than the installed 2.9.8. Its build ID does not match the app's, so Prusa's functions would stay addresses.
+
+How to read the numbers:
+- **CPU ms, not wall ms.** A share is of the samples in the phase, over all of Orca's threads. In the layers phase about 3.0–3.5 cores are busy: the background-slicing thread, which is busy the whole phase, the 7 TBB workers running the pipeline stages, and 7–11 % for the GUI thread.
+- **Perf slows the export down.** Profiled exports took 1174–1403 ms on the Benchy and 3053–3574 ms on the Bunny, against 1087 and 2766 ms without it. The load average was 2.1–4.4 during the runs, partly from Orca itself.
+- **Self time is from all 6 runs.** It needs no stack unwinding.
+- **Caller totals ("with callees") are from 3 windows only**: the layers phase of Benchy runs 1–2 and Bunny run 1. In those, 59–70 % of the samples unwind to a thread root. In the other runs DWARF unwinding broke for most samples in that phase (1–33 %), so their caller totals are left out.
+- **Library frames stay addresses.** That covers libc, wxWidgets and the GPU driver. Only Orca's own functions have names.
+
+Layers phase (the per-layer pipeline), callers with their callees, CPU ms:
+
+| Function | Benchy run 1 | Benchy run 2 | Bunny run 1 |
+|---|---|---|---|
+| Phase: wall ms / CPU ms | 626 / 1885 | 502 / 1558 | 1913 / 6595 |
+| `GCode::process_layer` (G-code generation) | 684 | 576 | 1618 |
+| of it: `GCode::extrude_perimeters` | 521 | 423 | 649 |
+| of it: `GCode::extrude_infill` | 106 | 100 | 837 |
+| of it: `GCode::travel_to` | 422 | 364 | 853 |
+| of that: **`AvoidCrossingPerimeters::travel_to`** | **390** | **338** | **762** |
+| of that: `get_boundary` (the layer's walls offset inward, `inner_offset`) | 336 | 288 | 656 |
+| `precompute_overhang_layers` (overhang speed) | 97 | 73 | 430 |
+| `GCodeOutputStream::write` → `GCodeProcessor::process_buffer` (the inline G-code processor) | 135 | 113 | 1314 |
+| `CoolingBuffer::process_layer` | 85 | 69 | 648 |
+| `FanMover::process_gcode` | 37 | 27 | 305 |
+
+Top self time, median of 3 runs, CPU ms (share of the phase):
+
+| Phase | Benchy | Bunny |
+|---|---|---|
+| setup | `intersect_ray_recursive_first_hit` (seam raycast) 1280 (73 %); `find_nearby_points` 123 (7 %) | `find_nearby_points` 553 (32 %); `KDTreeIndirect::visit_recursive` 283 (16 %); `intersect_ray_recursive_first_hit` 215 (13 %) |
+| layers | `inner_offset` 142 (8 %); TBB idle-wait 209 (12 %); `CoolingBuffer::parse_layer_gcode` 58 (3 %) | `CoolingBuffer::parse_layer_gcode` 529 (8 %); `fast_float::from_chars_advanced` (number parsing) 349 (5 %); `inner_offset` 276 (4 %); `GCodeProcessor::process_G1` 222 (3 %) |
+| finalize | `check_multi_extruder_gcode_valid` 7, `run_post_process` 6 (of 45) | `run_post_process` 84, `check_multi_extruder_gcode_valid` 55 (of 466) |
+
+What the profile adds to the contributors above:
+
+- **Item 1 is confirmed by function.** `AvoidCrossingPerimeters::travel_to` costs 338–390 CPU ms on the Benchy. Turning the setting off saved 336 wall ms, so on the Benchy it sits on the critical path. About 85 % of it is `get_boundary`: building the layer's travel boundary by offsetting the walls inward (`inner_offset`, Clipper). On the Bunny it costs 762 CPU ms, but turning it off saved only 316 wall ms. On that model the pipeline's other stages are busy too, mainly the inline G-code processor (1314 ms) and the cooling buffer (648 ms), so a shorter generation stage leaves another stage as the limit.
+- **Item 2 now has names.** Apart from avoid crossing walls, Orca's per-layer cost is G-code generation itself (perimeters, infill, overhang precompute) plus text parsing: the cooling buffer and the inline G-code processor re-parse every line Orca writes (`parse_layer_gcode`, `GCodeReader`, `fast_float`). Both are pipeline stages that Prusa also has, so this profile alone can't say how much more Orca spends. Matching Prusa numbers need debug symbols for the installed PrusaSlicer build.
+- **Item 3, seam placement**, is the raycast on the Benchy (73 % of the setup CPU). On the Bunny it is the nearest-point search `find_nearby_points` (KD tree, 47 % with callees), 16 % of it under `SeamPlacer::align_seam_points`. Neither depends on a speed, which supports caching seams across a G-code-only reslice.
+- **Item 4, finalize**, is mostly Orca's `check_multi_extruder_gcode_valid` and the time-estimate post-pass. It is the same in both slicers, as before.
+
+Profile: automated (`perf` 7.0.14, kernel 7.0.0-48, `kernel.perf_event_paranoid` set to 1 by the owner). Rerun: `FIXTURES=<gpu-batch-docker>/tests/compose/fixtures/orca tools/slice-timing/gui/profile_perf.sh <root> 3 medium,large`. Needs `com.orcaslicer.OrcaSlicer.Debug` and `eu-unstrip`; keep `<root>` and `SYMFS` off a tmpfs. Data is in [`export-profiling/perf/`](../audit/slicing-speed/export-profiling/perf/):
+- `perf-runs.jsonl`: the 12 GUI slices with their phases, `perf_data` and `perf_clock_offset`. `perf_rc` is −2 in every row: perf writes its data, then exits on the SIGINT it was sent.
+- `reports/`: `perf report` per run and phase, self and with callees, lines cut at 400 characters. Also `perf-summary.json`, the parsed reports plus the medians; `perf_report.py --reaggregate` rebuilds it from the reports.
+- `logs/`: each run's `gcode` export segment of Orca's log, which sets the phase windows.
+- The 50–150 MB `perf.data` files are not committed.
 
 ## Method
 

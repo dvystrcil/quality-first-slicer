@@ -9,6 +9,7 @@ import datetime as dt
 import importlib.util
 import json
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -263,3 +264,56 @@ class PhaseSummary(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PerfRecord(unittest.TestCase):
+    """--perf: perf record attached to the slicer's own process around one Ctrl+R. The recorder is
+    tested with a stub perf (a shell script), so no real profiler runs."""
+
+    def test_app_pid_is_the_slicer_binary_not_bwrap_or_webkit(self):
+        procs = [("10", "/usr/bin/bwrap"), ("12", "/usr/libexec/webkitgtk-6.0/WebKitWebProcess"),
+                 ("11", "/app/bin/orca-slicer")]
+        self.assertEqual(RUN.app_pid("orca", procs), "11")
+        self.assertEqual(RUN.app_pid("prusa", [("20", "/app/bin/prusa-slicer")]), "20")
+        self.assertIsNone(RUN.app_pid("orca", [("10", "/usr/bin/bwrap")]))
+
+    def test_app_pid_takes_the_lowest_of_several(self):
+        self.assertEqual(RUN.app_pid("orca", [("300", "/app/bin/orca-slicer"), ("29", "/app/bin/orca-slicer")]), "29")
+
+    def test_record_command(self):
+        self.assertEqual(RUN.perf_cmd("11", Path("o/x.data")),
+                         ["perf", "record", "-F", "999", "--call-graph", "dwarf,16384", "-k", "CLOCK_MONOTONIC",
+                          "-p", "11", "-o", "o/x.data"])
+        self.assertEqual(RUN.perf_cmd("11", Path("x.data"), perf="/p/perf", freq=499)[:4], ["/p/perf", "record", "-F", "499"])
+
+    def test_recorder_stops_on_sigint_and_keeps_the_data(self):
+        with tempfile.TemporaryDirectory() as d:
+            stub = Path(d) / "perf"
+            # creates its -o file at start and fills it when interrupted, as perf record does
+            stub.write_text('#!/bin/bash\nout=${@: -1}\ntrap \'echo data > "$out"; exit 0\' INT\n'
+                            ': > "$out"\nwhile :; do sleep 0.05; done\n')
+            stub.chmod(0o755)
+            out = Path(d) / "x.data"
+            rec = RUN.PerfRecorder("1", out, perf=str(stub))
+            self.assertTrue(rec.wait_started(timeout=5))
+            self.assertEqual(rec.stop(), 0)
+            self.assertEqual(out.read_text(), "data\n")
+            # realtime - monotonic, so perf's sample times convert to the log's wall clock
+            self.assertAlmostEqual(rec.clock_offset, time.time() - time.monotonic(), places=1)
+            self.assertTrue(out.with_suffix(".log").is_file())
+
+    def test_recorder_start_fails_when_perf_exits(self):
+        with tempfile.TemporaryDirectory() as d:
+            stub = Path(d) / "perf"
+            stub.write_text("#!/bin/bash\necho 'perf_event_paranoid setting is 4' >&2\nexit 255\n")
+            stub.chmod(0o755)
+            rec = RUN.PerfRecorder("1", Path(d) / "x.data", perf=str(stub))
+            self.assertFalse(rec.wait_started(timeout=5))
+            self.assertEqual(rec.stop(), 255)
+            self.assertIn("paranoid", (Path(d) / "x.log").read_text())
+
+    def test_perf_modes_must_be_slice_modes(self):
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(SystemExit) as e:
+                RUN.main([d, "--modes", "first,gcode", "--perf", "perimeters"])
+            self.assertIn("--perf", str(e.exception))

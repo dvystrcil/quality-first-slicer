@@ -8,7 +8,8 @@
 #
 # No profile mode here: Orca's CLI log (--debug N --logfile F) has no timestamps, so it cannot split the
 # export step. The export profile runs in the GUIs instead: gui/profile_export.sh, then
-# gui/export_log_phases.py (docs/slicing-speed-study.md, "GUI reslice — export profiling").
+# gui/export_log_phases.py; the function-level profile (perf) is gui/profile_perf.sh
+# (docs/slicing-speed-study.md, "GUI reslice — export profiling").
 set -euo pipefail
 W=$(realpath -m "$1"); REPS=${2:-5}
 HERE=$(cd "$(dirname "$0")" && pwd)

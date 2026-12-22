@@ -1,0 +1,818 @@
+[info]	2026-12-21 19:34:15.554514[Thread 0x00007209c7fff6c0]:Exporting G-code... Resident memory: 684MB; Shared memory: 222MB; Private memory: 462MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:15.555052[Thread 0x00007209c7fff6c0]:reset 2769: this=0x7209bc0b0100 reset finished
+[debug]	2026-12-21 19:34:15.562092[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent -1, text It seems object 3DBenchy.stl has floating regions. Please re-orient the object or enable support generation.
+[debug]	2026-12-21 19:34:15.562138[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:15.562145[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 70, text Slicing plate 1: Generating skirt & brim
+[debug]	2026-12-21 19:34:15.562155[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:15.562158[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 75, text Slicing plate 1: Optimizing toolpath
+[debug]	2026-12-21 19:34:15.562163[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:15.562174[Thread 0x0000720be4bef9c0]:on_slicing_completed: event_type 10525, string 
+[info]	2026-12-21 19:34:15.562188[Thread 0x0000720be4bef9c0]:load_shells: initialized=1, force_previewing=0
+[info]	2026-12-21 19:34:15.562193[Thread 0x0000720be4bef9c0]:load_shells: already loaded, print=0x5cd17d21a8d0 print_id=12, print_modify_count=3, force_previewing 0
+[debug]	2026-12-21 19:34:15.565012[Thread 0x0000720be4bef9c0]:BuildVolume printable_area clasified as: Rectangle
+[info]	2026-12-21 19:34:15.566517[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[debug]	2026-12-21 19:34:15.566869[Thread 0x0000720be4bef9c0]:on_slicing_completedexit.
+[debug]	2026-12-21 19:34:15.566892[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code
+[debug]	2026-12-21 19:34:15.566904[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[info]	2026-12-21 19:34:15.572470[Thread 0x0000720be4bef9c0]:render_thumbnail prepare: w 320, h 320, max_samples  16, render_fbo 1
+[info]	2026-12-21 19:34:15.573266[Thread 0x0000720be4bef9c0]:render_thumbnail: plate_idx 0 volumes size 1, shader 0x5cd17f8aece0, use_top_view=0, for_picking=0
+[info]	2026-12-21 19:34:15.573327[Thread 0x0000720be4bef9c0]:render_thumbnail: finished
+[info]	2026-12-21 19:34:15.579401[Thread 0x0000720be4bef9c0]:render_thumbnail prepare: finished
+[debug]	2026-12-21 19:34:15.579446[Thread 0x0000720be4bef9c0]:on_slice_button_status: enable = true
+[info]	2026-12-21 19:34:15.581648[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[info]	2026-12-21 19:34:15.582830[Thread 0x0000720be4bef9c0]:render_thumbnail prepare: w 32, h 32, max_samples  16, render_fbo 1
+[info]	2026-12-21 19:34:15.582924[Thread 0x0000720be4bef9c0]:render_thumbnail: plate_idx 0 volumes size 1, shader 0x5cd17f8aece0, use_top_view=0, for_picking=0
+[info]	2026-12-21 19:34:15.582959[Thread 0x0000720be4bef9c0]:render_thumbnail: finished
+[info]	2026-12-21 19:34:15.589402[Thread 0x0000720be4bef9c0]:render_thumbnail prepare: finished
+[info]	2026-12-21 19:34:15.591177[Thread 0x0000720be4bef9c0]:render_thumbnail prepare: w 160, h 160, max_samples  16, render_fbo 1
+[info]	2026-12-21 19:34:15.591300[Thread 0x0000720be4bef9c0]:render_thumbnail: plate_idx 0 volumes size 1, shader 0x5cd17f8aece0, use_top_view=0, for_picking=0
+[info]	2026-12-21 19:34:15.591361[Thread 0x0000720be4bef9c0]:render_thumbnail: finished
+[info]	2026-12-21 19:34:15.593796[Thread 0x0000720be4bef9c0]:render_thumbnail prepare: finished
+[info]	2026-12-21 19:34:15.595384[Thread 0x0000720be4bef9c0]:render_thumbnail prepare: w 32, h 32, max_samples  16, render_fbo 1
+[info]	2026-12-21 19:34:15.595434[Thread 0x0000720be4bef9c0]:render_thumbnail: plate_idx 0 volumes size 1, shader 0x5cd17f8aece0, use_top_view=0, for_picking=0
+[info]	2026-12-21 19:34:15.595492[Thread 0x0000720be4bef9c0]:render_thumbnail: finished
+[info]	2026-12-21 19:34:15.597750[Thread 0x0000720be4bef9c0]:render_thumbnail prepare: finished
+[debug]	2026-12-21 19:34:15.599475[Thread 0x00007209c7fff6c0]:SeamPlacer: build AABB trees for raycasting enforcers/blockers: start
+[debug]	2026-12-21 19:34:15.599492[Thread 0x00007209c7fff6c0]:SeamPlacer: build AABB trees for raycasting enforcers/blockers: end
+[debug]	2026-12-21 19:34:15.599496[Thread 0x00007209c7fff6c0]:SeamPlacer: gather occlusion meshes: start
+[debug]	2026-12-21 19:34:15.601844[Thread 0x00007209c7fff6c0]:SeamPlacer: gather occlusion meshes: end
+[debug]	2026-12-21 19:34:15.601857[Thread 0x00007209c7fff6c0]:SeamPlacer: decimate: start
+[debug]	2026-12-21 19:34:15.640201[Thread 0x00007209c7fff6c0]:SeamPlacer: decimate: end
+[debug]	2026-12-21 19:34:15.640226[Thread 0x00007209c7fff6c0]:SeamPlacer: Compute visibility sample points: start
+[debug]	2026-12-21 19:34:15.648057[Thread 0x00007209c7fff6c0]:SeamPlacer: Compute visiblity sample points: end
+[debug]	2026-12-21 19:34:15.648073[Thread 0x00007209c7fff6c0]:SeamPlacer: Mesh sample raidus: 1.94847
+[debug]	2026-12-21 19:34:15.648089[Thread 0x00007209c7fff6c0]:SeamPlacer: build AABB tree: start
+[debug]	2026-12-21 19:34:15.651256[Thread 0x00007209c7fff6c0]:SeamPlacer: build AABB tree: end
+[debug]	2026-12-21 19:34:15.651264[Thread 0x00007209c7fff6c0]:SeamPlacer: raycast visibility of 30000 samples over 15978 triangles: end
+[debug]	2026-12-21 19:34:16.091794[Thread 0x00007209c7fff6c0]:SeamPlacer: raycast visibility of 30000 samples over 15978 triangles: end
+[debug]	2026-12-21 19:34:16.091828[Thread 0x00007209c7fff6c0]:SeamPlacer: gather_seam_candidates: start
+[debug]	2026-12-21 19:34:16.092910[Thread 0x00007209c7fff6c0]:SeamPlacer: gather_seam_candidates: end
+[debug]	2026-12-21 19:34:16.092924[Thread 0x00007209c7fff6c0]:SeamPlacer: calculate_candidates_visibility : start
+[debug]	2026-12-21 19:34:16.119328[Thread 0x00007209c7fff6c0]:SeamPlacer: calculate_candidates_visibility : end
+[debug]	2026-12-21 19:34:16.119355[Thread 0x00007209c7fff6c0]:SeamPlacer: calculate_overhangs and layer embdedding : start
+[debug]	2026-12-21 19:34:16.125702[Thread 0x00007209c7fff6c0]:SeamPlacer: calculate_overhangs and layer embdedding: end
+[debug]	2026-12-21 19:34:16.125720[Thread 0x00007209c7fff6c0]:SeamPlacer: pick_seam_point : start
+[debug]	2026-12-21 19:34:16.125957[Thread 0x00007209c7fff6c0]:SeamPlacer: pick_seam_point : end
+[debug]	2026-12-21 19:34:16.125964[Thread 0x00007209c7fff6c0]:SeamPlacer: align_seam_points : start
+[debug]	2026-12-21 19:34:16.176690[Thread 0x00007209c7fff6c0]:SeamPlacer: align_seam_points : end
+[debug]	2026-12-21 19:34:16.176924[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 1
+[debug]	2026-12-21 19:34:16.176958[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[info]	2026-12-21 19:34:16.179012[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.189360[Thread 0x00007209c7fff6c0]:Exported layer 0 print_z 0.2 Resident memory: 684MB; Shared memory: 222MB; Private memory: 462MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.192326[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 2
+[debug]	2026-12-21 19:34:16.192351[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.192253[Thread 0x0000720bcb3fe6c0]:Exported layer 1 print_z 0.4 Resident memory: 684MB; Shared memory: 222MB; Private memory: 462MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.194165[Thread 0x00007209c7fff6c0]:Exported layer 2 print_z 0.6 Resident memory: 684MB; Shared memory: 222MB; Private memory: 462MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.194882[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.195296[Thread 0x0000720bca7fb6c0]:Exported layer 3 print_z 0.8 Resident memory: 684MB; Shared memory: 222MB; Private memory: 462MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.195902[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 3
+[debug]	2026-12-21 19:34:16.195929[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.195937[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 4
+[debug]	2026-12-21 19:34:16.195943[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.195947[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 5
+[debug]	2026-12-21 19:34:16.195951[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.196672[Thread 0x0000720bcaffd6c0]:Exported layer 4 print_z 1 Resident memory: 684MB; Shared memory: 222MB; Private memory: 462MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.197300[Thread 0x00007209c7fff6c0]:Exported layer 5 print_z 1.2 Resident memory: 684MB; Shared memory: 222MB; Private memory: 462MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.198134[Thread 0x0000720bc9ff96c0]:Exported layer 6 print_z 1.4 Resident memory: 684MB; Shared memory: 222MB; Private memory: 462MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.198333[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.198707[Thread 0x00007209c7fff6c0]:Exported layer 7 print_z 1.6 Resident memory: 684MB; Shared memory: 222MB; Private memory: 462MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.199365[Thread 0x0000720bca7fb6c0]:Exported layer 8 print_z 1.8 Resident memory: 684MB; Shared memory: 222MB; Private memory: 462MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.200116[Thread 0x0000720bca3fa6c0]:Exported layer 9 print_z 2 Resident memory: 684MB; Shared memory: 222MB; Private memory: 462MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.200759[Thread 0x0000720bcb3fe6c0]:Exported layer 10 print_z 2.2 Resident memory: 684MB; Shared memory: 222MB; Private memory: 462MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.201312[Thread 0x00007209c7fff6c0]:Exported layer 11 print_z 2.4 Resident memory: 684MB; Shared memory: 222MB; Private memory: 462MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.202102[Thread 0x0000720bcb7ff6c0]:Exported layer 12 print_z 2.6 Resident memory: 684MB; Shared memory: 222MB; Private memory: 462MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.202858[Thread 0x0000720bca7fb6c0]:Exported layer 13 print_z 2.8 Resident memory: 684MB; Shared memory: 222MB; Private memory: 462MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.203457[Thread 0x00007209c7fff6c0]:Exported layer 14 print_z 3 Resident memory: 685MB; Shared memory: 222MB; Private memory: 462MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.204104[Thread 0x0000720bcb7ff6c0]:Exported layer 15 print_z 3.2 Resident memory: 685MB; Shared memory: 222MB; Private memory: 463MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.204733[Thread 0x0000720bca3fa6c0]:Exported layer 16 print_z 3.4 Resident memory: 685MB; Shared memory: 222MB; Private memory: 463MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.205353[Thread 0x00007209c7fff6c0]:Exported layer 17 print_z 3.6 Resident memory: 685MB; Shared memory: 222MB; Private memory: 463MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.205431[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 6
+[debug]	2026-12-21 19:34:16.205462[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.205469[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 7
+[debug]	2026-12-21 19:34:16.205477[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.205482[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 8
+[debug]	2026-12-21 19:34:16.205488[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.205492[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 9
+[debug]	2026-12-21 19:34:16.205499[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.205503[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 10
+[debug]	2026-12-21 19:34:16.205506[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.205510[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 11
+[debug]	2026-12-21 19:34:16.205513[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.205516[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 12
+[debug]	2026-12-21 19:34:16.205528[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.205531[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 13
+[debug]	2026-12-21 19:34:16.205535[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.205539[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 14
+[debug]	2026-12-21 19:34:16.205542[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.205545[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 15
+[debug]	2026-12-21 19:34:16.205549[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.205552[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 16
+[debug]	2026-12-21 19:34:16.205556[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.205559[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 17
+[debug]	2026-12-21 19:34:16.205563[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.205566[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 18
+[debug]	2026-12-21 19:34:16.205570[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.205573[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 19
+[debug]	2026-12-21 19:34:16.205577[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.206087[Thread 0x0000720bc9ff96c0]:Exported layer 18 print_z 3.8 Resident memory: 685MB; Shared memory: 222MB; Private memory: 463MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.206673[Thread 0x0000720bcb7ff6c0]:Exported layer 19 print_z 4 Resident memory: 685MB; Shared memory: 222MB; Private memory: 463MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.207264[Thread 0x0000720bcabfc6c0]:Exported layer 20 print_z 4.2 Resident memory: 685MB; Shared memory: 222MB; Private memory: 463MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.207840[Thread 0x00007209c7fff6c0]:Exported layer 21 print_z 4.4 Resident memory: 686MB; Shared memory: 222MB; Private memory: 464MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.207898[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.208560[Thread 0x0000720bca7fb6c0]:Exported layer 22 print_z 4.6 Resident memory: 686MB; Shared memory: 222MB; Private memory: 464MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.210033[Thread 0x00007209c7fff6c0]:Exported layer 23 print_z 4.8 Resident memory: 686MB; Shared memory: 222MB; Private memory: 464MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.211913[Thread 0x0000720bcb7ff6c0]:Exported layer 24 print_z 5 Resident memory: 686MB; Shared memory: 222MB; Private memory: 464MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.213525[Thread 0x00007209c7fff6c0]:Exported layer 25 print_z 5.2 Resident memory: 687MB; Shared memory: 222MB; Private memory: 464MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.215234[Thread 0x0000720bcabfc6c0]:Exported layer 26 print_z 5.4 Resident memory: 687MB; Shared memory: 222MB; Private memory: 465MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.217035[Thread 0x00007209c7fff6c0]:Exported layer 27 print_z 5.6 Resident memory: 687MB; Shared memory: 222MB; Private memory: 465MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.218993[Thread 0x0000720bcb3fe6c0]:Exported layer 28 print_z 5.8 Resident memory: 687MB; Shared memory: 222MB; Private memory: 465MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.220075[Thread 0x0000720bcabfc6c0]:Exported layer 29 print_z 6 Resident memory: 687MB; Shared memory: 222MB; Private memory: 465MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.222106[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 20
+[debug]	2026-12-21 19:34:16.222137[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.222143[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 21
+[debug]	2026-12-21 19:34:16.222149[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.222152[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 22
+[debug]	2026-12-21 19:34:16.222156[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.222160[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 23
+[debug]	2026-12-21 19:34:16.222164[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.222167[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 24
+[debug]	2026-12-21 19:34:16.222171[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.222175[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 25
+[debug]	2026-12-21 19:34:16.222179[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.222182[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 26
+[debug]	2026-12-21 19:34:16.222186[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.222189[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 27
+[debug]	2026-12-21 19:34:16.222193[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.222196[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 28
+[debug]	2026-12-21 19:34:16.222200[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.222203[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 29
+[debug]	2026-12-21 19:34:16.222207[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.222210[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 30
+[debug]	2026-12-21 19:34:16.222214[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.222218[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 31
+[debug]	2026-12-21 19:34:16.222222[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.222335[Thread 0x00007209c7fff6c0]:Exported layer 30 print_z 6.2 Resident memory: 687MB; Shared memory: 222MB; Private memory: 465MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.224450[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.224522[Thread 0x0000720bcb3fe6c0]:Exported layer 31 print_z 6.4 Resident memory: 687MB; Shared memory: 222MB; Private memory: 465MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.226741[Thread 0x00007209c7fff6c0]:Exported layer 32 print_z 6.6 Resident memory: 688MB; Shared memory: 222MB; Private memory: 466MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.229321[Thread 0x0000720bcaffd6c0]:Exported layer 33 print_z 6.8 Resident memory: 688MB; Shared memory: 222MB; Private memory: 466MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.231631[Thread 0x00007209c7fff6c0]:Exported layer 34 print_z 7 Resident memory: 688MB; Shared memory: 222MB; Private memory: 466MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.236466[Thread 0x0000720bcaffd6c0]:Exported layer 35 print_z 7.2 Resident memory: 688MB; Shared memory: 222MB; Private memory: 466MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.238804[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 32
+[debug]	2026-12-21 19:34:16.238838[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.238845[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 33
+[debug]	2026-12-21 19:34:16.238851[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.238854[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 34
+[debug]	2026-12-21 19:34:16.238859[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.238862[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 35
+[debug]	2026-12-21 19:34:16.238866[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.238869[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 36
+[debug]	2026-12-21 19:34:16.238882[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.238888[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 37
+[debug]	2026-12-21 19:34:16.238893[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.238899[Thread 0x00007209c7fff6c0]:Exported layer 36 print_z 7.4 Resident memory: 691MB; Shared memory: 222MB; Private memory: 469MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.241139[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.241378[Thread 0x0000720bcabfc6c0]:Exported layer 37 print_z 7.6 Resident memory: 691MB; Shared memory: 222MB; Private memory: 469MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.244078[Thread 0x00007209c7fff6c0]:Exported layer 38 print_z 7.8 Resident memory: 691MB; Shared memory: 222MB; Private memory: 469MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.246320[Thread 0x0000720bcabfc6c0]:Exported layer 39 print_z 8 Resident memory: 691MB; Shared memory: 222MB; Private memory: 469MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.248251[Thread 0x00007209c7fff6c0]:Exported layer 40 print_z 8.2 Resident memory: 691MB; Shared memory: 222MB; Private memory: 469MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.250274[Thread 0x0000720bca3fa6c0]:Exported layer 41 print_z 8.4 Resident memory: 692MB; Shared memory: 222MB; Private memory: 470MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.253112[Thread 0x00007209c7fff6c0]:Exported layer 42 print_z 8.6 Resident memory: 692MB; Shared memory: 222MB; Private memory: 470MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.255442[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 38
+[debug]	2026-12-21 19:34:16.255467[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.255473[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 39
+[debug]	2026-12-21 19:34:16.255479[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.255482[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 40
+[debug]	2026-12-21 19:34:16.255487[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.255490[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 41
+[debug]	2026-12-21 19:34:16.255501[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.255506[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 42
+[debug]	2026-12-21 19:34:16.255513[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.255518[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 43
+[debug]	2026-12-21 19:34:16.255524[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.255528[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 44
+[debug]	2026-12-21 19:34:16.255532[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.257462[Thread 0x0000720bcb3fe6c0]:Exported layer 43 print_z 8.8 Resident memory: 692MB; Shared memory: 222MB; Private memory: 470MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.257695[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.262959[Thread 0x0000720bca7fb6c0]:Exported layer 44 print_z 9 Resident memory: 692MB; Shared memory: 222MB; Private memory: 470MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.268518[Thread 0x0000720bc9ff96c0]:Exported layer 45 print_z 9.2 Resident memory: 692MB; Shared memory: 222MB; Private memory: 470MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.272093[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 45
+[debug]	2026-12-21 19:34:16.272121[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.272127[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 46
+[debug]	2026-12-21 19:34:16.272133[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.272136[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 47
+[debug]	2026-12-21 19:34:16.272141[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.273368[Thread 0x0000720bca7fb6c0]:Exported layer 46 print_z 9.4 Resident memory: 693MB; Shared memory: 222MB; Private memory: 471MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.274467[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.278756[Thread 0x0000720bca3fa6c0]:Exported layer 47 print_z 9.6 Resident memory: 693MB; Shared memory: 222MB; Private memory: 471MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.283857[Thread 0x00007209c7fff6c0]:Exported layer 48 print_z 9.8 Resident memory: 693MB; Shared memory: 222MB; Private memory: 471MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.288893[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 48
+[debug]	2026-12-21 19:34:16.288951[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.288958[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 49
+[debug]	2026-12-21 19:34:16.288963[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.288967[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 50
+[debug]	2026-12-21 19:34:16.288971[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.290142[Thread 0x0000720bca3fa6c0]:Exported layer 49 print_z 10 Resident memory: 693MB; Shared memory: 222MB; Private memory: 471MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.291426[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.296252[Thread 0x0000720bcb7ff6c0]:Exported layer 50 print_z 10.2 Resident memory: 694MB; Shared memory: 222MB; Private memory: 471MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.302696[Thread 0x00007209c7fff6c0]:Exported layer 51 print_z 10.4 Resident memory: 694MB; Shared memory: 222MB; Private memory: 472MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.305399[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 51
+[debug]	2026-12-21 19:34:16.305424[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.305430[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 52
+[debug]	2026-12-21 19:34:16.305435[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.305439[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 53
+[debug]	2026-12-21 19:34:16.305443[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[info]	2026-12-21 19:34:16.307505[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.308398[Thread 0x0000720bcaffd6c0]:Exported layer 52 print_z 10.6 Resident memory: 694MB; Shared memory: 222MB; Private memory: 472MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.314321[Thread 0x0000720bcabfc6c0]:Exported layer 53 print_z 10.8 Resident memory: 694MB; Shared memory: 222MB; Private memory: 472MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.318922[Thread 0x00007209c7fff6c0]:Exported layer 54 print_z 11 Resident memory: 695MB; Shared memory: 222MB; Private memory: 472MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.322092[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 54
+[debug]	2026-12-21 19:34:16.322118[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.322124[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 55
+[debug]	2026-12-21 19:34:16.322129[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.322132[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 56
+[debug]	2026-12-21 19:34:16.322136[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.323675[Thread 0x0000720bcb3fe6c0]:Exported layer 55 print_z 11.2 Resident memory: 695MB; Shared memory: 222MB; Private memory: 473MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.324336[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.329265[Thread 0x0000720bca7fb6c0]:Exported layer 56 print_z 11.4 Resident memory: 695MB; Shared memory: 222MB; Private memory: 473MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.334029[Thread 0x00007209c7fff6c0]:Exported layer 57 print_z 11.6 Resident memory: 695MB; Shared memory: 222MB; Private memory: 473MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.338774[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 57
+[trace]	2026-12-21 19:34:16.338738[Thread 0x0000720bca7fb6c0]:Exported layer 58 print_z 11.8 Resident memory: 695MB; Shared memory: 222MB; Private memory: 473MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.338809[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.338816[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 58
+[debug]	2026-12-21 19:34:16.338821[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.338825[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 59
+[debug]	2026-12-21 19:34:16.338849[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.338854[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 60
+[debug]	2026-12-21 19:34:16.338858[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[info]	2026-12-21 19:34:16.341122[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.343253[Thread 0x00007209c7fff6c0]:Exported layer 59 print_z 12 Resident memory: 699MB; Shared memory: 222MB; Private memory: 477MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.348213[Thread 0x0000720bca3fa6c0]:Exported layer 60 print_z 12.2 Resident memory: 700MB; Shared memory: 222MB; Private memory: 478MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.352014[Thread 0x00007209c7fff6c0]:Exported layer 61 print_z 12.4 Resident memory: 700MB; Shared memory: 222MB; Private memory: 478MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.355456[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 61
+[debug]	2026-12-21 19:34:16.355506[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.355513[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 62
+[debug]	2026-12-21 19:34:16.355518[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.355521[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 63
+[debug]	2026-12-21 19:34:16.355525[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.356531[Thread 0x0000720bca3fa6c0]:Exported layer 62 print_z 12.6 Resident memory: 700MB; Shared memory: 222MB; Private memory: 478MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.357662[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.360096[Thread 0x0000720bcaffd6c0]:Exported layer 63 print_z 12.8 Resident memory: 700MB; Shared memory: 222MB; Private memory: 478MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.363947[Thread 0x0000720bc9ff96c0]:Exported layer 64 print_z 13 Resident memory: 700MB; Shared memory: 222MB; Private memory: 478MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.367137[Thread 0x0000720bcaffd6c0]:Exported layer 65 print_z 13.2 Resident memory: 701MB; Shared memory: 222MB; Private memory: 479MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.370375[Thread 0x0000720bcabfc6c0]:Exported layer 66 print_z 13.4 Resident memory: 701MB; Shared memory: 222MB; Private memory: 479MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.372102[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 64
+[debug]	2026-12-21 19:34:16.372131[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.372138[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 65
+[debug]	2026-12-21 19:34:16.372143[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.372146[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 66
+[debug]	2026-12-21 19:34:16.372150[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.372153[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 67
+[debug]	2026-12-21 19:34:16.372157[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.372160[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 68
+[debug]	2026-12-21 19:34:16.372163[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.373494[Thread 0x0000720bcb3fe6c0]:Exported layer 67 print_z 13.6 Resident memory: 701MB; Shared memory: 222MB; Private memory: 479MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.374614[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.376419[Thread 0x0000720bcabfc6c0]:Exported layer 68 print_z 13.8 Resident memory: 701MB; Shared memory: 222MB; Private memory: 479MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.379544[Thread 0x00007209c7fff6c0]:Exported layer 69 print_z 14 Resident memory: 701MB; Shared memory: 222MB; Private memory: 479MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.382642[Thread 0x0000720bcabfc6c0]:Exported layer 70 print_z 14.2 Resident memory: 701MB; Shared memory: 222MB; Private memory: 479MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.386402[Thread 0x0000720bca7fb6c0]:Exported layer 71 print_z 14.4 Resident memory: 702MB; Shared memory: 222MB; Private memory: 479MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.388801[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 69
+[debug]	2026-12-21 19:34:16.388835[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.388842[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 70
+[debug]	2026-12-21 19:34:16.388848[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.388852[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 71
+[debug]	2026-12-21 19:34:16.388857[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.388861[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 72
+[debug]	2026-12-21 19:34:16.388865[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.388869[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 73
+[debug]	2026-12-21 19:34:16.388884[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.390045[Thread 0x00007209c7fff6c0]:Exported layer 72 print_z 14.6 Resident memory: 702MB; Shared memory: 222MB; Private memory: 480MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.391313[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.394719[Thread 0x0000720bc9ff96c0]:Exported layer 73 print_z 14.8 Resident memory: 702MB; Shared memory: 222MB; Private memory: 480MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.398302[Thread 0x00007209c7fff6c0]:Exported layer 74 print_z 15 Resident memory: 702MB; Shared memory: 222MB; Private memory: 480MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.403935[Thread 0x0000720bc9ff96c0]:Exported layer 75 print_z 15.2 Resident memory: 702MB; Shared memory: 222MB; Private memory: 480MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.405410[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 74
+[debug]	2026-12-21 19:34:16.405443[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.405451[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 75
+[debug]	2026-12-21 19:34:16.405457[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.405460[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 76
+[debug]	2026-12-21 19:34:16.405465[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.405468[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 77
+[debug]	2026-12-21 19:34:16.405479[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[info]	2026-12-21 19:34:16.407750[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.408148[Thread 0x0000720bcb3fe6c0]:Exported layer 76 print_z 15.4 Resident memory: 702MB; Shared memory: 222MB; Private memory: 480MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.411690[Thread 0x00007209c7fff6c0]:Exported layer 77 print_z 15.6 Resident memory: 703MB; Shared memory: 222MB; Private memory: 481MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.414785[Thread 0x0000720bcb3fe6c0]:Exported layer 78 print_z 15.8 Resident memory: 703MB; Shared memory: 222MB; Private memory: 481MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.417861[Thread 0x00007209c7fff6c0]:Exported layer 79 print_z 16 Resident memory: 703MB; Shared memory: 222MB; Private memory: 481MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.421381[Thread 0x0000720bca3fa6c0]:Exported layer 80 print_z 16.2 Resident memory: 703MB; Shared memory: 222MB; Private memory: 481MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.422083[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 78
+[debug]	2026-12-21 19:34:16.422115[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.422123[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 79
+[debug]	2026-12-21 19:34:16.422128[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.422131[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 80
+[debug]	2026-12-21 19:34:16.422135[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.422138[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 81
+[debug]	2026-12-21 19:34:16.422142[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.422145[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 82
+[debug]	2026-12-21 19:34:16.422148[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.424109[Thread 0x00007209c7fff6c0]:Exported layer 81 print_z 16.4 Resident memory: 703MB; Shared memory: 222MB; Private memory: 481MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.424321[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.427868[Thread 0x0000720bca3fa6c0]:Exported layer 82 print_z 16.6 Resident memory: 703MB; Shared memory: 222MB; Private memory: 481MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.430609[Thread 0x0000720bcb3fe6c0]:Exported layer 83 print_z 16.8 Resident memory: 703MB; Shared memory: 222MB; Private memory: 481MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.433263[Thread 0x0000720bcb7ff6c0]:Exported layer 84 print_z 17 Resident memory: 704MB; Shared memory: 222MB; Private memory: 482MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.435850[Thread 0x0000720bcb3fe6c0]:Exported layer 85 print_z 17.2 Resident memory: 704MB; Shared memory: 222MB; Private memory: 482MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.438465[Thread 0x0000720bcabfc6c0]:Exported layer 86 print_z 17.4 Resident memory: 704MB; Shared memory: 222MB; Private memory: 482MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.439046[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 83
+[debug]	2026-12-21 19:34:16.439070[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.439077[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 84
+[debug]	2026-12-21 19:34:16.439088[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.439091[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 85
+[debug]	2026-12-21 19:34:16.439096[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.439099[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 86
+[debug]	2026-12-21 19:34:16.439102[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.439105[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 87
+[debug]	2026-12-21 19:34:16.439109[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.439112[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 88
+[debug]	2026-12-21 19:34:16.439115[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[info]	2026-12-21 19:34:16.441279[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.442885[Thread 0x00007209c7fff6c0]:Exported layer 87 print_z 17.6 Resident memory: 704MB; Shared memory: 222MB; Private memory: 482MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.446004[Thread 0x0000720bcaffd6c0]:Exported layer 88 print_z 17.8 Resident memory: 704MB; Shared memory: 222MB; Private memory: 482MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.449008[Thread 0x0000720bcb3fe6c0]:Exported layer 89 print_z 18 Resident memory: 704MB; Shared memory: 222MB; Private memory: 482MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.454098[Thread 0x0000720bcaffd6c0]:Exported layer 90 print_z 18.2 Resident memory: 704MB; Shared memory: 222MB; Private memory: 482MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.455408[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 89
+[debug]	2026-12-21 19:34:16.455439[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.455447[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 90
+[debug]	2026-12-21 19:34:16.455456[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.455461[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 91
+[debug]	2026-12-21 19:34:16.455465[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.455469[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 92
+[debug]	2026-12-21 19:34:16.455473[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.457266[Thread 0x0000720bcb3fe6c0]:Exported layer 91 print_z 18.4 Resident memory: 704MB; Shared memory: 222MB; Private memory: 482MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.457589[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.460671[Thread 0x0000720bca7fb6c0]:Exported layer 92 print_z 18.6 Resident memory: 705MB; Shared memory: 222MB; Private memory: 483MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.464700[Thread 0x00007209c7fff6c0]:Exported layer 93 print_z 18.8 Resident memory: 705MB; Shared memory: 222MB; Private memory: 483MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.467725[Thread 0x0000720bca7fb6c0]:Exported layer 94 print_z 19 Resident memory: 705MB; Shared memory: 222MB; Private memory: 483MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.470775[Thread 0x00007209c7fff6c0]:Exported layer 95 print_z 19.2 Resident memory: 705MB; Shared memory: 222MB; Private memory: 483MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.472077[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 93
+[debug]	2026-12-21 19:34:16.472104[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.472110[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 94
+[debug]	2026-12-21 19:34:16.472116[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.472120[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 95
+[debug]	2026-12-21 19:34:16.472124[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.472127[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 96
+[debug]	2026-12-21 19:34:16.472131[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.472134[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 97
+[debug]	2026-12-21 19:34:16.472138[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.473489[Thread 0x0000720bca7fb6c0]:Exported layer 96 print_z 19.4 Resident memory: 705MB; Shared memory: 222MB; Private memory: 483MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.474321[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.476311[Thread 0x0000720bcabfc6c0]:Exported layer 97 print_z 19.6 Resident memory: 705MB; Shared memory: 222MB; Private memory: 483MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.480233[Thread 0x0000720bca7fb6c0]:Exported layer 98 print_z 19.8 Resident memory: 705MB; Shared memory: 222MB; Private memory: 483MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.483383[Thread 0x00007209c7fff6c0]:Exported layer 99 print_z 20 Resident memory: 705MB; Shared memory: 222MB; Private memory: 483MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.486134[Thread 0x0000720bcaffd6c0]:Exported layer 100 print_z 20.2 Resident memory: 706MB; Shared memory: 222MB; Private memory: 484MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.488831[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 98
+[debug]	2026-12-21 19:34:16.488866[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.488883[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 99
+[debug]	2026-12-21 19:34:16.488893[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.488897[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 100
+[debug]	2026-12-21 19:34:16.488901[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.488904[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 101
+[debug]	2026-12-21 19:34:16.488908[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.488912[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 102
+[debug]	2026-12-21 19:34:16.488916[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.488935[Thread 0x00007209c7fff6c0]:Exported layer 101 print_z 20.4 Resident memory: 706MB; Shared memory: 222MB; Private memory: 484MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.491144[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.492285[Thread 0x0000720bca7fb6c0]:Exported layer 102 print_z 20.6 Resident memory: 706MB; Shared memory: 222MB; Private memory: 484MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.495175[Thread 0x0000720bc9ff96c0]:Exported layer 103 print_z 20.8 Resident memory: 706MB; Shared memory: 222MB; Private memory: 484MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.498268[Thread 0x00007209c7fff6c0]:Exported layer 104 print_z 21 Resident memory: 706MB; Shared memory: 222MB; Private memory: 484MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.501318[Thread 0x0000720bca3fa6c0]:Exported layer 105 print_z 21.2 Resident memory: 706MB; Shared memory: 222MB; Private memory: 484MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.504447[Thread 0x00007209c7fff6c0]:Exported layer 106 print_z 21.4 Resident memory: 706MB; Shared memory: 222MB; Private memory: 484MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.505430[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 103
+[debug]	2026-12-21 19:34:16.505456[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.505462[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 104
+[debug]	2026-12-21 19:34:16.505467[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.505470[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 105
+[debug]	2026-12-21 19:34:16.505474[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.505477[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 106
+[debug]	2026-12-21 19:34:16.505480[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.505483[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 107
+[debug]	2026-12-21 19:34:16.505487[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.505490[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 108
+[debug]	2026-12-21 19:34:16.505494[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.507638[Thread 0x0000720bcabfc6c0]:Exported layer 107 print_z 21.6 Resident memory: 706MB; Shared memory: 222MB; Private memory: 484MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.507678[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.511729[Thread 0x00007209c7fff6c0]:Exported layer 108 print_z 21.8 Resident memory: 706MB; Shared memory: 222MB; Private memory: 484MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.515328[Thread 0x0000720bcabfc6c0]:Exported layer 109 print_z 22 Resident memory: 706MB; Shared memory: 222MB; Private memory: 484MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.518306[Thread 0x00007209c7fff6c0]:Exported layer 110 print_z 22.2 Resident memory: 707MB; Shared memory: 222MB; Private memory: 485MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.521397[Thread 0x0000720bcabfc6c0]:Exported layer 111 print_z 22.4 Resident memory: 707MB; Shared memory: 222MB; Private memory: 485MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.522304[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 109
+[debug]	2026-12-21 19:34:16.522337[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.522343[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 110
+[debug]	2026-12-21 19:34:16.522348[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.522352[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 111
+[debug]	2026-12-21 19:34:16.522356[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.522371[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 112
+[debug]	2026-12-21 19:34:16.522378[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.522381[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 113
+[debug]	2026-12-21 19:34:16.522385[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.524562[Thread 0x00007209c7fff6c0]:Exported layer 112 print_z 22.6 Resident memory: 707MB; Shared memory: 222MB; Private memory: 485MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.524947[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.528340[Thread 0x0000720bcb3fe6c0]:Exported layer 113 print_z 22.8 Resident memory: 707MB; Shared memory: 222MB; Private memory: 485MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.531743[Thread 0x0000720bc9ff96c0]:Exported layer 114 print_z 23 Resident memory: 707MB; Shared memory: 222MB; Private memory: 485MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.534815[Thread 0x0000720bcb3fe6c0]:Exported layer 115 print_z 23.2 Resident memory: 707MB; Shared memory: 222MB; Private memory: 485MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.537737[Thread 0x00007209c7fff6c0]:Exported layer 116 print_z 23.4 Resident memory: 707MB; Shared memory: 222MB; Private memory: 485MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.539090[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 114
+[debug]	2026-12-21 19:34:16.539149[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.539159[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 115
+[debug]	2026-12-21 19:34:16.539165[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.539170[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 116
+[debug]	2026-12-21 19:34:16.539174[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.539178[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 117
+[debug]	2026-12-21 19:34:16.539183[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.539187[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 118
+[debug]	2026-12-21 19:34:16.539192[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.541438[Thread 0x0000720bcb3fe6c0]:Exported layer 117 print_z 23.6 Resident memory: 707MB; Shared memory: 222MB; Private memory: 485MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.542300[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.544745[Thread 0x00007209c7fff6c0]:Exported layer 118 print_z 23.8 Resident memory: 707MB; Shared memory: 222MB; Private memory: 485MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.547920[Thread 0x0000720bcb3fe6c0]:Exported layer 119 print_z 24 Resident memory: 707MB; Shared memory: 222MB; Private memory: 485MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.551052[Thread 0x0000720bcabfc6c0]:Exported layer 120 print_z 24.2 Resident memory: 708MB; Shared memory: 222MB; Private memory: 486MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.554181[Thread 0x0000720bcb3fe6c0]:Exported layer 121 print_z 24.4 Resident memory: 708MB; Shared memory: 222MB; Private memory: 486MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.555428[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 119
+[debug]	2026-12-21 19:34:16.555456[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.555468[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 120
+[debug]	2026-12-21 19:34:16.555474[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.555479[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 121
+[debug]	2026-12-21 19:34:16.555483[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.555486[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 122
+[debug]	2026-12-21 19:34:16.555490[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.555502[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 123
+[debug]	2026-12-21 19:34:16.555506[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.557329[Thread 0x0000720bcb7ff6c0]:Exported layer 122 print_z 24.6 Resident memory: 708MB; Shared memory: 222MB; Private memory: 486MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.558054[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.559907[Thread 0x0000720bca3fa6c0]:Exported layer 123 print_z 24.8 Resident memory: 708MB; Shared memory: 222MB; Private memory: 486MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.562404[Thread 0x0000720bcaffd6c0]:Exported layer 124 print_z 25 Resident memory: 708MB; Shared memory: 222MB; Private memory: 486MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.564574[Thread 0x0000720bca3fa6c0]:Exported layer 125 print_z 25.2 Resident memory: 708MB; Shared memory: 222MB; Private memory: 486MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.566561[Thread 0x0000720bcaffd6c0]:Exported layer 126 print_z 25.4 Resident memory: 708MB; Shared memory: 222MB; Private memory: 486MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.568531[Thread 0x0000720bca3fa6c0]:Exported layer 127 print_z 25.6 Resident memory: 708MB; Shared memory: 222MB; Private memory: 486MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.570598[Thread 0x0000720bcabfc6c0]:Exported layer 128 print_z 25.8 Resident memory: 708MB; Shared memory: 222MB; Private memory: 486MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.572075[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 124
+[debug]	2026-12-21 19:34:16.572101[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.572107[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 125
+[debug]	2026-12-21 19:34:16.572112[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.572115[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 126
+[debug]	2026-12-21 19:34:16.572119[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.572123[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 127
+[debug]	2026-12-21 19:34:16.572126[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.572130[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 128
+[debug]	2026-12-21 19:34:16.572134[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.572137[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 129
+[debug]	2026-12-21 19:34:16.572141[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.572144[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 130
+[debug]	2026-12-21 19:34:16.572153[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.572656[Thread 0x0000720bca3fa6c0]:Exported layer 129 print_z 26 Resident memory: 708MB; Shared memory: 222MB; Private memory: 486MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.574350[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.574664[Thread 0x00007209c7fff6c0]:Exported layer 130 print_z 26.2 Resident memory: 708MB; Shared memory: 222MB; Private memory: 486MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.576251[Thread 0x0000720bca7fb6c0]:Exported layer 131 print_z 26.4 Resident memory: 708MB; Shared memory: 222MB; Private memory: 486MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.578004[Thread 0x0000720bcb3fe6c0]:Exported layer 132 print_z 26.6 Resident memory: 708MB; Shared memory: 222MB; Private memory: 486MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.579948[Thread 0x0000720bca7fb6c0]:Exported layer 133 print_z 26.8 Resident memory: 708MB; Shared memory: 222MB; Private memory: 486MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.581523[Thread 0x0000720bcabfc6c0]:Exported layer 134 print_z 27 Resident memory: 708MB; Shared memory: 222MB; Private memory: 486MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.582741[Thread 0x0000720bc9ff96c0]:Exported layer 135 print_z 27.2 Resident memory: 709MB; Shared memory: 222MB; Private memory: 486MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.584121[Thread 0x00007209c7fff6c0]:Exported layer 136 print_z 27.4 Resident memory: 709MB; Shared memory: 222MB; Private memory: 486MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.585203[Thread 0x0000720bc9ff96c0]:Exported layer 137 print_z 27.6 Resident memory: 709MB; Shared memory: 222MB; Private memory: 487MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.586215[Thread 0x00007209c7fff6c0]:Exported layer 138 print_z 27.8 Resident memory: 709MB; Shared memory: 222MB; Private memory: 487MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.587214[Thread 0x0000720bc9ff96c0]:Exported layer 139 print_z 28 Resident memory: 709MB; Shared memory: 222MB; Private memory: 487MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.588175[Thread 0x00007209c7fff6c0]:Exported layer 140 print_z 28.2 Resident memory: 709MB; Shared memory: 222MB; Private memory: 487MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.588737[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 131
+[debug]	2026-12-21 19:34:16.588759[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.588764[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 132
+[debug]	2026-12-21 19:34:16.588769[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.588773[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 133
+[debug]	2026-12-21 19:34:16.588777[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.588780[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 134
+[debug]	2026-12-21 19:34:16.588783[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.588786[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 135
+[debug]	2026-12-21 19:34:16.588790[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.588793[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 136
+[debug]	2026-12-21 19:34:16.588796[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.588799[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 137
+[debug]	2026-12-21 19:34:16.588812[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.588815[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 138
+[debug]	2026-12-21 19:34:16.588825[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.588830[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 139
+[debug]	2026-12-21 19:34:16.588834[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.588837[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 140
+[debug]	2026-12-21 19:34:16.588841[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.588844[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 141
+[debug]	2026-12-21 19:34:16.588848[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.588851[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 142
+[debug]	2026-12-21 19:34:16.588854[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.589241[Thread 0x0000720bc9ff96c0]:Exported layer 141 print_z 28.4 Resident memory: 709MB; Shared memory: 222MB; Private memory: 487MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.590316[Thread 0x00007209c7fff6c0]:Exported layer 142 print_z 28.6 Resident memory: 709MB; Shared memory: 222MB; Private memory: 487MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.591006[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.591342[Thread 0x0000720bc9ff96c0]:Exported layer 143 print_z 28.8 Resident memory: 709MB; Shared memory: 222MB; Private memory: 487MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.592380[Thread 0x0000720bcb7ff6c0]:Exported layer 144 print_z 29 Resident memory: 709MB; Shared memory: 222MB; Private memory: 487MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.593472[Thread 0x0000720bc9ff96c0]:Exported layer 145 print_z 29.2 Resident memory: 709MB; Shared memory: 222MB; Private memory: 487MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.594694[Thread 0x00007209c7fff6c0]:Exported layer 146 print_z 29.4 Resident memory: 709MB; Shared memory: 222MB; Private memory: 487MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.595977[Thread 0x0000720bcaffd6c0]:Exported layer 147 print_z 29.6 Resident memory: 709MB; Shared memory: 222MB; Private memory: 487MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.597063[Thread 0x00007209c7fff6c0]:Exported layer 148 print_z 29.8 Resident memory: 709MB; Shared memory: 222MB; Private memory: 487MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.598220[Thread 0x0000720bca3fa6c0]:Exported layer 149 print_z 30 Resident memory: 709MB; Shared memory: 222MB; Private memory: 487MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.599632[Thread 0x00007209c7fff6c0]:Exported layer 150 print_z 30.2 Resident memory: 709MB; Shared memory: 222MB; Private memory: 487MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.601156[Thread 0x0000720bcb3fe6c0]:Exported layer 151 print_z 30.4 Resident memory: 709MB; Shared memory: 222MB; Private memory: 487MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.602751[Thread 0x0000720bcabfc6c0]:Exported layer 152 print_z 30.6 Resident memory: 709MB; Shared memory: 222MB; Private memory: 487MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.604111[Thread 0x0000720bcb3fe6c0]:Exported layer 153 print_z 30.8 Resident memory: 709MB; Shared memory: 222MB; Private memory: 487MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.605422[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 143
+[debug]	2026-12-21 19:34:16.605449[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.605455[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 144
+[debug]	2026-12-21 19:34:16.605460[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.605463[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 145
+[debug]	2026-12-21 19:34:16.605467[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.605470[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 146
+[debug]	2026-12-21 19:34:16.605473[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.605476[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 147
+[debug]	2026-12-21 19:34:16.605480[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.605482[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 148
+[debug]	2026-12-21 19:34:16.605486[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.605488[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 149
+[debug]	2026-12-21 19:34:16.605499[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.605502[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 150
+[debug]	2026-12-21 19:34:16.605505[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.605508[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 151
+[debug]	2026-12-21 19:34:16.605511[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.605514[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 152
+[debug]	2026-12-21 19:34:16.605517[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.605520[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 153
+[debug]	2026-12-21 19:34:16.605523[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.605526[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 154
+[debug]	2026-12-21 19:34:16.605530[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.605533[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 155
+[debug]	2026-12-21 19:34:16.605537[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.605530[Thread 0x0000720bca7fb6c0]:Exported layer 154 print_z 31 Resident memory: 709MB; Shared memory: 222MB; Private memory: 487MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.607191[Thread 0x00007209c7fff6c0]:Exported layer 155 print_z 31.2 Resident memory: 709MB; Shared memory: 222MB; Private memory: 487MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.608446[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.608599[Thread 0x0000720bcabfc6c0]:Exported layer 156 print_z 31.4 Resident memory: 713MB; Shared memory: 222MB; Private memory: 491MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.609958[Thread 0x0000720bcb7ff6c0]:Exported layer 157 print_z 31.6 Resident memory: 717MB; Shared memory: 222MB; Private memory: 495MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.611727[Thread 0x0000720bcabfc6c0]:Exported layer 158 print_z 31.8 Resident memory: 722MB; Shared memory: 222MB; Private memory: 500MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.613698[Thread 0x0000720bcb7ff6c0]:Exported layer 159 print_z 32 Resident memory: 728MB; Shared memory: 222MB; Private memory: 506MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.615452[Thread 0x0000720bcabfc6c0]:Exported layer 160 print_z 32.2 Resident memory: 728MB; Shared memory: 222MB; Private memory: 506MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.616601[Thread 0x00007209c7fff6c0]:Exported layer 161 print_z 32.4 Resident memory: 728MB; Shared memory: 222MB; Private memory: 506MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.617813[Thread 0x0000720bcb3fe6c0]:Exported layer 162 print_z 32.6 Resident memory: 728MB; Shared memory: 222MB; Private memory: 506MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.619062[Thread 0x00007209c7fff6c0]:Exported layer 163 print_z 32.8 Resident memory: 728MB; Shared memory: 222MB; Private memory: 506MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.620275[Thread 0x0000720bca7fb6c0]:Exported layer 164 print_z 33 Resident memory: 728MB; Shared memory: 222MB; Private memory: 506MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.621352[Thread 0x00007209c7fff6c0]:Exported layer 165 print_z 33.2 Resident memory: 728MB; Shared memory: 222MB; Private memory: 506MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.622052[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 156
+[debug]	2026-12-21 19:34:16.622073[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.622079[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 157
+[debug]	2026-12-21 19:34:16.622084[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.622087[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 158
+[debug]	2026-12-21 19:34:16.622091[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.622094[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 159
+[debug]	2026-12-21 19:34:16.622097[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.622100[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 160
+[debug]	2026-12-21 19:34:16.622104[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.622107[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 161
+[debug]	2026-12-21 19:34:16.622110[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.622113[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 162
+[debug]	2026-12-21 19:34:16.622116[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.622119[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 163
+[debug]	2026-12-21 19:34:16.622122[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.622125[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 164
+[debug]	2026-12-21 19:34:16.622129[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.622132[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 165
+[debug]	2026-12-21 19:34:16.622135[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.622138[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 166
+[debug]	2026-12-21 19:34:16.622151[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.622155[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 167
+[debug]	2026-12-21 19:34:16.622159[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.622501[Thread 0x0000720bca7fb6c0]:Exported layer 166 print_z 33.4 Resident memory: 728MB; Shared memory: 222MB; Private memory: 506MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.623511[Thread 0x00007209c7fff6c0]:Exported layer 167 print_z 33.6 Resident memory: 728MB; Shared memory: 222MB; Private memory: 506MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.624455[Thread 0x0000720bca3fa6c0]:Exported layer 168 print_z 33.8 Resident memory: 728MB; Shared memory: 222MB; Private memory: 506MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.624499[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.625366[Thread 0x00007209c7fff6c0]:Exported layer 169 print_z 34 Resident memory: 728MB; Shared memory: 222MB; Private memory: 506MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.626448[Thread 0x0000720bcabfc6c0]:Exported layer 170 print_z 34.2 Resident memory: 729MB; Shared memory: 222MB; Private memory: 506MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.627816[Thread 0x00007209c7fff6c0]:Exported layer 171 print_z 34.4 Resident memory: 729MB; Shared memory: 222MB; Private memory: 506MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.628938[Thread 0x0000720bcabfc6c0]:Exported layer 172 print_z 34.6 Resident memory: 729MB; Shared memory: 222MB; Private memory: 507MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.630013[Thread 0x00007209c7fff6c0]:Exported layer 173 print_z 34.8 Resident memory: 729MB; Shared memory: 222MB; Private memory: 507MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.631176[Thread 0x0000720bcabfc6c0]:Exported layer 174 print_z 35 Resident memory: 729MB; Shared memory: 222MB; Private memory: 507MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.632256[Thread 0x00007209c7fff6c0]:Exported layer 175 print_z 35.2 Resident memory: 729MB; Shared memory: 222MB; Private memory: 507MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.633703[Thread 0x0000720bcabfc6c0]:Exported layer 176 print_z 35.4 Resident memory: 729MB; Shared memory: 222MB; Private memory: 507MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.636193[Thread 0x00007209c7fff6c0]:Exported layer 177 print_z 35.6 Resident memory: 729MB; Shared memory: 222MB; Private memory: 507MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.638799[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 168
+[debug]	2026-12-21 19:34:16.638836[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.638843[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 169
+[debug]	2026-12-21 19:34:16.638848[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.638852[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 170
+[debug]	2026-12-21 19:34:16.638856[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.638859[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 171
+[debug]	2026-12-21 19:34:16.638863[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.638866[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 172
+[debug]	2026-12-21 19:34:16.638870[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.638836[Thread 0x0000720bcabfc6c0]:Exported layer 178 print_z 35.8 Resident memory: 729MB; Shared memory: 222MB; Private memory: 507MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.638891[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 173
+[debug]	2026-12-21 19:34:16.638916[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.638920[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 174
+[debug]	2026-12-21 19:34:16.638924[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.638927[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 175
+[debug]	2026-12-21 19:34:16.638931[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.638934[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 176
+[debug]	2026-12-21 19:34:16.638938[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.638941[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 177
+[debug]	2026-12-21 19:34:16.638944[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.638947[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 178
+[debug]	2026-12-21 19:34:16.638951[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.638956[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 179
+[debug]	2026-12-21 19:34:16.638962[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.638967[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 180
+[debug]	2026-12-21 19:34:16.638973[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.640378[Thread 0x00007209c7fff6c0]:Exported layer 179 print_z 36 Resident memory: 729MB; Shared memory: 222MB; Private memory: 507MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.641358[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.641924[Thread 0x0000720bca3fa6c0]:Exported layer 180 print_z 36.2 Resident memory: 729MB; Shared memory: 222MB; Private memory: 507MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.643427[Thread 0x00007209c7fff6c0]:Exported layer 181 print_z 36.4 Resident memory: 729MB; Shared memory: 222MB; Private memory: 507MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.645073[Thread 0x0000720bca3fa6c0]:Exported layer 182 print_z 36.6 Resident memory: 729MB; Shared memory: 222MB; Private memory: 507MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.645849[Thread 0x00007209c7fff6c0]:Exported layer 183 print_z 36.8 Resident memory: 729MB; Shared memory: 222MB; Private memory: 507MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.646831[Thread 0x0000720bc9ff96c0]:Exported layer 184 print_z 37 Resident memory: 729MB; Shared memory: 222MB; Private memory: 507MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.648349[Thread 0x00007209c7fff6c0]:Exported layer 185 print_z 37.2 Resident memory: 729MB; Shared memory: 222MB; Private memory: 507MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.650413[Thread 0x0000720bc9ff96c0]:Exported layer 186 print_z 37.4 Resident memory: 729MB; Shared memory: 222MB; Private memory: 507MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.652543[Thread 0x00007209c7fff6c0]:Exported layer 187 print_z 37.6 Resident memory: 729MB; Shared memory: 222MB; Private memory: 507MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.654577[Thread 0x0000720bc9ff96c0]:Exported layer 188 print_z 37.8 Resident memory: 729MB; Shared memory: 222MB; Private memory: 507MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.655531[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 181
+[debug]	2026-12-21 19:34:16.655578[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.655585[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 182
+[debug]	2026-12-21 19:34:16.655590[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.655594[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 183
+[debug]	2026-12-21 19:34:16.655598[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.655601[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 184
+[debug]	2026-12-21 19:34:16.655605[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.655608[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 185
+[debug]	2026-12-21 19:34:16.655612[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.655615[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 186
+[debug]	2026-12-21 19:34:16.655619[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.655622[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 187
+[debug]	2026-12-21 19:34:16.655626[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.655629[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 188
+[debug]	2026-12-21 19:34:16.655633[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.655636[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 189
+[debug]	2026-12-21 19:34:16.655640[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.655643[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 190
+[debug]	2026-12-21 19:34:16.655647[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.656871[Thread 0x00007209c7fff6c0]:Exported layer 189 print_z 38 Resident memory: 730MB; Shared memory: 222MB; Private memory: 507MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.658108[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.658559[Thread 0x0000720bcaffd6c0]:Exported layer 190 print_z 38.2 Resident memory: 730MB; Shared memory: 222MB; Private memory: 508MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.661140[Thread 0x00007209c7fff6c0]:Exported layer 191 print_z 38.4 Resident memory: 730MB; Shared memory: 222MB; Private memory: 508MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.664053[Thread 0x0000720bcaffd6c0]:Exported layer 192 print_z 38.6 Resident memory: 730MB; Shared memory: 222MB; Private memory: 508MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.667420[Thread 0x00007209c7fff6c0]:Exported layer 193 print_z 38.8 Resident memory: 730MB; Shared memory: 222MB; Private memory: 508MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.670081[Thread 0x0000720bcabfc6c0]:Exported layer 194 print_z 39 Resident memory: 730MB; Shared memory: 222MB; Private memory: 508MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.673593[Thread 0x00007209c7fff6c0]:Exported layer 195 print_z 39.2 Resident memory: 730MB; Shared memory: 222MB; Private memory: 508MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.673747[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 191
+[debug]	2026-12-21 19:34:16.673791[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.673803[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 192
+[debug]	2026-12-21 19:34:16.673813[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.673820[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 193
+[debug]	2026-12-21 19:34:16.673828[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.673834[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 194
+[debug]	2026-12-21 19:34:16.673842[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.674641[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 195
+[debug]	2026-12-21 19:34:16.674669[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.674678[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 196
+[debug]	2026-12-21 19:34:16.674688[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.674694[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 197
+[debug]	2026-12-21 19:34:16.674703[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.677023[Thread 0x0000720bcaffd6c0]:Exported layer 196 print_z 39.4 Resident memory: 730MB; Shared memory: 222MB; Private memory: 508MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.679028[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.680381[Thread 0x0000720bcabfc6c0]:Exported layer 197 print_z 39.6 Resident memory: 730MB; Shared memory: 222MB; Private memory: 508MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.684903[Thread 0x0000720bcaffd6c0]:Exported layer 198 print_z 39.8 Resident memory: 730MB; Shared memory: 222MB; Private memory: 508MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.688993[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 198
+[debug]	2026-12-21 19:34:16.689056[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.689066[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 199
+[debug]	2026-12-21 19:34:16.689076[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.689083[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 200
+[trace]	2026-12-21 19:34:16.689021[Thread 0x0000720bca7fb6c0]:Exported layer 199 print_z 40 Resident memory: 730MB; Shared memory: 222MB; Private memory: 508MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.689091[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.691414[Thread 0x0000720bcb3fe6c0]:Exported layer 200 print_z 40.2 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.692807[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.693355[Thread 0x0000720bca7fb6c0]:Exported layer 201 print_z 40.4 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.695073[Thread 0x00007209c7fff6c0]:Exported layer 202 print_z 40.6 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.697456[Thread 0x0000720bca7fb6c0]:Exported layer 203 print_z 40.8 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.699187[Thread 0x00007209c7fff6c0]:Exported layer 204 print_z 41 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.701212[Thread 0x0000720bcb3fe6c0]:Exported layer 205 print_z 41.2 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.703124[Thread 0x0000720bc9ff96c0]:Exported layer 206 print_z 41.4 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.704920[Thread 0x0000720bcb3fe6c0]:Exported layer 207 print_z 41.6 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 730MB
+[debug]	2026-12-21 19:34:16.705564[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 201
+[debug]	2026-12-21 19:34:16.705602[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.705610[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 202
+[debug]	2026-12-21 19:34:16.705616[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.705620[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 203
+[debug]	2026-12-21 19:34:16.705624[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.705628[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 204
+[debug]	2026-12-21 19:34:16.705632[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.705635[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 205
+[debug]	2026-12-21 19:34:16.705640[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.705643[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 206
+[debug]	2026-12-21 19:34:16.705647[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.705651[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 207
+[debug]	2026-12-21 19:34:16.705655[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.705658[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 208
+[debug]	2026-12-21 19:34:16.705662[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.705666[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 209
+[debug]	2026-12-21 19:34:16.705670[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.706478[Thread 0x0000720bc9ff96c0]:Exported layer 208 print_z 41.8 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.707896[Thread 0x00007209c7fff6c0]:Exported layer 209 print_z 42 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 730MB
+[info]	2026-12-21 19:34:16.708420[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.709205[Thread 0x0000720bc9ff96c0]:Exported layer 210 print_z 42.2 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.710477[Thread 0x00007209c7fff6c0]:Exported layer 211 print_z 42.4 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.712206[Thread 0x0000720bcabfc6c0]:Exported layer 212 print_z 42.6 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.713068[Thread 0x00007209c7fff6c0]:Exported layer 213 print_z 42.8 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.713718[Thread 0x0000720bcabfc6c0]:Exported layer 214 print_z 43 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.714247[Thread 0x0000720bcb7ff6c0]:Exported layer 215 print_z 43.2 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.714823[Thread 0x00007209c7fff6c0]:Exported layer 216 print_z 43.4 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 730MB
+[trace]	2026-12-21 19:34:16.715315[Thread 0x0000720bca3fa6c0]:Exported layer 217 print_z 43.6 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 731MB
+[trace]	2026-12-21 19:34:16.715982[Thread 0x0000720bcaffd6c0]:Exported layer 218 print_z 43.8 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 731MB
+[trace]	2026-12-21 19:34:16.716440[Thread 0x00007209c7fff6c0]:Exported layer 219 print_z 44 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 731MB
+[trace]	2026-12-21 19:34:16.716943[Thread 0x0000720bca3fa6c0]:Exported layer 220 print_z 44.2 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 731MB
+[trace]	2026-12-21 19:34:16.717355[Thread 0x0000720bc9ff96c0]:Exported layer 221 print_z 44.4 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 731MB
+[trace]	2026-12-21 19:34:16.717743[Thread 0x00007209c7fff6c0]:Exported layer 222 print_z 44.6 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 731MB
+[trace]	2026-12-21 19:34:16.718175[Thread 0x0000720bca3fa6c0]:Exported layer 223 print_z 44.8 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 731MB
+[trace]	2026-12-21 19:34:16.718659[Thread 0x0000720bc9ff96c0]:Exported layer 224 print_z 45 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 731MB
+[trace]	2026-12-21 19:34:16.719120[Thread 0x00007209c7fff6c0]:Exported layer 225 print_z 45.2 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 731MB
+[trace]	2026-12-21 19:34:16.719656[Thread 0x0000720bcb3fe6c0]:Exported layer 226 print_z 45.4 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 731MB
+[trace]	2026-12-21 19:34:16.720122[Thread 0x0000720bc9ff96c0]:Exported layer 227 print_z 45.6 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 731MB
+[trace]	2026-12-21 19:34:16.720567[Thread 0x00007209c7fff6c0]:Exported layer 228 print_z 45.8 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 731MB
+[trace]	2026-12-21 19:34:16.721019[Thread 0x0000720bcb3fe6c0]:Exported layer 229 print_z 46 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 731MB
+[trace]	2026-12-21 19:34:16.721440[Thread 0x00007209c7fff6c0]:Exported layer 230 print_z 46.2 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 731MB
+[trace]	2026-12-21 19:34:16.721872[Thread 0x0000720bcb3fe6c0]:Exported layer 231 print_z 46.4 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 731MB
+[debug]	2026-12-21 19:34:16.722229[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 210
+[debug]	2026-12-21 19:34:16.722263[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722273[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 211
+[debug]	2026-12-21 19:34:16.722283[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722289[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 212
+[debug]	2026-12-21 19:34:16.722307[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722315[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 213
+[debug]	2026-12-21 19:34:16.722323[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722328[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 214
+[debug]	2026-12-21 19:34:16.722335[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722340[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 215
+[debug]	2026-12-21 19:34:16.722347[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722352[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 216
+[debug]	2026-12-21 19:34:16.722358[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722363[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 217
+[trace]	2026-12-21 19:34:16.722338[Thread 0x00007209c7fff6c0]:Exported layer 232 print_z 46.6 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 731MB
+[debug]	2026-12-21 19:34:16.722370[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722376[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 218
+[debug]	2026-12-21 19:34:16.722383[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722389[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 219
+[debug]	2026-12-21 19:34:16.722396[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722401[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 220
+[debug]	2026-12-21 19:34:16.722407[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722412[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 221
+[debug]	2026-12-21 19:34:16.722418[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722423[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 222
+[debug]	2026-12-21 19:34:16.722430[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722435[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 223
+[debug]	2026-12-21 19:34:16.722442[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722447[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 224
+[debug]	2026-12-21 19:34:16.722454[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722459[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 225
+[debug]	2026-12-21 19:34:16.722466[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722471[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 226
+[debug]	2026-12-21 19:34:16.722478[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722484[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 227
+[debug]	2026-12-21 19:34:16.722490[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722500[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 228
+[debug]	2026-12-21 19:34:16.722508[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722513[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 229
+[debug]	2026-12-21 19:34:16.722519[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722524[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 230
+[debug]	2026-12-21 19:34:16.722531[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722535[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 231
+[debug]	2026-12-21 19:34:16.722542[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722547[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 232
+[debug]	2026-12-21 19:34:16.722553[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722558[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 233
+[debug]	2026-12-21 19:34:16.722565[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.722570[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 234
+[debug]	2026-12-21 19:34:16.722576[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[trace]	2026-12-21 19:34:16.722807[Thread 0x0000720bcb3fe6c0]:Exported layer 233 print_z 46.8 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 731MB
+[trace]	2026-12-21 19:34:16.723258[Thread 0x00007209c7fff6c0]:Exported layer 234 print_z 47 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 731MB
+[trace]	2026-12-21 19:34:16.723722[Thread 0x0000720bcb3fe6c0]:Exported layer 235 print_z 47.2 Resident memory: 731MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 731MB
+[trace]	2026-12-21 19:34:16.724179[Thread 0x00007209c7fff6c0]:Exported layer 236 print_z 47.4 Resident memory: 732MB; Shared memory: 222MB; Private memory: 509MB; Peak memory usage: 731MB
+[trace]	2026-12-21 19:34:16.724648[Thread 0x0000720bcb3fe6c0]:Exported layer 237 print_z 47.6 Resident memory: 732MB; Shared memory: 222MB; Private memory: 510MB; Peak memory usage: 731MB
+[trace]	2026-12-21 19:34:16.725108[Thread 0x00007209c7fff6c0]:Exported layer 238 print_z 47.8 Resident memory: 732MB; Shared memory: 222MB; Private memory: 510MB; Peak memory usage: 731MB
+[info]	2026-12-21 19:34:16.726095[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[trace]	2026-12-21 19:34:16.726595[Thread 0x0000720bcabfc6c0]:Exported layer 239 print_z 48 Resident memory: 732MB; Shared memory: 222MB; Private memory: 510MB; Peak memory usage: 731MB
+[debug]	2026-12-21 19:34:16.728319[Thread 0x00007209c7fff6c0]:Start processing gcode,  Resident memory: 732MB; Shared memory: 222MB; Private memory: 510MB; Peak memory usage: 731MB
+[debug]	2026-12-21 19:34:16.738935[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 235
+[debug]	2026-12-21 19:34:16.738998[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.739010[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 236
+[debug]	2026-12-21 19:34:16.739019[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.739025[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 237
+[debug]	2026-12-21 19:34:16.739032[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.739047[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 238
+[debug]	2026-12-21 19:34:16.739056[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.739061[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 239
+[debug]	2026-12-21 19:34:16.739068[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[debug]	2026-12-21 19:34:16.739074[Thread 0x0000720be4bef9c0]:on_slicing_update: event_type 10524, percent 80, text Slicing plate 1: Generating G-code: layer 240
+[debug]	2026-12-21 19:34:16.739081[Thread 0x0000720be4bef9c0]:on_slicing_updateexit.
+[info]	2026-12-21 19:34:16.742815[Thread 0x0000720be4bef9c0]:update_values_to_printer_extruders, Line 11694: extruder_count 1, extruder_nozzle_volume_count 1
+[debug]	2026-12-21 19:34:16.766353[Thread 0x00007209c7fff6c0]:update_slice_warnings: Check HRC: filament:0, hrc=3, extruder:0, hrc:85
+[debug]	2026-12-21 19:34:16.766400[Thread 0x00007209c7fff6c0]:Finished processing gcode to /tmp/orcaslicer_1000/orcaslicer_model/Mon_Dec_21/19_33_56#2#7/Metadata/.2.0.gcode.tmp 
+[info]	2026-12-21 19:34:16.766416[Thread 0x00007209c7fff6c0]:rename_file from /tmp/orcaslicer_1000/orcaslicer_model/Mon_Dec_21/19_33_56#2#7/Metadata/.2.0.gcode.tmp to /tmp/orcaslicer_1000/orcaslicer_model/Mon_Dec_21/19_33_56#2#7/Metadata/.2.0.gcode successfully
+[info]	2026-12-21 19:34:16.766422[Thread 0x00007209c7fff6c0]:Exporting G-code finished Resident memory: 738MB; Shared memory: 222MB; Private memory: 516MB; Peak memory usage: 740MB

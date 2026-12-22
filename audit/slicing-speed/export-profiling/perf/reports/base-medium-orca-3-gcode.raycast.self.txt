@@ -1,0 +1,20 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 1K of event 'cpu/cycles/P' (time slices: 462619.808392,462620.248922)
+# Event count (approx.): 3812411593
+#
+# Overhead  Symbol                                                                                                                                                                                                                                                                                                                                                                                              
+# ........  ....................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    93.06%  [.] bool Slic3r::AABBTreeIndirect::detail::intersect_ray_recursive_first_hit<Slic3r::AABBTreeIndirect::detail::RayIntersector<Eigen::Matrix<float, 3, 1, 2, 3, 1>, Eigen::Matrix<int, 3, 1, 2, 3, 1>, Slic3r::AABBTreeIndirect::Tree<3, float>, Eigen::Matrix<double, 3, 1, 2, 3, 1> >, double>(Slic3r::AABBTreeIndirect::detail::RayIntersector<Eigen::Matrix<float, 3, 1, 2, 3, 1>, Eigen::Matrix<
+     5.22%  [.] std::enable_if<std::is_same<Eigen::Matrix<double, 3, 1, 2, 3, 1>::Scalar, double>::value&&std::is_same<Eigen::CwiseUnaryOp<Eigen::internal::core_cast_op<float, double>, Eigen::Matrix<float, 3, 1, 2, 3, 1> const>::Scalar, double>::value, bool>::type Slic3r::AABBTreeIndirect::detail::intersect_triangle<Eigen::Matrix<double, 3, 1, 2, 3, 1>, Eigen::CwiseUnaryOp<Eigen::internal::core_ca
+     0.71%  [.] Slic3r::its_face_normal(indexed_triangle_set const&, int)                                                                                                                                                                                                                                                                                                                                       
+     0.52%  [.] tbb::detail::d1::start_for<tbb::detail::d1::blocked_range<unsigned long>, Slic3r::SeamPlacerImpl::raycast_visibility(Slic3r::AABBTreeIndirect::Tree<3, float> const&, indexed_triangle_set const&, Slic3r::TriangleSetSamples const&, unsigned long, Slic3r::SeamPosition)::$_0, tbb::detail::d1::auto_partitioner const>::run_body(tbb::detail::d1::blocked_range<unsigned long>&)             
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

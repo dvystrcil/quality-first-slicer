@@ -3,6 +3,7 @@
 
     run_gui.py WORKDIR [--reps 5] [--models small,medium,large] [--slicers orca,prusa]
                [--modes first,gcode] [--log-level trace] [--orca-set KIND:KEY=VALUE ...] [--variant NAME]
+               [--perf gcode]
 
 Drives the Flatpak GUIs (com.orcaslicer.OrcaSlicer, com.prusa3d.PrusaSlicer) on a private headless
 display (gamescope's Xwayland, GPU-rendered) with keyboard and mouse events sent through XTEST. For every model and rep it starts a fresh GUI with
@@ -34,6 +35,9 @@ write inside it (export_phases). With --log-level trace the split includes the p
     run_gui.py W --slicers orca --modes first,gcode --log-level trace \\
         --orca-set process:reduce_crossing_wall=0 --variant no-avoid-crossing
 Overrides land in the seed datadir, which is made once per WORKDIR: use one WORKDIR per variant.
+--perf MODES runs perf record (DWARF call graphs) on the slicer's own process around those slices
+and names the data file in the row (perf_data, perf_rc); perf_report.py turns it into text. perf adds
+overhead, so time profiled runs apart from timed ones. PERF picks the perf binary.
 
 The owner's profiles are not touched: each GUI gets a fresh --datadir under WORKDIR, made from the
 Neptune 4 Pro presets (Orca: FIXTURES, the gpu-batch-docker fixture; Prusa: the study's
@@ -431,8 +435,20 @@ class Gui:
         self.win = self.screen.main_window(self.slicer)
         return t is not None and self.win is not None
 
-    def slice(self, timeout):
+    def slice(self, timeout, perf_out=None):
+        """One Ctrl+R. With perf_out, perf record runs on the slicer's process from just before the
+        key press until the G-code (and Orca's preview) is done; self.perf is then its result."""
         self.screen.move(self.win, *self.canvas)
+        rec, self.perf = None, None
+        if perf_out:
+            pid = app_pid(self.slicer, [(p, os.readlink(f"/proc/{p}/exe")) for p in self.sandbox_pids()
+                                        if os.path.exists(f"/proc/{p}/exe")])
+            if pid is None:
+                raise RuntimeError("no slicer process to profile")
+            rec = PerfRecorder(pid, perf_out, perf=os.environ.get("PERF", "perf"))
+            if not rec.wait_started():
+                self.perf = {"perf_data": None, "perf_rc": rec.stop()}
+                raise RuntimeError(f"perf record did not start: see {perf_out.with_suffix('.log')}")
         self.lines()  # drop everything logged before the key press
         key_t = time.time()
         self.screen.key("ctrl+r")
@@ -442,6 +458,8 @@ class Gui:
         preview_t = None
         if self.slicer == "orca" and end_t is not None:
             preview_t, _ = self.wait_for(ORCA_PREVIEW, 30)
+        if rec:
+            self.perf = {"perf_data": perf_out.name, "perf_rc": rec.stop(), "perf_clock_offset": rec.clock_offset}
         return key_t, start_t, end_t, preview_t, steps, self.gcode(got), export_phases(got)
 
     def gcode(self, got):
@@ -547,6 +565,57 @@ def export_phases(lines):
             "generate_ms": ms(t0, p0), "finalize_ms": ms(p0, p1), "write_ms": ms(p1, end), "layers": len(layer_t)}
 
 
+APP_BIN = {"orca": "orca-slicer", "prusa": "prusa-slicer"}
+
+
+def app_pid(slicer, procs):
+    """The slicer's own process among (pid, exe) pairs (exe as /proc/PID/exe reads, inside the
+    sandbox): not bwrap, not WebKit's helpers. The lowest pid when there are several; None for none."""
+    pids = [int(p) for p, exe in procs if Path(exe).name == APP_BIN[slicer]]
+    return str(min(pids)) if pids else None
+
+
+def perf_cmd(pid, out, perf="perf", freq=999):
+    """perf record attached to pid until SIGINT. DWARF call graphs: the Flathub builds have .eh_frame,
+    and nothing says they keep frame pointers. Sample times are CLOCK_MONOTONIC (this kernel refuses
+    CLOCK_REALTIME for perf events: "wrong clockid"); PerfRecorder.clock_offset converts them to the
+    log's wall clock, so perf_report.py can cut the record into export phases."""
+    return [perf, "record", "-F", str(freq), "--call-graph", "dwarf,16384", "-k", "CLOCK_MONOTONIC",
+            "-p", str(pid), "-o", str(out)]
+
+
+class PerfRecorder:
+    """perf record on one process; its output goes to OUT and its messages to OUT with .log."""
+
+    def __init__(self, pid, out, perf="perf", freq=999):
+        self.out = Path(out)
+        self.clock_offset = time.time() - time.monotonic()  # wall clock - CLOCK_MONOTONIC, in seconds
+        self.proc = subprocess.Popen(perf_cmd(pid, self.out, perf, freq), stdout=open(self.out.with_suffix(".log"), "w"),
+                                     stderr=subprocess.STDOUT, start_new_session=True)
+
+    def wait_started(self, timeout=10):
+        """True once perf has made its output file (it does so when it has attached) and still runs."""
+        t_end = time.time() + timeout
+        while time.time() < t_end:
+            if self.proc.poll() is not None:
+                return False
+            if self.out.exists():
+                return True
+            time.sleep(0.05)
+        return False
+
+    def stop(self, timeout=300):
+        """SIGINT, then wait for perf to write its data; perf's exit code. perf record writes its data
+        and then re-raises the SIGINT, so -2 (killed by SIGINT) is its normal exit here."""
+        if self.proc.poll() is None:
+            self.proc.send_signal(signal.SIGINT)
+        try:
+            return self.proc.wait(timeout)
+        except subprocess.TimeoutExpired:
+            self.proc.kill()
+            return self.proc.wait()
+
+
 SET_KINDS = ("machine", "process", "filament")
 
 
@@ -610,10 +679,16 @@ def main(argv):
     ap.add_argument("--orca-set", action="append", default=[], metavar="KIND:KEY=VALUE",
                     help="change one option in the copied Orca preset of KIND (machine, process, filament); repeatable")
     ap.add_argument("--variant", default="base", help="label written into every row (the presets' variant)")
+    ap.add_argument("--perf", default="", metavar="MODES",
+                    help="record perf around these slices (comma list of --modes, e.g. gcode); "
+                         "data in WORKDIR/logs/<run>-<mode>.perf.data; needs kernel.perf_event_paranoid <= 1")
     a = ap.parse_args(argv)
     modes = a.modes.split(",")
     if modes[0] != "first" or not set(modes) <= set(EXPECT):
         raise SystemExit(f"--modes must start with first and use {list(EXPECT)}")
+    perf_modes = [m for m in a.perf.split(",") if m]
+    if not set(perf_modes) <= set(modes):
+        raise SystemExit(f"--perf {a.perf}: every mode must be one of --modes {modes}")
     overrides = [parse_set(x) for x in a.orca_set]
     CPUSET = a.cpus
     w = Path(a.workdir).resolve()
@@ -633,7 +708,7 @@ def main(argv):
                                                 "cpu": cpu, "cpuset": CPUSET,
                                                 "display": {"orca": a.orca_display, "prusa": a.prusa_display}, "nproc": os.cpu_count(), "kernel": os.uname().release,
                                                 "reps": a.reps, "variant": a.variant, "log_level": a.log_level,
-                                                "orca_set": a.orca_set}, indent=2) + "\n")
+                                                "orca_set": a.orca_set, "perf": perf_modes}, indent=2) + "\n")
 
     screens = {}
     for slicer in slicers:
@@ -675,7 +750,8 @@ def main(argv):
                                     write({"model": tier, "slicer": slicer, "mode": mode, "rep": rep, "rc": 4,
                                            "error": str(e)})
                                     break
-                            key_t, start_t, end_t, prev_t, steps, (sha, conf), phases = gui.slice(a.timeout)
+                            key_t, start_t, end_t, prev_t, steps, (sha, conf), phases = gui.slice(
+                                a.timeout, w / "logs" / f"{run_id}-{mode}.perf.data" if mode in perf_modes else None)
                             rc = 0 if end_t is not None else 1
                             if rc == 0 and not check(mode, steps):
                                 rc = 2
@@ -688,6 +764,8 @@ def main(argv):
                                    "key_to_start_ms": ms(key_t, start_t), "preview_ms": ms(key_t, prev_t),
                                    "steps": steps, "config": conf, "gcode_sha": sha, "variant": a.variant,
                                    "phases": phases, "load1": float(open("/proc/loadavg").read().split()[0])}
+                            if mode in perf_modes:
+                                row.update(gui.perf or {})
                             write(row)
                             if rc == 1:
                                 break
