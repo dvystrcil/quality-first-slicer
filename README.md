@@ -10,6 +10,8 @@ The project aims to combine OrcaSlicer's practical workflow and broad printer su
 
 OrcaSlicer is becoming bloated and is putting up walls around user data: synced profile storage works only through its own hosted service. PrusaSlicer slices fast and produces accurate G-code, but its interface feels decades old. Both offer fine-grained control, yet ship questionable defaults; one example is arc fitting enabled in vendor profiles for modern Klipper printers, which gain nothing from it. This project aims for OrcaSlicer's workflow with PrusaSlicer-grade G-code and defaults you can trust. See [the product vision](docs/product-vision.md#why-this-project-exists).
 
+The name says the goal. We did consider sea animals: see [decision 0011](docs/decisions/0011-keep-the-name-qfs.md).
+
 ## Project goals
 
 - Keep profiles and settings under the user's control: local-first, with no dependency on any single vendor's cloud for storing or syncing them.
