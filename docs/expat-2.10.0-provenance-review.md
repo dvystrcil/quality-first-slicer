@@ -1,6 +1,6 @@
 # Expat 2.10.0 provenance and licence review
 
-**Status:** source, hash and licence reviewed; the shipped notice is still to be confirmed from a build
+**Status:** source, hash, licence and the shipped Linux AppImage reviewed
 **OrcaSlicer revision:** `74449c731fb5ebcbb13dd950aa2016feef83a76c` (`v2.5.4`), `deps/EXPAT/EXPAT.cmake`
 **Date:** 2026-12-22
 **Serves:** [OrcaSlicer#36](https://github.com/dvystrcil/OrcaSlicer/issues/36), criterion AC5
@@ -10,7 +10,7 @@
 
 OrcaSlicer 2.5.0 carried two edited copies of Expat: `deps_src/expat` (2.2.0) and `deps/EXPAT/expat` (2.5.0). On Linux it linked the system library where there was one. [OrcaSlicer#17290](https://github.com/OrcaSlicer/OrcaSlicer/pull/17290) removed both copies.
 
-2.5.4 requires Expat 2.10.0 or later. The dependency build downloads and builds 2.10.0 as a static library when the system does not have it. Our Ubuntu 24.04 build image has 2.6.1, so the Linux AppImage should now contain Expat 2.10.0 inside the program. **Unverified** until the build log is read.
+2.5.4 requires Expat 2.10.0 or later. The dependency build downloads and builds 2.10.0 as a static library when the system does not have it. Our Ubuntu 24.04 build image has 2.6.1, so the build makes its own copy. The AppImage of [build run 51252324582](https://github.com/dvystrcil/OrcaSlicer/actions/runs/51252324582) confirms it: the program contains the text `expat_2.10.0`, and no `libexpat` file is shipped beside it.
 
 This settles two open points of the older review for this baseline: there is one source, and it is an unmodified upstream release, not an edited copy.
 
@@ -35,7 +35,7 @@ OrcaSlicer applies no patch to it.
 - The other one, `lib/siphash.h`, is dedicated to the public domain under CC0 1.0. CC0 asks for no notice, and `COPYING` does not mention it.
 - We found no GPL, BSD or proprietary terms in `lib/`.
 
-MIT is compatible with the AGPL-3.0 of the slicer. The condition is that the licence text ships with the program. `scripts/appimage_licences.py` collects the licence files of every dependency that the build makes, so it needs no new entry for Expat.
+MIT is compatible with the AGPL-3.0 of the slicer. The condition is that the licence text ships with the program. `scripts/appimage_licences.py` collects the licence files of every dependency that the build makes, so it needs no new entry for Expat. The AppImage of that run has the text at `share/licenses/EXPAT/COPYING`, and the licence check reports 0 missing.
 
 ## Security
 
@@ -52,8 +52,7 @@ OrcaSlicer reads 3MF and AMF files with Expat, and people open such files from t
 
 ## Still open
 
-1. Read the build log and the AppImage of the 2.5.4 baseline: which Expat is linked, and that its `COPYING` is in `share/licenses`.
-2. Decide whether QFS moves to 2.11.0 before OrcaSlicer does.
-3. Windows was not looked at. The project has no Windows build yet.
+1. Decide whether QFS moves to 2.11.0 before OrcaSlicer does.
+2. Windows was not looked at. The project has no Windows build yet.
 
 This is a technical source and licence review, not legal advice.
