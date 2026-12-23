@@ -6,23 +6,23 @@ Thank you for helping build a quality-first FDM slicer. Contributions should imp
 
 | What | Where |
 |---|---|
-| Code, code issues, code pull requests | [dvystrcil/OrcaSlicer](https://github.com/dvystrcil/OrcaSlicer), branch **`baseline-2.5.0`** (OrcaSlicer v2.5.0) |
+| Code, code issues, code pull requests | [dvystrcil/OrcaSlicer](https://github.com/dvystrcil/OrcaSlicer), branch **`baseline-2.5.4`** (OrcaSlicer v2.5.4) |
 | Goals, decisions, dependency and licence reviews, audit tools | this repository |
 | A first issue to pick up | issues labelled [`good first issue`](https://github.com/dvystrcil/OrcaSlicer/labels/good%20first%20issue) in the fork |
 | Anything that got in your way | [#74](https://github.com/dvystrcil/quality-first-slicer/issues/74), pinned; one comment per snag |
 
 ## Working on the code
 
-These are the commands the fork's CI runs ([`linux-arc-baseline.yml`](https://github.com/dvystrcil/OrcaSlicer/blob/baseline-2.5.0/.github/workflows/linux-arc-baseline.yml)). Linux x86_64 is the reference platform.
+These are the commands the fork's CI runs ([`linux-arc-baseline.yml`](https://github.com/dvystrcil/OrcaSlicer/blob/baseline-2.5.4/.github/workflows/linux-arc-baseline.yml)). Linux x86_64 is the reference platform.
 
 1. Fork `dvystrcil/OrcaSlicer`, or ask to be added as a collaborator (see "CI on your pull request" below).
-2. Branch from `baseline-2.5.0`.
+2. Branch from `baseline-2.5.4`.
 3. Install the build prerequisites once: `./build_linux.sh -u` (asks for sudo). To skip this, add `-g` to the next steps: they then run in a Docker/Podman Ubuntu 24.04 container like the CI runner.
 4. Build the dependencies, the slicer and the tests: `./build_linux.sh -dst`. The dependency build compiles every library from source, so the first run is long; later runs reuse `deps/build`.
 5. Run the tests: `ctest --test-dir build/tests -C Release`. The CLI tests need the built app: add `-L RequiresApp`.
-6. Open the pull request against `baseline-2.5.0`, and link the issue or decision it serves.
+6. Open the pull request against `baseline-2.5.4`, and link the issue or decision it serves.
 
-The fork's [`tests/AGENTS.md`](https://github.com/dvystrcil/OrcaSlicer/blob/baseline-2.5.0/tests/AGENTS.md) says where a new test goes.
+The fork's [`tests/AGENTS.md`](https://github.com/dvystrcil/OrcaSlicer/blob/baseline-2.5.4/tests/AGENTS.md) says where a new test goes.
 
 ### CI on your pull request
 
