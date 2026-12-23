@@ -5,6 +5,8 @@
 **Scope:** `deps_src/expat`, `deps/EXPAT/expat`, root dependency selection, and application XML parser call sites  
 **Method:** Remote inspection of README/version/license files, CMake configuration, and application source. No configured build, generated link command, binary inspection, or release artifact inspection was performed.
 
+> OrcaSlicer 2.5.4 no longer has these two copies. For that baseline, see [expat-2.10.0-provenance-review.md](expat-2.10.0-provenance-review.md).
+
 ## 1. Two distinct vendored source trees
 
 The v2.4.2 repository contains two separate Expat source trees:
