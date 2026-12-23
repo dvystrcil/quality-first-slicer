@@ -34,7 +34,7 @@ Linux x86_64 (AppImage) and Windows x64. macOS is not supported, because the pro
 
 **Early development.** The work is split across two repositories:
 
-- **[dvystrcil/OrcaSlicer](https://github.com/dvystrcil/OrcaSlicer)** holds the code. Work on branch `baseline-2.5.0` (OrcaSlicer v2.5.0). Code issues and pull requests go there.
+- **[dvystrcil/OrcaSlicer](https://github.com/dvystrcil/OrcaSlicer)** holds the code. Work on branch `baseline-2.5.4` (OrcaSlicer v2.5.4). Code issues and pull requests go there.
 - **This repository** holds the vision, goals, decision records and audit tools. Questions about direction, defaults and dependencies go here.
 
 Landed so far: a reproducible Linux baseline build in CI with unit tests, the Design/CAD source deleted ([0009](docs/decisions/0009-delete-cad-source.md)), and per-filament caps for outer-wall speed and acceleration ([0010](docs/decisions/0010-filament-level-feature-overrides.md)).
