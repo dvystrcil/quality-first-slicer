@@ -79,6 +79,21 @@ The builder has two releases (`autobuild-2026-07-17-14-28` and this one). Its `u
 3. No notice file for FFmpeg is installed with the Windows app (from the lines read).
 4. Reproducing the zip from the recipe was not attempted.
 
-## 7. Approval
+## 7. Update for the QFS 2.5.4 baseline (2026-12-24)
 
-**Not approved.** This records what the files and build metadata say. A maintainer sign-off is still needed.
+**QFS no longer uses this binary on Windows x64.** The owner decided on 2026-12-23 to build FFmpeg from source (https://github.com/dvystrcil/OrcaSlicer/pull/41, merged).
+
+| Open question (§6) | Now, on x64 |
+|---|---|
+| 1. GPL v3 on Windows, LGPL elsewhere | FFmpeg n7.0.3, the source archive and feature list of the Linux build. `configure` reports "LGPL version 2.1 or later", and the build stops if it reports anything else ([run 51493162660](https://github.com/dvystrcil/OrcaSlicer/actions/runs/51493162660)) |
+| 2. No corresponding source | The archive is pinned by SHA-256 in `deps/FFMPEG/FFMPEG.cmake`. It is the one that [B3](ffmpeg-source-build-license-review.md) reviewed |
+| 3. No notice file | The zip holds FFmpeg's licence texts in `licenses/FFMPEG/` (https://github.com/dvystrcil/OrcaSlicer/pull/42) |
+| 4. Not reproduced | Does not apply any more |
+
+Differences from the Linux build: TLS from Windows (Schannel), hardware decoding through Direct3D, no Media Foundation, no `ffmpeg`/`ffprobe` programs, compiled with Microsoft's `cl`. The mingw-w64 runtime of the prebuilt is gone with it.
+
+Windows ARM64 still names the prebuilt. QFS does not support ARM64 ([0001](decisions/0001-supported-platforms.md)).
+
+## 8. Approval
+
+**Not approved.** For Windows x64, the sign-off now covers the source build in §7, together with [B3](ffmpeg-source-build-license-review.md). A maintainer sign-off is still needed.
