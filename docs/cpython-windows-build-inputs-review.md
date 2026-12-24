@@ -72,6 +72,15 @@ So, as read: the libffi and OpenSSL DLLs from `bin-deps` ship, and an aggregated
 3. Confirm on a real Windows build which `LICENSE.txt` ends up in the shipped `libpython` tree and whether the packaging includes it.
 4. The nuget package signature was not verified; the hash and catalog SHA-512 match.
 
-## 7. Approval
+## 7. Update for the QFS 2.5.4 baseline (2026-12-24)
 
-**Not approved.** This records what the files say. A maintainer sign-off is still needed.
+Checked on the Windows zip of [run 51539929752](https://github.com/dvystrcil/OrcaSlicer/actions/runs/51539929752). CPython is still 3.12.13, with the same inputs.
+
+- **Open question 3 is answered.** `python/LICENSE.txt` ships, and it is the joined file: it holds the PSF licence and the texts of bzip2, libffi and OpenSSL 3 (Apache License). The build fails if one of the four is missing (https://github.com/dvystrcil/OrcaSlicer/pull/42).
+- `licenses/python3/` also holds CPython's `LICENSE` and `Doc/license.rst`, which has the zlib notice. SQLite and xz 5.2.5's liblzma are in the public domain by their authors' statements, and have no text of their own in the zip.
+- `libcrypto-3.dll`, `libssl-3.dll`, `libffi-8.dll` and `sqlite3.dll` are in `python/DLLs/`, as §5 expected.
+- Open questions 1, 2 and 4 are unchanged.
+
+## 8. Approval
+
+**Not approved.** A maintainer sign-off is still needed.
