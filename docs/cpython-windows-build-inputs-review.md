@@ -1,6 +1,6 @@
 # CPython Windows build inputs: provenance and license review (OrcaSlicer 2.5.0)
 
-**Status:** Hash, provenance and license review of what the Windows CPython 3.12.13 build downloads besides the CPython source: the `cpython-bin-deps` prebuilt libffi and OpenSSL, the `cpython-source-deps` archives, and the build-time nuget host Python. Not a legal determination. **Not approved** ([AGENTS.md](../AGENTS.md) §6) until the maintainer signs off. The CPython source itself, pybind11 and the Linux bundle are [B5](cpython-pybind11-provenance-license-review.md). O8 (Python plugins) is not decided here.
+**Status:** Hash, provenance and license review of what the Windows CPython 3.12.13 build downloads besides the CPython source: the `cpython-bin-deps` prebuilt libffi and OpenSSL, the `cpython-source-deps` archives, and the build-time nuget host Python. Not a legal determination. **Approved** by the maintainer on 2026-12-24 ([AGENTS.md](../AGENTS.md) §6) for Windows x64; see [§8](#8-approval). The CPython source itself, pybind11 and the Linux bundle are [B5](cpython-pybind11-provenance-license-review.md). O8 (Python plugins) is not decided here.
 **Slice:** C3 of [#55](https://github.com/dvystrcil/quality-first-slicer/issues/55)
 **OrcaSlicer revision:** fork `baseline-2.5.0` `665552c1` (build files identical to upstream v2.5.0 `40ecc66f`)
 **Method:** hash-verified the four binary inputs with [`tools/verify-source-archives.py`](../tools/verify-source-archives.py) and the [binary manifest](../audit/orcaslicer-v2.5.0-binary-artifacts.json), and re-verified the four `source-deps` archives from the [source manifest](../audit/orcaslicer-v2.5.0-source-archives.json); resolved each commit against the upstream tag of the same name and against CPython's own `PCbuild/get_externals.bat` at `v3.12.13`; compared the nuget packages with the nuget.org catalog; listed every archive and read its license files and `.nuspec`. Nothing was executed. **No Windows build was run**, so "what ships" comes from reading `deps/python3/` and CPython's `PC/layout` and `PCbuild/regen.targets`, not from an installed tree.
@@ -83,4 +83,6 @@ Checked on the Windows zip of [run 51539929752](https://github.com/dvystrcil/Orc
 
 ## 8. Approval
 
-**Not approved.** A maintainer sign-off is still needed.
+**Approved** by the maintainer on 2026-12-24, for QFS on `baseline-2.5.4`, Windows x64. This covers shipping CPython 3.12.13 with these inputs and their licence texts.
+
+Open questions 1, 2 and 4 of §6 stay as recorded. The Python plugin question O8 is a product decision and stays open too.

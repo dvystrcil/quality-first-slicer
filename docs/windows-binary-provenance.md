@@ -1,6 +1,6 @@
 # Windows binary dependency provenance inventory
 
-**Status:** Inventory, hash and metadata review of the prebuilt Windows binaries committed under `deps/`. Updated for 2.5.0 in slice C4 of [#55](https://github.com/dvystrcil/quality-first-slicer/issues/55). Not a legal determination. **Not approved** ([AGENTS.md](../AGENTS.md) §6) until the maintainer signs off. The other 2.5.0 Windows binaries have their own reviews: FFmpeg zips ([C1](ffmpeg-windows-prebuilt-review.md)), `uv` ([C2](uv-binary-review.md)), CPython build inputs ([C3](cpython-windows-build-inputs-review.md)).
+**Status:** Inventory, hash and metadata review of the prebuilt Windows binaries committed under `deps/`. Updated for 2.5.0 in slice C4 of [#55](https://github.com/dvystrcil/quality-first-slicer/issues/55). Not a legal determination. **Approved** by the maintainer on 2026-12-24 ([AGENTS.md](../AGENTS.md) §6) for Windows x64; see [§8](#8-approval). The other 2.5.0 Windows binaries have their own reviews: FFmpeg zips ([C1](ffmpeg-windows-prebuilt-review.md)), `uv` ([C2](uv-binary-review.md)), CPython build inputs ([C3](cpython-windows-build-inputs-review.md)).
 **OrcaSlicer revision:** fork `baseline-2.5.0` `665552c1` (no differences from upstream v2.5.0 `40ecc66f` under `deps/`). First recorded at v2.4.2 `8500fcdc` on 2026-11-03.
 **Method:** `git ls-tree -l` at `665552c1`, and `git diff --stat 8500fcdc 665552c1` over the three directories. Each blob was written out with `git cat-file` into an empty scratch directory and then hashed (SHA-256), with `file`, `strings` (including UTF-16 version resources) and `objdump -p` import tables. Nothing was executed. WebView2 was compared with the official `Microsoft.Web.WebView2` nuget package, which was hash-checked against the nuget.org catalog.
 **Reviewed:** 2026-11-19 (v2.4.2 inventory: 2026-11-03)
@@ -143,4 +143,6 @@ On x64, `WebView2Loader.dll` is the same file as before. GMP and MPFR are not: h
 
 ## 8. Approval
 
-**Not approved.** The two open choices are made (§7): GMP and MPFR from source, and a notice for the Visual C++ runtime. The maintainer's sign-off on this review is still needed.
+**Approved** by the maintainer on 2026-12-24, for QFS on `baseline-2.5.4`, Windows x64. This covers what §7 describes: GMP and MPFR built from source, Microsoft's `WebView2Loader.dll` with its licence texts, and the Visual C++ runtime with a notice.
+
+It does not cover the prebuilt files for Windows ARM64 and x86.

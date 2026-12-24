@@ -1,6 +1,6 @@
 # FFmpeg source build license review (OrcaSlicer 2.5.0)
 
-**Status:** Build-configuration and license-file review of the **source** build (Linux and macOS). Not a legal determination. **Not approved** ([AGENTS.md](../AGENTS.md) §6) until the maintainer signs off. The prebuilt Windows zips are a separate binary item (slice C1). The printer-integration question O6 in the [use map](dependency-use-map.md#4-ranked-decision-list-re-checked-on-250) is not decided here.
+**Status:** Build-configuration and license-file review of the **source** build (Linux and macOS). Not a legal determination. **Approved** by the maintainer on 2026-12-24 ([AGENTS.md](../AGENTS.md) §6) for Linux x86_64 and Windows x64; see [§5](#5-approval). The prebuilt Windows zips are a separate binary item (slice C1). The printer-integration question O6 in the [use map](dependency-use-map.md#4-ranked-decision-list-re-checked-on-250) is not decided here.
 **Slice:** B3 of [#55](https://github.com/dvystrcil/quality-first-slicer/issues/55)
 **OrcaSlicer revision:** fork `baseline-2.5.0` `665552c1` (build files identical to upstream v2.5.0 `40ecc66f`)
 **Method:** read `deps/FFMPEG/FFMPEG.cmake`; extracted the hash-verified archive; read `config.h` from the CI-image deps build (`deps/build/dep_FFMPEG-prefix/src/dep_FFMPEG`, an in-source build) and the installed libraries; read `LICENSE.md`. Linux x86_64 only.
@@ -57,4 +57,6 @@ The archive has `LICENSE.md`, `COPYING.LGPLv2.1`, `COPYING.LGPLv3`, `COPYING.GPL
 
 ## 5. Approval
 
-**Not approved.** This records what the files say. A maintainer sign-off, and the O6 printer-integration decision, are still needed.
+**Approved** by the maintainer on 2026-12-24, for QFS on `baseline-2.5.4`, Linux x86_64 and Windows x64 (differences on Windows: [C1 §7](ffmpeg-windows-prebuilt-review.md#7-update-for-the-qfs-254-baseline-2026-12-24)). This covers shipping FFmpeg n7.0.3, built from source under LGPL 2.1 or later, with its licence texts.
+
+Open questions 1 to 3 of §4 stay as recorded. The printer-integration question O6 is a product decision and stays open too.
