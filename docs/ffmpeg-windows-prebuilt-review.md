@@ -1,6 +1,6 @@
 # FFmpeg Windows prebuilt binaries: provenance and license review (OrcaSlicer 2.5.0)
 
-**Status:** Hash, build-recipe, source-traceability and license review of the two **prebuilt** Windows FFmpeg zips. Not a legal determination. **Not approved** ([AGENTS.md](../AGENTS.md) §6) until the maintainer signs off. The Linux/macOS source build is [B3](ffmpeg-source-build-license-review.md). The printer-integration question O6 in the [use map](dependency-use-map.md#4-ranked-decision-list-re-checked-on-250) is not decided here.
+**Status:** Hash, build-recipe, source-traceability and license review of the two **prebuilt** Windows FFmpeg zips. Not a legal determination. **Approved** by the maintainer on 2026-12-24 ([AGENTS.md](../AGENTS.md) §6) for the source build that replaces these zips on Windows x64; see [§8](#8-approval). The Linux/macOS source build is [B3](ffmpeg-source-build-license-review.md). The printer-integration question O6 in the [use map](dependency-use-map.md#4-ranked-decision-list-re-checked-on-250) is not decided here.
 **Slice:** C1 of [#55](https://github.com/dvystrcil/quality-first-slicer/issues/55)
 **OrcaSlicer revision:** fork `baseline-2.5.0` `665552c1` (build files identical to upstream v2.5.0 `40ecc66f`)
 **Method:** hash-verified both zips with [`tools/verify-source-archives.py`](../tools/verify-source-archives.py) and the [binary manifest](../audit/orcaslicer-v2.5.0-binary-artifacts.json); compared with the release's `checksums.sha256` and the GitHub asset digests; listed the zips and read `LICENSE.txt`, the `.pc` files, the configure string and license string embedded in the DLLs (`strings`) and the DLL import tables (`objdump -p`). Nothing was executed. Recipe and run facts come from the GitHub API for `Noisyfox/FFmpeg-Builds-Orca` and `FFmpeg/FFmpeg`. No Windows build of OrcaSlicer was run.
@@ -96,4 +96,6 @@ Windows ARM64 still names the prebuilt. QFS does not support ARM64 ([0001](decis
 
 ## 8. Approval
 
-**Not approved.** For Windows x64, the sign-off now covers the source build in §7, together with [B3](ffmpeg-source-build-license-review.md). A maintainer sign-off is still needed.
+**Approved** by the maintainer on 2026-12-24, for QFS on `baseline-2.5.4`, Windows x64. This covers the FFmpeg source build of §7, together with [B3](ffmpeg-source-build-license-review.md).
+
+It does not cover the prebuilt zips that §1 to §6 describe. The printer-integration question O6 stays open.
