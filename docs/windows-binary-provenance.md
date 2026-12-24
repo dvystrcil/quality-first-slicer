@@ -127,20 +127,20 @@ The x64 files are the same ones. What changed is in https://github.com/dvystrcil
 
 | Open question (§6) | Now |
 |---|---|
-| 1. Version split | Unchanged: GMP 5.0.1 and MPFR 3.0.0 on Windows x64, 6.3.0 and 4.2.2 on Linux |
-| 2. Who built the GMP and MPFR DLLs | **Still unknown** |
+| 1. Version split | Gone: GMP 6.3.0 and MPFR 4.2.2 on Windows x64 and on Linux |
+| 2. Who built the GMP and MPFR DLLs | Our own build, from the GNU archives (https://github.com/dvystrcil/OrcaSlicer/pull/43) |
 | 3. No LGPL text for GMP | The zip holds the LGPL 3 text (from MPFR's files), the GPL 3 text and the readme of each library, in `licenses/GMP/` and `licenses/MPFR/` |
 | 4. WebView2 texts missing | `LICENSE.txt` and `NOTICE.txt` from the 1.0.3351.48 package are in the zip, in `licenses/WebView2/` |
 
-**Source of GMP and MPFR.** Both are LGPL 3 or later, so whoever hands out the DLLs has to give their source too. The readme in the zip links the GNU archives of [GMP 5.0.1](https://ftp.gnu.org/gnu/gmp/gmp-5.0.1.tar.bz2) and [MPFR 3.0.0](https://ftp.gnu.org/gnu/mpfr/mpfr-3.0.0.tar.bz2). Nothing shows that the DLLs were built from exactly those archives.
+**Source of GMP and MPFR.** The owner decided on 2026-12-24 to build both from source (https://github.com/dvystrcil/OrcaSlicer/pull/43). The x64 DLLs of unknown origin are no longer in the QFS source tree or in the zip.
 
-Two ways to settle it, for the maintainer to choose:
+- The archives are the ones that Linux uses, [GMP 6.3.0](https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz) and [MPFR 4.2.2](https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.2.tar.bz2), pinned by SHA-256 in `deps/GMP/GMP.cmake` and `deps/MPFR/MPFR.cmake`.
+- MSYS2's GCC compiles them. All of their own tests pass on Windows: 178 for GMP and 198 for MPFR ([run 51645238739](https://github.com/dvystrcil/OrcaSlicer/actions/runs/51645238739)).
+- Parts of the MinGW-w64 runtime are linked into the DLLs. Its licence texts ship with theirs.
+- Windows ARM64 and x86 still use prebuilt files. QFS supports neither ([0001](decisions/0001-supported-platforms.md)).
 
-1. **Build both from source on Windows (recommended):** the versions of the Linux build, with a known origin. It needs a GCC from MSYS2 on the build machine. Not tried yet.
-2. **Accept the prebuilt DLLs**, and attach the two GNU archives to every release.
-
-**Visual C++ runtime.** The zip also holds eight DLLs of Microsoft's runtime (`concrt140`, `msvcp140*`, `vcruntime140*`), and a second copy of `vcruntime140*` in `python/`. `licenses/MSVC-Runtime/NOTICE.txt` names them and Microsoft's terms. Those terms ask that users agree to conditions protecting Microsoft's files. Whether a notice is enough was not decided here.
+**Visual C++ runtime.** The zip also holds eight DLLs of Microsoft's runtime (`concrt140`, `msvcp140*`, `vcruntime140*`), and a second copy of `vcruntime140*` in `python/`. `licenses/MSVC-Runtime/NOTICE.txt` names them and Microsoft's terms. Those terms ask that users agree to conditions protecting Microsoft's files. The owner decided on 2026-12-24 that the notice is enough.
 
 ## 8. Approval
 
-**Not approved.** Open for the maintainer: the GMP and MPFR route, and the terms of the Visual C++ runtime. A maintainer sign-off is still needed.
+**Not approved.** The two open choices are made (§7): GMP and MPFR from source, and a notice for the Visual C++ runtime. The maintainer's sign-off on this review is still needed.
