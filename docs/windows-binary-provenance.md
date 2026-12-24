@@ -123,13 +123,13 @@ The loader DLLs import only `KERNEL32`. The WebView2 **runtime** (Edge) is a sep
 
 ## 7. Update for the QFS 2.5.4 baseline (2026-12-24)
 
-The x64 files are the same ones. What changed is in https://github.com/dvystrcil/OrcaSlicer/pull/42, checked on the zip of [run 51539929752](https://github.com/dvystrcil/OrcaSlicer/actions/runs/51539929752).
+On x64, `WebView2Loader.dll` is the same file as before. GMP and MPFR are not: https://github.com/dvystrcil/OrcaSlicer/pull/43 replaces them. The licence texts come from https://github.com/dvystrcil/OrcaSlicer/pull/42. Checked on the zip of [run 51647776019](https://github.com/dvystrcil/OrcaSlicer/actions/runs/51647776019).
 
 | Open question (§6) | Now |
 |---|---|
 | 1. Version split | Gone: GMP 6.3.0 and MPFR 4.2.2 on Windows x64 and on Linux |
 | 2. Who built the GMP and MPFR DLLs | Our own build, from the GNU archives (https://github.com/dvystrcil/OrcaSlicer/pull/43) |
-| 3. No LGPL text for GMP | The zip holds the LGPL 3 text (from MPFR's files), the GPL 3 text and the readme of each library, in `licenses/GMP/` and `licenses/MPFR/` |
+| 3. No LGPL text for GMP | The zip holds the LGPL 3 and GPL 3 texts of both libraries, and GMP's GPL 2 text, in `licenses/GMP/` and `licenses/MPFR/` |
 | 4. WebView2 texts missing | `LICENSE.txt` and `NOTICE.txt` from the 1.0.3351.48 package are in the zip, in `licenses/WebView2/` |
 
 **Source of GMP and MPFR.** The owner decided on 2026-12-24 to build both from source (https://github.com/dvystrcil/OrcaSlicer/pull/43). The x64 DLLs of unknown origin are no longer in the QFS source tree or in the zip.
