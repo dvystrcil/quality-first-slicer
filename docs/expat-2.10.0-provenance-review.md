@@ -1,5 +1,7 @@
 # Expat 2.10.0 provenance and licence review
 
+> For the update to 2.11.0, see [expat-2.11.0-provenance-review.md](expat-2.11.0-provenance-review.md). It also answers the "possibly" for CVE-2026-134703 below: QFS is not affected.
+
 **Status:** source, hash, licence and the shipped Linux AppImage reviewed
 **OrcaSlicer revision:** `74449c731fb5ebcbb13dd950aa2016feef83a76c` (`v2.5.4`), `deps/EXPAT/EXPAT.cmake`
 **Date:** 2026-12-22
