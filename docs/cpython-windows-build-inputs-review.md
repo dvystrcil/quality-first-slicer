@@ -96,6 +96,6 @@ Open questions 1, 2 and 4 of §6 stay as recorded. The Python plugin question O8
 - **The downloads in §1 do not change.** `PCbuild/get_externals.bat` is byte for byte the same at `v3.12.13` and `v3.12.16`, so the six externals and their hashes still match. The nuget host Python is also the same.
 - **The licence file is built the same way.** `PC/layout/main.py`, `PCbuild/regen.targets`, `PC/crtlicense.txt` and `LICENSE` are identical in both releases.
 - **The Windows patch stays.** `deps/python3/patch_winapi_audit.cmake` corrects what Python tells an audit hook about a started program. 3.12.16 still has the fault. CPython has the fix on `main` ([cpython#159237](https://github.com/python/cpython/issues/159237)), but not on its 3.12 branch. The patch applies cleanly.
-- **Built result:** pending. [Windows x64 run 51755249405](https://github.com/dvystrcil/OrcaSlicer/actions/runs/51755249405) has not finished yet.
+- **Built result:** [Windows x64 run 51755249405](https://github.com/dvystrcil/OrcaSlicer/actions/runs/51755249405) built 3.12.16 with the patch applied. All 2858 unit tests pass, including the one that checks the patched audit event. The licence check reports 66 components and 0 missing. We did not inspect the program in the zip.
 
 **Approval:** the maintainer extended the approval of §8 to CPython 3.12.16 on 2026-12-25, for the same scope. Later patch releases follow the patch release rule in [AGENTS.md](../AGENTS.md) §6.
