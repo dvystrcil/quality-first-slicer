@@ -1,5 +1,7 @@
 # CPython Windows build inputs: provenance and license review (OrcaSlicer 2.5.0)
 
+> **Newer version:** QFS on `baseline-2.5.4` moves to CPython 3.12.16, with the same Windows inputs. See [§9](#9-update-cpython-31216-2026-12-25).
+
 **Status:** Hash, provenance and license review of what the Windows CPython 3.12.13 build downloads besides the CPython source: the `cpython-bin-deps` prebuilt libffi and OpenSSL, the `cpython-source-deps` archives, and the build-time nuget host Python. Not a legal determination. **Approved** by the maintainer on 2026-12-24 ([AGENTS.md](../AGENTS.md) §6) for Windows x64; see [§8](#8-approval). The CPython source itself, pybind11 and the Linux bundle are [B5](cpython-pybind11-provenance-license-review.md). O8 (Python plugins) is not decided here.
 **Slice:** C3 of [#55](https://github.com/dvystrcil/quality-first-slicer/issues/55)
 **OrcaSlicer revision:** fork `baseline-2.5.0` `665552c1` (build files identical to upstream v2.5.0 `40ecc66f`)
@@ -86,3 +88,14 @@ Checked on the Windows zip of [run 51539929752](https://github.com/dvystrcil/Orc
 **Approved** by the maintainer on 2026-12-24, for QFS on `baseline-2.5.4`, Windows x64. This covers shipping CPython 3.12.13 with these inputs and their licence texts.
 
 Open questions 1, 2 and 4 of §6 stay as recorded. The Python plugin question O8 is a product decision and stays open too.
+
+## 9. Update: CPython 3.12.16 (2026-12-25)
+
+[OrcaSlicer#47](https://github.com/dvystrcil/OrcaSlicer/pull/47) moves CPython from 3.12.13 to 3.12.16. The source archive is reviewed in [B5 §7](cpython-pybind11-provenance-license-review.md#7-update-cpython-31216-2026-12-25).
+
+- **The downloads in §1 do not change.** `PCbuild/get_externals.bat` is byte for byte the same at `v3.12.13` and `v3.12.16`, so the six externals and their hashes still match. The nuget host Python is also the same.
+- **The licence file is built the same way.** `PC/layout/main.py`, `PCbuild/regen.targets`, `PC/crtlicense.txt` and `LICENSE` are identical in both releases.
+- **The Windows patch stays.** `deps/python3/patch_winapi_audit.cmake` corrects what Python tells an audit hook about a started program. 3.12.16 still has the fault. CPython has the fix on `main` ([cpython#159237](https://github.com/python/cpython/issues/159237)), but not on its 3.12 branch. The patch applies cleanly.
+- **Built result:** [Windows x64 run 51755249405](https://github.com/dvystrcil/OrcaSlicer/actions/runs/51755249405) built 3.12.16 with the patch applied. All 2858 unit tests pass, including the one that checks the patched audit event. The licence check reports 66 components and 0 missing. We did not inspect the program in the zip.
+
+**Approval:** the maintainer extended the approval of §8 to CPython 3.12.16 on 2026-12-25, for the same scope. Later patch releases follow the patch release rule in [AGENTS.md](../AGENTS.md) §6.

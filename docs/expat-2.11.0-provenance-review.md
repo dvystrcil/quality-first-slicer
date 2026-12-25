@@ -55,7 +55,7 @@ Upstream says that Expat still has unfixed, non-public security issues ([libexpa
 
 ## Still open
 
-1. Python's own Expat 2.7.4 lacks the security fixes of later releases. It changes with the Python version, or if Python is built against our Expat.
+1. Python's own Expat 2.7.4 lacks the security fixes of later releases. It changes with the Python version, or if Python is built against our Expat. [OrcaSlicer#47](https://github.com/dvystrcil/OrcaSlicer/pull/47) moves Python to 3.12.16, which has Expat 2.9.0: see [the CPython record](cpython-pybind11-provenance-license-review.md#7-update-cpython-31216-2026-12-25).
 2. The PGP signature is not checked.
 3. The Flatpak manifest has the new pin, but the project has not built a Flatpak.
 

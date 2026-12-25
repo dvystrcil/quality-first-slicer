@@ -44,6 +44,7 @@ For substantial work, define acceptance criteria before implementation. At compl
 - Do not copy source, profiles, assets, documentation, or code from another project until provenance and applicable license obligations have been reviewed.
 - Do not add dependencies, vendor integrations, telemetry, cloud requirements, or proprietary components without documenting the need, license, security impact, and approval.
 - Preserve third-party notices and file-level licensing distinctions. A repository-level license does not automatically relicense every dependency or asset.
+- A patch release of an approved dependency (for example 3.12.13 to 3.12.16) keeps its approval if the licence texts and the bundled inputs have the same licences. Record the check; do not ask the maintainer to approve it again. Ask only if a licence or an input's licence changed.
 - Do not make legal conclusions from a project name or a top-level badge; record unresolved questions explicitly.
 
 ## 7. Slicer-specific quality and safety principles
