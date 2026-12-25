@@ -1,5 +1,7 @@
 # CPython 3.12.13 and pybind11 provenance and license review (OrcaSlicer 2.5.0)
 
+> **Newer version:** QFS on `baseline-2.5.4` moves to CPython 3.12.16. See [§7](#7-update-cpython-31216-2026-12-25). Sections 1 to 6 still describe 3.12.13.
+
 **Status:** Source, license-file and Linux bundle review. Not a legal determination. **Not approved** ([AGENTS.md](../AGENTS.md) §6) until the maintainer signs off. The product question is O8 (Python plugin system) in the [use map](dependency-use-map.md#4-ranked-decision-list-re-checked-on-250), and is not decided here. The supply-chain risk of plugins installing packages at runtime is **out of scope** for this license review. Windows build inputs (`source-deps`, `bin-deps`, nuget host Python) and the bundled `uv` binary are slice C.
 **Slice:** B5 of [#55](https://github.com/dvystrcil/quality-first-slicer/issues/55)
 **OrcaSlicer revision:** fork `baseline-2.5.0` `665552c1` (build files identical to upstream v2.5.0 `40ecc66f`)
@@ -55,3 +57,24 @@ Whether the system libraries above are copied into the shipped AppImage, or expe
 ## 6. Approval
 
 **Not approved.** This records what the files say. A maintainer sign-off, and the O8 product decision, are still needed.
+
+## 7. Update: CPython 3.12.16 (2026-12-25)
+
+[OrcaSlicer#47](https://github.com/dvystrcil/OrcaSlicer/pull/47) moves the bundled Python from 3.12.13 to 3.12.16, for [OrcaSlicer#46](https://github.com/dvystrcil/OrcaSlicer/issues/46). The reason is Python's own copy of Expat, which lacked the security fixes of later releases.
+
+| | |
+|---|---|
+| URL | `https://www.python.org/ftp/python/3.12.16/Python-3.12.16.tar.xz` |
+| SHA-256 (declared, and of the file we downloaded) | `b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c` |
+| Signature | the Sigstore bundle on python.org verifies for `thomas@python.org`, the identity python.org lists for 3.12 |
+| Bundled Expat | 2.9.0, was 2.7.4 |
+
+**Licences are unchanged.** `LICENSE`, `Doc/license.rst` and `Modules/expat/COPYING` are byte for byte the same as in 3.12.13. The five new files in `Modules/expat` carry the MIT permission text.
+
+**Other bundled code is unchanged.** `Modules/_decimal` (libmpdec) and `Modules/_hacl` are the same. In CPython's own list of bundled software, `Misc/sbom.spdx.json`, Expat is the only version that differs. The bundled pip is still 25.0.1.
+
+**Built result:** in the AppImage of [Linux run 51755251786](https://github.com/dvystrcil/OrcaSlicer/actions/runs/51755251786), `libpython3.12.so.1.0` contains `3.12.16` and the `pyexpat` module contains `expat_2.9.0`. `share/licenses/python3/` holds the `LICENSE` and `Doc/license.rst` of 3.12.16, byte for byte. The licence check reports 71 components and 0 missing.
+
+Releases 3.12.14 to 3.12.16 also fix security faults in `tarfile`, `zipfile`, `ssl`, `http.client` and other modules. Which of them a QFS plugin can reach was not examined.
+
+The open questions of §5 stay open. In particular, the Linux modules still embed OpenSSL 1.1.1w. This section is a source and licence review, and **not an approval**: §6 is unchanged.
