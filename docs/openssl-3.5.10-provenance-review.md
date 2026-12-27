@@ -1,6 +1,6 @@
 # OpenSSL 3.5.10 provenance and licence review
 
-**Status:** source, hash, signature and licence reviewed. Nothing is built yet. Not a legal determination. **Not approved** ([AGENTS.md](../AGENTS.md) §6) until the maintainer signs off; see [§7](#7-approval)
+**Status:** source, hash, signature and licence reviewed. Nothing is built yet. Not a legal determination. **Approved** by the maintainer on 2026-12-27 ([AGENTS.md](../AGENTS.md) §6); see [§7](#7-approval)
 **Serves:** [OrcaSlicer#53](https://github.com/dvystrcil/OrcaSlicer/issues/53), criterion AC1
 **OrcaSlicer revision:** fork `baseline-2.5.4` at `8eb773f47e`, and the published release [2.5.4-4](https://github.com/dvystrcil/OrcaSlicer/releases/tag/qfs-2.5.4-4)
 **Reviewed:** 2026-12-26
@@ -165,17 +165,17 @@ Facts and risks to check, not a design. Upstream OrcaSlicer moved to OpenSSL **3
 | **Install folder** | Keep `--libdir=lib`. Without it, Python silently links the system's OpenSSL |
 | **CMake files** | 3.x installs its own `lib/cmake/OpenSSL`. On Windows that is the same folder as our hand-written `lib/cmake/openssl`. Upstream deleted ours |
 | **Build options** | `no-dynamic-engine` has an effect only in a shared build. `no-ssl3-method` is already the default. `no-tests` shortens the build |
-| **FFmpeg** | If option A is approved: add `--enable-version3` for Linux only. The Windows script `build_msvc.sh` stops unless the licence is "LGPL version 2.1 or later". Check the licence on Linux in the same way |
+| **FFmpeg** | Option A is approved: add `--enable-version3` for Linux only. The Windows script `build_msvc.sh` stops unless the licence is "LGPL version 2.1 or later". Check the licence on Linux in the same way |
 | **Old build trees** | Python's `_ssl` and `_hashlib` must link again after the change. `python3.cmake` 380 and following handles this; confirm it |
 | **Proof for AC2** | Search every file for `OpenSSL 1.1.1`. `python/Lib/ssl.py` and `hashlib.py` contain that text in comments or messages, so look at the binaries |
 
 ## 7. Approval
 
-**Not approved yet.** The maintainer decides:
+**Approved** by the maintainer on 2026-12-27:
 
-- [ ] OpenSSL 3.5.x under Apache-2.0, starting with 3.5.10, **with** the Linux FFmpeg under LGPL 3.0 or later (option A).
+- [x] OpenSSL 3.5.x under Apache-2.0, starting with 3.5.10, **with** the Linux FFmpeg under LGPL 3.0 or later (option A).
 
-If the answer is option B or C, change §4 and this line before the build work starts. Later 3.5.x patch releases keep the approval if the licences stay the same ([AGENTS.md](../AGENTS.md) §6).
+Later 3.5.x patch releases keep the approval if the licences stay the same ([AGENTS.md](../AGENTS.md) §6).
 
 ## 8. Still open
 

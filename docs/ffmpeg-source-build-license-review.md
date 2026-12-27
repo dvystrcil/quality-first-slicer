@@ -59,4 +59,6 @@ The archive has `LICENSE.md`, `COPYING.LGPLv2.1`, `COPYING.LGPLv3`, `COPYING.GPL
 
 **Approved** by the maintainer on 2026-12-24, for QFS on `baseline-2.5.4`, Linux x86_64 and Windows x64 (differences on Windows: [C1 §7](ffmpeg-windows-prebuilt-review.md#7-update-for-the-qfs-254-baseline-2026-12-24)). This covers shipping FFmpeg n7.0.3, built from source under LGPL 2.1 or later, with its licence texts.
 
+**Extended** on 2026-12-27: with OpenSSL 3.5, the Linux build is approved under LGPL 3.0 or later (`--enable-version3`). Windows stays at 2.1 or later ([OpenSSL review §4 and §7](openssl-3.5.10-provenance-review.md#7-approval)).
+
 Open questions 1 to 3 of §4 stay as recorded. The printer-integration question O6 is a product decision and stays open too.
